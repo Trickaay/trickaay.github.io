@@ -1,0 +1,26 @@
+.solar{display:grid;grid-template-columns:1.6fr minmax(365px,1fr);align-items:center}
+.solar figure{padding:18px;border-right:1px solid var(--hairline)}
+#space{display:block;width:100%;font-family:var(--font-mono)}
+.solar figcaption{padding:12px 10px 0;color:var(--ink-muted);font-size:14px;gap:14px 20px}
+.solar figcaption span{display:inline-flex;align-items:center;gap:7px}
+.leg span:before{content:'';display:block;width:25px;border-bottom:3px solid var(--ember)}
+.leg span:first-child:before{border-radius:50%;width:11px;height:11px;background:#d0e769;border:1px solid #353423}
+.leg span:nth-child(2):before{border-bottom:2px dashed var(--steel)}
+.solar .time,.stats{border-top:1px solid var(--hairline);padding-top:21px;margin-top:22px}
+.solar input{display:block;width:100%;margin:8px 0;cursor:pointer;height:32px}
+.solar output{color:var(--ember-text);font-size:18px}
+#radius{display:block;font-size:clamp(30px,3vw,45px);letter-spacing:-.05em}
+#outcome{font-size:15px;max-width:37ch;color:var(--ink-muted)}
+#presets{gap:8px}
+#presets button{padding:9px 13px}
+@media(max-width:900px){.solar{grid-template-columns:minmax(0,1fr)}.solar figure{border-right:0;border-bottom:1px solid var(--hairline);padding:10px}.solar figcaption{font-size:12px;gap:6px 12px}#presets button{padding:8px 9px}.leg span:before{width:16px}}
+
+#simulator{border-top:1px solid var(--hairline)}
+#flight{display:block;width:100%;height:clamp(580px,calc(100svh - 150px),1100px);border:0;background:#090f17}
+.flight-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:500;padding-block:10px}
+.flight-tools .wrap{gap:22px}
+.flight-tools .pill{min-height:36px;padding:7px 16px;font-size:inherit}
+.flight-tools a:not(.pill){text-decoration:none}
+.flight-tools a:not(.pill):hover{text-decoration:underline}
+@media(max-width:600px){.flight-tools{gap:6px;font-size:12px}.flight-tools .wrap{gap:10px}.flight-tools .pill{padding:5px 10px}#flight{height:max(610px,calc(100svh - 120px))}}
+@media(max-width:390px){.flight-tools .wrap{width:100%;justify-content:space-between}}

@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can two observers find zero? · Domain Representation Algebra</title>
+<style>:root{--ink:var(--swatch-102e32);--teal:var(--swatch-006453);--orange:var(--swatch-a74319);--line:var(--swatch-cdd9d5);--paper:var(--swatch-faf9f4);--muted:var(--swatch-466366)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.62 system-ui,sans-serif}
+main{width:min(1110px,92vw);margin:auto;padding-bottom:70px}
+main.reader{max-width:800px}
+nav,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+nav b{letter-spacing:.2em}
+nav a{text-decoration:none}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button,input{accent-color:var(--swatch-006453);cursor:pointer}
+button{font:inherit;border:1px solid var(--teal);color:var(--teal);background:transparent;padding:6px 16px;border-radius:50px}
+button:hover{background:var(--swatch-dfeee8)}
+:focus-visible{outline:3px solid var(--swatch-c9521f);outline-offset:4px}
+header{padding:58px 0 24px}
+h1,h2,h3{font:normal 2.5rem/1.12 Georgia,serif;text-wrap:balance;margin:.4em 0;letter-spacing:-.03em}
+h1{font-size:clamp(2.6rem,6vw,5rem);margin:.28em 0}
+h2{font-size:clamp(1.95rem,4vw,3rem)}
+h3{font-size:1.6rem}
+.eyebrow,small,th{font:600 .79rem/1.45 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.lead{font:1.38rem/1.49 Georgia,serif;color:var(--swatch-325050);max-width:790px}
+section{border-top:1px solid var(--line);margin-top:28px;padding:35px 0 12px;scroll-margin-top:8px}
+p{max-width:79ch}
+.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(18px,4vw,64px);align-items:center}
+.demo{background:var(--swatch-e7f0ec);padding:clamp(15px,3vw,35px);border-radius:10px}
+.demo svg{display:block;width:100%;max-height:325px}
+.controls{font-weight:600}
+.controls input{width:100%;margin:10px 0 18px}
+.ledger{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:1rem}
+.ledger output,td{font-variant-numeric:tabular-nums}
+.ledger output{font-weight:700}
+.first{color:var(--teal)}
+.second{color:var(--orange)}
+.note{color:var(--muted);font-size:.92rem}
+.formula{font:1.09rem/1.6 ui-monospace,monospace;border-left:3px solid var(--teal);background:var(--swatch-e8f1ec);padding:15px 20px;overflow-wrap:anywhere}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+td,th{padding:12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.72rem;letter-spacing:.075em}
+td:first-child,th:first-child{text-align:left;padding-left:2px}
+td:last-child{font-weight:700;color:var(--teal)}
+details{margin:16px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:28px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}body{font-size:16px}header{padding:30px 0 10px}nav{font-size:.82rem}td,th{padding:10px 8px}h1{font-size:2.7rem}.lead{font-size:1.24rem}.demo svg{max-height:240px}.formula{font-size:.97rem;padding:12px}section{padding-top:26px}.ledger{font-size:.92rem}}
+</style>
+<style>
+h1{max-width:960px}h2{margin-top:.1em}.grid>*{min-width:0}
+label{font-weight:600}select{display:block;width:100%;font:inherit;padding:9px;background:var(--swatch-ffffff);border-radius:7px;border:1px solid var(--muted);color:var(--ink);margin:6px 0 14px}
+input[type=checkbox]{width:19px;height:19px;margin:0 8px 0 0;vertical-align:middle}
+input[type=range]{width:100%;display:block;margin:15px 0}
+.card{border:1px solid var(--swatch-cfddd8);border-radius:10px;background:var(--paper);padding:clamp(14px,2vw,26px)}
+.card p{margin:.65rem 0}.demo svg{margin:8px auto 0;max-width:480px}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.readouts div{background:var(--swatch-ffffff);border:1px solid var(--line);text-align:center;border-radius:6px;padding:10px 0}
+.readouts output,.large{display:block;font:2rem Georgia,serif}
+.large{margin:.35em 0}.note{margin:8px 0}
+#outside{border-left:3px solid var(--orange);padding-left:14px}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+fieldset label{display:block;padding:7px 0}legend{font-weight:700;margin:0 0 7px}
+#sign{font:3.4rem Georgia,serif;display:block}footer a{margin-right:10px}
+</style><style>:root{--swatch-102e32:#102e32;--swatch-006453:#006453;--swatch-a74319:#a74319;--swatch-cdd9d5:#cdd9d5;--swatch-faf9f4:#faf9f4;--swatch-466366:#466366;--swatch-dfeee8:#dfeee8;--swatch-c9521f:#c9521f;--swatch-325050:#325050;--swatch-e7f0ec:#e7f0ec;--swatch-e8f1ec:#e8f1ec;--swatch-ffffff:#fff;--swatch-cfddd8:#cfddd8;--swatch-96afaa:#96afaa}:root[data-scheme=dark]{color-scheme:dark;--swatch-102e32:#e8ecf0;--swatch-006453:#e8ecf0;--swatch-a74319:#eca283;--swatch-cdd9d5:#46525f;--swatch-faf9f4:#1a1f26;--swatch-466366:#b9c5ce;--swatch-dfeee8:#232e36;--swatch-c9521f:#eca383;--swatch-325050:#a7c8c8;--swatch-e7f0ec:#232e36;--swatch-e8f1ec:#232e36;--swatch-ffffff:#1a1f26;--swatch-cfddd8:#46525f;--swatch-96afaa:#b9c5ce}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head><body><main>
+
+<header><div class="eyebrow">Domain Representation Algebra &nbsp; / &nbsp; Richard Cross</div>
+<h1>Can two observers find zero?</h1>
+<p class="lead">Two instruments disagree on where zero is and which way counts as positive. They can exchange readings and measure the result of an interaction. Can they build a reference they both trust?</p></header>
+<div class="grid demo">
+<div><small>01 &nbsp; / &nbsp; Synthetic interaction</small>
+<h2>Move the outside frame</h2>
+<label for="law">Interaction</label>
+<select id="law"><option value="product">Scaled product</option><option value="sum">Addition</option><option value="mean">Average</option></select>
+<div class="row"><label for="shift">Shift of world B</label><output id="offset" for="shift"></output></div>
+<input id="shift" type="range" min="-5" max="5" value="4" step="1">
+<label><input type="checkbox" id="mirror" checked>Reverse world B</label>
+<svg viewBox="0 0 380 148" role="img" aria-label="External positions of local zero and one in two possible worlds">
+<g font-size="14" fill="var(--swatch-466366)"><text x="6" y="33">A</text><text x="6" y="93">B</text>
+<path d="M36 28H360M36 88H360M198 12V116" stroke="var(--swatch-96afaa)" fill="none"/>
+<g text-anchor="middle"><text x="54" y="137">−8</text><text x="198" y="137">0</text><text x="342" y="137">8</text></g></g>
+<g id="axis"></g></svg>
+<p class="note">The simulator shows where its local 0 and 1 fall on an outside ruler. The observers see only the instrument readings.</p>
+</div>
+<div class="card" aria-live="polite"><small>Same exchange in both worlds</small>
+<div class="readouts"><div>Sensor 1<output id="one"></output></div><div>Sensor 2<output id="two"></output></div></div>
+<p class="note">Each arrow runs from the input reading to the returned reading. A separate four-probe calibration supplies the rule.</p>
+<p id="rule"></p>
+<button type="button" id="reveal" aria-expanded="false" aria-controls="outside">Add two outside marks</button>
+<p id="outside" hidden></p>
+</div></div>
+<section><small>02 &nbsp; / &nbsp; What the tests distinguish</small><h2>Agreement has a limit</h2>
+<p>The product has two special inputs. Zero absorbs anything it meets. One leaves the other input unchanged. Each instrument can infer the other’s unit interval from how its own return changes when both inputs vary.</p>
+<div class="scroll"><table><thead><tr><th>Interaction</th><th>Cases</th><th>Reference recovered</th></tr></thead>
+<tbody><tr><td>Average</td><td>144</td><td>No unique zero</td></tr>
+<tr><td>Addition</td><td>144</td><td>Shared zero</td></tr>
+<tr><td>Product</td><td>144</td><td>Shared zero and unit</td></tr></tbody></table></div>
+<p>Together the instruments predicted all <b>13,824</b> held-out readings. The same readings also fit <b>432</b> worlds with a different external zero or direction. Giving the observers one outside zero still leaves a reflection possible. Two distinct, ordered outside values fix this affine ambiguity.</p>
+<details><summary>When should an instrument withhold a direction?</summary>
+<p>Allow an error of at most ε in each of four returns. A difference of differences can move by 4ε. Withhold the sign whenever that interval reaches zero. Each row tests all 16 error extremes per receiver and setup.</p>
+<div class="scroll"><table><thead><tr><th>ε</th><th>Certified</th><th>Withheld</th><th>Wrong if certified</th><th>Reversed if unguarded</th></tr></thead>
+<tbody><tr><td>1/100</td><td>4608</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>4464</td><td>144</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>4080</td><td>528</td><td>0</td><td>48</td></tr></tbody></table></div>
+<p>These are worst-case tests of the internal direction with exact input controls. The counts give no probability for real instruments.</p></details></section>
+<section id="c9"><small>03 &nbsp; / &nbsp; The C9 correspondence</small>
+<h2>One signed reading separates two maps</h2>
+<p>C9 has already narrowed the normalized map to +M or −M under its geometric assumptions. Both preserve the same quadratic form. Pair the image of the first product cycle a ⊗ c with the second marked surface vector t₂. The two candidates give opposite unit values.</p>
+<div class="grid demo"><div><fieldset><legend>Reverse a choice in the period comparison</legend>
+<label><input type="checkbox" class="flip">First elliptic cycle pair</label>
+<label><input type="checkbox" class="flip">Second elliptic cycle pair</label>
+<label><input type="checkbox" class="flip">Square root of m</label>
+<label><input type="checkbox" class="flip">Square root of d</label>
+</fieldset><p class="note">Start with positive real parts for the first dx/y periods, positive imaginary √m, positive √d and the recorded W orientation. A cycle change re-labels the source. A root change can change the map.</p></div>
+<div class="card" aria-live="polite"><small>Compatible under these choices</small>
+<output class="first" id="sign"></output>
+<div class="ledger"><span>Oriented pairing</span><output id="pair"></output><span>Before division by 48</span><output id="raw"></output><span>Determinant</span><output>1/12</output><span>Periods overlapping +M</span><output id="pos"></output><span>Periods overlapping −M</span><output id="neg"></output></div></div></div>
+<p>The first transported period is approximately +0.42618139947 in the starting convention. The first reference period is approximately −0.42618139947. The other three entries agree with the same choice of sign. All four use the same period data.</p>
+<p><b>The historical sign stays open.</b> This displays the consequence of a specified orientation. An independently marked graph intersection would test which convention the historical correspondence used.</p>
+</section>
+<section id="evidence"><small>04 &nbsp; / &nbsp; Review the evidence</small>
+<h2>Two separate tests</h2>
+<p>The first test uses synthetic readings and exact rational arithmetic. The second combines the C3 and C8 form scales with C9’s marking and four intervals from the v17 replay. Their shared question is which changes can leave every available reading untouched.</p>
+
+</section>
+
+</main>
+<script>
+const by=id=>document.getElementById(id),fmt=x=>String(x).replace('-','−');
+const tests=[{"signs": [1, 1, 1, 1], "plus": 0, "minus": 4}, {"signs": [1, 1, 1, -1], "plus": 4, "minus": 0}, {"signs": [1, 1, -1, 1], "plus": 4, "minus": 0}, {"signs": [1, 1, -1, -1], "plus": 0, "minus": 4}, {"signs": [1, -1, 1, 1], "plus": 4, "minus": 0}, {"signs": [1, -1, 1, -1], "plus": 0, "minus": 4}, {"signs": [1, -1, -1, 1], "plus": 0, "minus": 4}, {"signs": [1, -1, -1, -1], "plus": 4, "minus": 0}, {"signs": [-1, 1, 1, 1], "plus": 4, "minus": 0}, {"signs": [-1, 1, 1, -1], "plus": 0, "minus": 4}, {"signs": [-1, 1, -1, 1], "plus": 0, "minus": 4}, {"signs": [-1, 1, -1, -1], "plus": 4, "minus": 0}, {"signs": [-1, -1, 1, 1], "plus": 0, "minus": 4}, {"signs": [-1, -1, 1, -1], "plus": 4, "minus": 0}, {"signs": [-1, -1, -1, 1], "plus": 4, "minus": 0}, {"signs": [-1, -1, -1, -1], "plus": 0, "minus": 4}];
+function update(){
+ const h=+by('shift').value, s=by('mirror').checked?-1:1, key=by('law').value;
+ by('offset').textContent=fmt(h);
+ by('axis').innerHTML=[[0,1,28,'#006453'],[h,s,88,'#a74319']].map(([t,k,y,col])=>{
+ const x=198+18*t,x1=x+54*k;
+ return '<g fill="'+col+'" font-size="14" text-anchor="middle"><path stroke="'+col+'" stroke-width="3" d="M'+x+' '+y+'H'+x1+'"/><circle cx="'+x+'" cy="'+y+'" r="6"/><path d="M'+x1+' '+y+'l'+(-11*k)+' -7v14Z"/><text x="'+x+'" y="'+(y+23)+'">0</text><text x="'+x1+'" y="'+(y+23)+'">1</text></g>';
+ }).join('');
+ const z={product:-2,sum:1,mean:.5}[key];
+ by('one').textContent='19 → '+fmt(7+6*z); by('two').textContent='5 → '+fmt(-4-9*z);
+ by('rule').textContent={product:'The product fixes zero at (7, −4) and one at (13, −13) on the two instruments. Both worlds give these same marks.',sum:'Addition identifies (7, −4) as the shared zero. The unit and direction remain free.',mean:'Averaging equal inputs returns those same inputs. Every equal pair qualifies, so zero stays undetermined.'}[key];
+ const marks=[0,1].map(x=>7+2*(x-h)/s);
+ by('outside').textContent='Give sensor 1 the external values 0 and 1. In A it reads (7, 9). In B it reads ('+marks.map(fmt).join(', ')+'). '+(h===0&&s===1?'These frames coincide.':'The ordered pair separates the frames.');
+}
+function sign(){
+ const k=Array.from(document.querySelectorAll('.flip'),x=>x.checked?-1:1);
+ const trial=tests.find(t=>t.signs.every((v,i)=>v===k[i]));
+ const prefix=trial.plus===4?'+':'−';
+ by('sign').textContent=prefix+'M';by('pair').textContent=prefix+'1';by('raw').textContent=prefix+'48';
+ by('pos').textContent=trial.plus+' / 4';by('neg').textContent=trial.minus+' / 4';
+}
+by('reveal').onclick=()=>{const x=by('outside');x.hidden=!x.hidden;by('reveal').setAttribute('aria-expanded',String(!x.hidden));by('reveal').textContent=x.hidden?'Add two outside marks':'Hide outside marks'};
+by('shift').oninput=by('law').onchange=by('mirror').onchange=update;
+document.querySelectorAll('.flip').forEach(x=>x.onchange=sign);update();sign();
+</script></body></html>

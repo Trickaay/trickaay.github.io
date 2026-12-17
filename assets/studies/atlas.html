@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VisiLang · Visual grammar atlas</title>
+<style>
+:root{
+  --paper:var(--swatch-f5f3ed);--card:var(--swatch-fffef9);--ink:var(--swatch-202822);--minor:var(--swatch-58635e);--line:var(--swatch-d9d9cd);--faint:var(--swatch-e9e8df);
+  --teal:var(--swatch-14675f);--rust:var(--swatch-b24924);--tint:var(--swatch-e7f2ed);--grid:var(--swatch-dedfd4);--bg:var(--swatch-fafaf5);--glyph:var(--swatch-172e2c);
+  --code:var(--swatch-173734);--mint:var(--swatch-a7dfcf);--serif:Georgia,"Times New Roman",serif;--mono:Consolas,monospace;
+  --drawing:112px;--rule:1px solid var(--line);color-scheme:inherit
+}
+:root.dark{
+  --paper:var(--swatch-161b19);--card:var(--swatch-202724);--ink:var(--swatch-f4f1e6);--minor:var(--swatch-bec7be);--line:var(--swatch-414943);--faint:var(--swatch-353b37);
+  --teal:var(--swatch-83d6c4);--rust:var(--swatch-ff9d74);--tint:var(--swatch-273e37);--grid:var(--swatch-38443d);--bg:var(--swatch-1c221f);--glyph:var(--swatch-f4f1e6);
+  --code:var(--swatch-0e2423);--mint:var(--swatch-a7dfcf);color-scheme:dark
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;background:transparent;padding:0}
+button,a,textarea{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button:hover,a:hover{color:var(--teal)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;z-index:1}
+h1,h2,h3,p,dl,dd,pre{margin:0}
+h1,h2,h3,.brand{font:normal 28px/1.12 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(42px,4.4vw,65px);letter-spacing:-.055em}
+em{color:var(--rust)}
+h2{font-size:27px}
+h2 span,.kicker,.stamp,#position,#challenge .cap span{font:600 11px/1.25 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+h2 span{vertical-align:middle;margin-right:12px;color:var(--rust);font-size:14px;letter-spacing:.04em}
+h3{font-size:22px;letter-spacing:-.02em}
+p{color:var(--minor)}
+code,pre{font-family:var(--mono)}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon-btn{width:36px;height:36px;border-radius:50%}
+.icon-btn:hover{background:var(--faint)}
+.wrap{width:min(92%,1376px);margin:auto}
+header{border-top:4px solid var(--rust);border-bottom:var(--rule)}
+.bar,.brand,.right,nav,.intro,.row,.tools,.segments,.legend,.legend span,.cap,.identity,.source-head,footer,#inputChoice,#proposals,#blindBar{
+  display:flex;align-items:center
+}
+.bar{height:72px;gap:clamp(32px,5vw,90px)}
+.brand{gap:7px;font-weight:bold;font-size:29px;letter-spacing:-.05em}
+nav{gap:30px;font-size:14px;color:var(--minor);font-weight:550}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.right{margin-left:auto;gap:14px}
+.btn,.toggle,.segments{border:var(--rule);border-radius:7px;background:var(--card);font-size:13px;font-weight:600}
+.btn{padding:9px 16px}
+.btn:hover,.toggle:hover,.segments button:hover{border-color:var(--teal);background:var(--tint);color:var(--teal)}
+.btn.primary,#review{background:var(--code);color:var(--swatch-f8faf3);border:1px solid var(--swatch-375753)}
+.btn.primary:hover,#review:hover{background:var(--swatch-23564e)}
+.intro{padding:32px 0 30px;flex-wrap:wrap;column-gap:20px}
+.intro p{flex-basis:100%;font-size:clamp(16px,1.25vw,18px);margin-top:9px}
+.stamp{color:var(--minor);padding:6px 10px;border:var(--rule);border-radius:4px;letter-spacing:.08em;margin-top:9px}
+.stamp span{color:var(--rust)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,29vw,422px);gap:clamp(22px,2.3vw,40px);align-items:start}
+.studies,aside,.plate,.identity>div{min-width:0}
+.row,.cap,footer,.source-head,#inputChoice{justify-content:space-between}
+.row{gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.tools{gap:9px}
+.toggle{padding:7px 12px;height:36px}
+.toggle[aria-pressed=true]{background:var(--tint);color:var(--teal);border-color:var(--teal)}
+.segments{padding:3px;gap:2px;font-variant-numeric:tabular-nums}
+.segments button{border-radius:4px;padding:4px 10px;gap:3px;min-height:28px;line-height:1.2}
+.segments button[aria-pressed=true]{color:var(--card);background:var(--teal)}
+[data-size] span{display:none}
+[data-size][aria-pressed=true] span{display:inline}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plate,aside,.lesson,.index,dialog{background:var(--card);border:var(--rule);border-radius:12px;box-shadow:0 2px 3px #34230505}
+.plate{overflow:hidden}
+.plate h3{padding:16px 18px;display:flex;align-items:center;gap:11px}
+.plate h3 span{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--ink);color:var(--card);border-radius:50%;font:600 14px var(--mono)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:radial-gradient(circle at center,var(--grid) .85px,transparent 1px) center center/14px 14px,var(--bg);border-block:var(--rule)}
+.sample{position:relative;display:flex;flex-direction:column;gap:0;min-height:204px;padding:14px 3px 20px;width:100%;border-radius:0}
+.sample+.sample{border-left:var(--rule)}
+.sample strong{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.sample small{font:14px var(--mono);color:var(--minor);margin-top:5px}
+.sample[aria-pressed=true],.tile[aria-pressed=true]{
+  color:var(--teal);background:color-mix(in srgb,var(--tint) 65%,transparent);
+  box-shadow:inset 0 0 0 2px var(--teal)
+}
+.sample[aria-pressed=true]::after{content:"";position:absolute;right:10px;top:10px;background:var(--teal);width:7px;height:7px;border-radius:50%}
+.sample:focus-visible,.tile:focus-visible{outline-offset:-4px}
+.sample:hover,.tile:hover{background-color:var(--tint);color:var(--teal)}
+.plate p{font-size:14px;padding:13px 10px;text-align:center}
+.art{display:flex;align-items:center;justify-content:center;height:131px;width:100%;margin-bottom:5px}
+.glyph{display:block;color:var(--glyph);width:var(--drawing);max-width:100%;height:auto;overflow:visible;flex-shrink:0}
+.glyph .block{color:var(--rust)}
+.glyph .loop{color:var(--teal)}
+.mono .glyph,.mono .glyph *{color:var(--ink)}
+.legend{gap:18px;padding-top:16px;color:var(--minor);font-size:13px;flex-wrap:wrap}
+.legend strong{font-weight:600;color:var(--ink)}
+.legend span{gap:7px}
+.square,.ring{display:inline-block;width:11px;height:11px;background:var(--rust)}
+.ring{background:none;border:2.5px solid var(--teal);border-radius:50%;width:13px;height:13px}
+.mono .ring{border-color:var(--ink)}
+.mono .square{background:var(--ink)}
+.legend svg{fill:currentColor}
+section+section{margin-top:30px;padding-top:23px;border-top:var(--rule)}
+section,aside{scroll-margin-top:18px}
+.muted{font-size:14px;color:var(--minor)}
+.index{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:hidden}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:17px 5px 13px;min-width:0;font-size:13px;line-height:1.25;font-weight:550}
+.tile+.tile{border-left:var(--rule)}
+.tile .glyph{width:51px}
+.tile span{max-width:11ch;overflow-wrap:anywhere}
+#blindBar{margin-top:16px;gap:12px;justify-content:flex-end}
+#challenge p{margin:14px 0}
+#answers div{border-block-start:var(--rule);padding:12px 0;font-weight:600}
+#answers div:last-child{border-block-end:var(--rule)}
+.blind:not(.answers-open) .sample strong,.blind:not(.answers-open) .sample small,.blind .plate p,.blind #key,.blind .intro p,.blind #walk,.blind #glyphs,.blind nav{display:none}
+.blind .sample{min-height:180px;padding-block:16px}
+.blind .plate h3{font-size:0}
+.blind .plate h3 span{font-size:14px}
+aside{overflow:hidden;position:sticky;top:12px}
+.cap{color:var(--minor);border-bottom:var(--rule);padding:16px 21px}
+.cap strong{color:var(--teal);font-size:12px}
+.content{padding:18px 21px}
+.identity{gap:12px}
+#zoom{flex-shrink:0;position:relative;border:var(--rule);border-radius:7px;background:var(--bg);padding:5px;cursor:zoom-in}
+#zoom .icon{position:absolute;right:0;top:0;width:14px;height:14px;stroke:var(--teal)}
+#zoom:hover{border-color:var(--teal)}
+#lens{width:min(570px,94%)}#lens .row{margin-bottom:6px}
+#lensKicker{color:var(--rust)}
+#lensName{font-size:32px}
+#scales{display:flex;align-items:end;justify-content:space-evenly;gap:7px;margin:20px 0;padding:25px 10px 16px;
+  background:radial-gradient(circle at center,var(--grid) .85px,transparent 1px) center center/14px 14px,var(--bg);
+  border:var(--rule);border-radius:7px}
+#scales>div{display:grid;justify-items:center;font:13px var(--mono);gap:12px}
+#scales .glyph{align-self:end}
+#question{font-family:var(--serif);font-size:21px;color:var(--ink);line-height:1.3}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+#lens .actions{border-top:var(--rule);margin-top:22px;padding-top:18px}
+#noteCount{color:var(--minor);font-size:13px}
+#inspectStep{color:var(--minor);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#inspector:focus{outline:none}
+#preview .glyph{width:59px}
+.identity h2{font-size:25px;line-height:1.05;margin-bottom:4px}
+.identity code{color:var(--teal);font-size:13px;overflow-wrap:anywhere}
+#meaning{margin:14px 0;font-size:15px}
+.formula{border-left:3px solid var(--rust);padding:11px 15px 13px;background:var(--paper);border-radius:0 5px 5px 0}
+.formula .kicker{color:var(--rust)}
+#maths{font:24px/1.3 Cambria,"Cambria Math",var(--serif);margin:5px 0 3px}
+#detail,.footnote{font-size:13px}
+dl{margin-top:11px;font-size:13px}
+dl>div{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:baseline;padding:5px 0}
+dt{color:var(--minor)}
+dd{overflow-wrap:anywhere;line-height:1.35}
+#notation{font:18px "Cambria Math",Cambria,var(--serif)}
+#inputChoice{gap:8px;flex-wrap:wrap;padding-top:10px;border-top:var(--rule);font-size:13px;margin-top:6px}
+#inputChoice .segments button{min-height:25px;padding-inline:7px}
+.source{background:var(--code);color:var(--swatch-f7faf7);padding:0 21px 16px}
+.source-head{gap:8px;border-bottom:1px solid #ffffff29;margin-bottom:12px}
+.source-head>div{display:flex;gap:16px}
+.source button{font-size:13px;color:var(--swatch-c2d2cb);padding:12px 0;gap:3px}
+.source button[aria-pressed=true]{color:var(--swatch-ffffff);font-weight:600;box-shadow:0 2px 0 var(--mint)}
+.source button:hover{color:var(--mint)}
+pre{line-height:1.52;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre span{color:var(--mint)}
+.footnote{padding:14px 21px;color:var(--minor)}
+#back{display:none;padding:0 21px 18px}
+.text{font-weight:600;color:var(--teal);font-size:14px}
+.text:hover{text-decoration:underline}
+.lesson{overflow:hidden}
+#steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:var(--rule)}
+#steps button{gap:10px;font-weight:600;font-size:14px;line-height:1.3;padding:14px 5px}
+#steps .glyph{width:36px}
+#steps button+button{border-left:var(--rule)}
+#steps button[aria-pressed=true]{color:var(--teal);background:var(--tint);box-shadow:inset 0 -3px var(--teal)}
+#steps button:focus-visible{outline-offset:-4px}
+.orbit{display:flex;align-items:center;justify-content:center;padding:25px 14px 15px;gap:clamp(10px,2vw,30px)}
+.orbit span{display:grid;place-items:center;gap:6px;color:var(--minor);font:14px var(--mono)}
+.orbit b{border:var(--rule);border-radius:50%;width:50px;height:50px;display:grid;place-items:center;font:24px var(--serif);color:var(--ink)}
+.orbit span:first-child b,.orbit span:last-child b{color:var(--teal);border-color:var(--teal);background:var(--tint)}
+.orbit .icon{margin-top:20px;color:var(--minor)}
+.orbit .marked b{outline:2px solid var(--rust);outline-offset:3px}
+.explain{padding:12px 24px 24px}
+.explain p{margin:10px 0}
+#proposals{gap:15px;margin-top:16px;flex-wrap:wrap;font-size:14px}
+#proposals strong{font-weight:600}
+footer{margin:40px 0 24px;border-top:var(--rule);padding-top:18px;color:var(--minor);font-size:13px;gap:10px;flex-wrap:wrap}
+dialog{width:min(475px,95%);padding:24px;color:inherit}
+dialog::backdrop{background:#172e2c75;backdrop-filter:blur(3px)}
+dialog p{margin:12px 0}
+dialog label{display:block;margin:18px 0 6px;font-weight:600}
+dialog textarea{width:100%;resize:vertical;border:var(--rule);border-radius:5px;background:var(--bg);padding:12px}
+#context{font-size:13px;color:var(--teal);overflow-wrap:anywhere}
+#vote button{flex:1;padding:7px 4px}
+@media(max-height:900px){aside{position:static}}
+@media(max-width:1210px){
+  .wrap{width:94%}.plates{gap:12px}.layout{gap:20px;grid-template-columns:minmax(0,1fr) 335px}
+  .toggle{padding-inline:9px}.tools{gap:6px}.tile{font-size:12px}.intro{padding:26px 0}
+  .content,.cap,.footnote,.source{padding-inline:16px}.plate h3{font-size:20px}
+  .segments button{padding-inline:8px}
+  .tile span{max-width:100%}
+}
+@media(max-width:1060px){
+  .layout{grid-template-columns:minmax(0,1fr)}.tile span{max-width:11ch}
+  .wrap{width:min(92%,890px)}
+  aside{position:static}#back{display:inline-flex}
+  .bar{gap:28px}nav{gap:18px}
+  .blind #challenge{grid-row:1}.blind #answers{display:flex;gap:20px;flex-wrap:wrap}
+  .blind #challenge p:last-child{display:none}.blind #answers div{border:0;padding:0}
+  .blind #challenge h2{font-size:22px}.blind #challenge p{margin:6px 0}
+  .blind #challenge .cap{display:none}
+  .tile{font-size:13px}
+}
+@media(max-width:750px){
+  .bar{height:61px;gap:5px}nav{display:none}.right{gap:7px}.brand{font-size:25px;gap:4px}
+  .brand svg{width:30px}.intro{gap:8px;padding:20px 0 24px}.intro p{margin:0}
+  .stamp{margin-top:4px}.plate h3{padding:12px;gap:8px}
+  .plate p,.sample strong{font-size:13px}.tools{width:100%;gap:8px}
+  #pair .row{gap:12px}.sample{min-height:165px;padding:9px 2px 15px}
+  .art{height:116px}.legend{gap:12px}.legend strong{display:none}
+  .index{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile:nth-child(n+5){border-top:var(--rule)}.tile:nth-child(5){border-left:none}
+  .tile{font-size:13px;padding:12px 3px}.row{gap:7px}
+  .orbit{gap:clamp(5px,2vw,12px)}.orbit b{width:40px;height:40px}
+  .explain{padding:14px 18px 18px}#steps button{flex-direction:column;font-size:13px}
+}
+@media(max-width:610px){
+  .plates{grid-template-columns:1fr}.stamp{display:none}
+  .intro h1{font-size:clamp(32px,9.8vw,46px)}h2{font-size:24px}
+  .bar .btn{font-size:12px;padding:8px 10px}
+  .sample{min-height:160px}.plate p{padding:9px 4px}
+  .plate h3{font-size:19px;padding:10px 14px}.plate h3 span{width:22px;height:22px;font-size:13px}
+  .tools{flex-wrap:wrap;gap:5px}.tools .segments button{padding:4px 7px}
+  .toggle{padding-inline:7px;gap:5px}.tools button{font-size:12px}.legend{justify-content:center}
+  .blind .sample{min-height:136px;padding:6px 0}.blind .plate h3{padding:5px 12px}
+  .blind .intro{padding:12px 0}.blind .intro h1{font-size:28px}
+  .blind .layout{gap:10px}.blind #pairTitle{display:none}
+  .muted{font-size:13px}.orbit b{width:34px;height:34px;font-size:21px}.orbit .icon{width:14px}
+  .tile{font-size:12px}#vote{flex-wrap:wrap}#vote button{flex-basis:45%}
+}
+@media(max-width:390px){
+  dialog{padding:16px}#scales{padding-inline:3px}
+  .tools .toggle .icon{display:none}.tools .segments button{padding-inline:5px}
+  .orbit{gap:4px}.plate h3{padding:8px}.legend{gap:9px;font-size:12px}
+  #review .icon{display:none}.right{gap:2px}.index{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile:nth-child(4){border-top:var(--rule);border-left:none}.tile:nth-child(5){border-left:var(--rule)}
+}
+@media(max-width:980px){nav{display:none}}
+</style>
+<style>:root{--swatch-f5f3ed:#f5f3ed;--swatch-fffef9:#fffef9;--swatch-202822:#202822;--swatch-58635e:#58635e;--swatch-d9d9cd:#d9d9cd;--swatch-e9e8df:#e9e8df;--swatch-14675f:#14675f;--swatch-b24924:#b24924;--swatch-e7f2ed:#e7f2ed;--swatch-dedfd4:#dedfd4;--swatch-fafaf5:#fafaf5;--swatch-172e2c:#172e2c;--swatch-173734:#173734;--swatch-a7dfcf:#a7dfcf;--swatch-161b19:#161b19;--swatch-202724:#202724;--swatch-f4f1e6:#f4f1e6;--swatch-bec7be:#bec7be;--swatch-414943:#414943;--swatch-353b37:#353b37;--swatch-83d6c4:#83d6c4;--swatch-ff9d74:#ff9d74;--swatch-273e37:#273e37;--swatch-38443d:#38443d;--swatch-1c221f:#1c221f;--swatch-0e2423:#0e2423;--swatch-f8faf3:#f8faf3;--swatch-375753:#375753;--swatch-23564e:#23564e;--swatch-f7faf7:#f7faf7;--swatch-c2d2cb:#c2d2cb;--swatch-ffffff:#fff}:root[data-scheme=dark]{color-scheme:dark;--swatch-f5f3ed:#232e36;--swatch-fffef9:#1a1f26;--swatch-202822:#e8ecf0;--swatch-58635e:#b9c5ce;--swatch-d9d9cd:#46525f;--swatch-e9e8df:#232e36;--swatch-14675f:#87e8de;--swatch-b24924:#e7a188;--swatch-e7f2ed:#232e36;--swatch-dedfd4:#232e36;--swatch-fafaf5:#1a1f26;--swatch-172e2c:#e8ecf0;--swatch-173734:#e8ecf0;--swatch-a7dfcf:#46525f;--swatch-161b19:#e8ecf0;--swatch-202724:#e8ecf0;--swatch-f4f1e6:#232e36;--swatch-bec7be:#46525f;--swatch-414943:#b9c5ce;--swatch-353b37:#e8ecf0;--swatch-83d6c4:#94dccc;--swatch-ff9d74:#46525f;--swatch-273e37:#e8ecf0;--swatch-38443d:#b9c5ce;--swatch-1c221f:#e8ecf0;--swatch-0e2423:#e8ecf0;--swatch-f8faf3:#1a1f26;--swatch-375753:#a8c8c4;--swatch-23564e:#9ad6cc;--swatch-f7faf7:#1a1f26;--swatch-c2d2cb:#46525f;--swatch-ffffff:#1a1f26}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="closed" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0ZM3 3l18 18"/></symbol>
+    <symbol id="ink" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3v18a9 9 0 0 1 0-18Z"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1Zm10-10 4 4M14 20h7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M14 5V3H4v12h1"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="shuffleIcon" viewBox="0 0 24 24"><path d="M3 5c9 0 9 14 18 14m-4-4 4 4-4 4M3 19q4 0 7-5m4-5q3-4 7-4m-4-4 4 4-4 4"/></symbol>
+  </defs>
+</svg>
+<header id="compare">
+  <div class="wrap bar">
+    <span class="lab-name">VisiLang · Visual grammar</span>
+    
+    <div class="right">
+      <button id="theme" class="icon-btn" aria-label="Dark theme" aria-pressed="false" title="Change theme"><svg class="icon"><use href="#moon"/></svg></button>
+      <button id="review" class="btn"><svg class="icon"><use href="#pencil"/></svg>Reading notes</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Visual grammar <em>atlas</em></h1>
+    <span class="stamp">Design study <span>01</span></span>
+    <p>Can you tell a plain integer from a checked order by the shape of the glyph alone?</p>
+  </div>
+  <div class="layout">
+    <div class="studies">
+      <section aria-labelledby="pairTitle" id="pair">
+        <div class="row">
+          <h2 id="pairTitle"><span>01</span>Factorisation</h2>
+          <div class="tools">
+            <div class="segments" role="group" aria-label="Drawing size">
+              <button data-size="24" aria-pressed="false">24<span> px</span></button>
+              <button data-size="56" aria-pressed="false">56<span> px</span></button>
+              <button data-size="112" aria-pressed="true">112<span> px</span></button>
+            </div>
+            <button id="mono" class="toggle" aria-pressed="false"><svg class="icon"><use href="#ink"/></svg>Mono</button>
+            <button id="hide" class="toggle" aria-pressed="false"><svg class="icon"><use href="#eye"/></svg><span>Hide labels</span></button>
+          </div>
+        </div>
+        <div class="plates">
+          <article class="plate">
+            <h3><span>A</span>Attached mark</h3>
+            <div class="pair" id="pairA"></div>
+            <p>The input sits above the fork.</p>
+          </article>
+          <article class="plate">
+            <h3><span>B</span>Outer frame</h3>
+            <div class="pair" id="pairB"></div>
+            <p>The input surrounds the fork.</p>
+          </article>
+        </div>
+        <div class="legend" id="key">
+          <strong>Reading the glyph</strong>
+          <span><i class="square"></i>Integer</span><span><i class="ring"></i>Checked order</span>
+          <span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2v7l-8 9m8-9 8 9" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="4" cy="18" r="3.5"/><circle cx="20" cy="18" r="3.5"/></svg>Factorise</span>
+        </div>
+        <div id="blindBar" hidden>
+          <button id="shuffle" class="btn"><svg class="icon"><use href="#shuffleIcon"/></svg>Shuffle</button>
+          <button id="reveal" class="btn primary">Reveal answers</button>
+        </div>
+      </section>
+      <section id="glyphs" aria-labelledby="indexTitle">
+        <div class="row">
+          <h2 id="indexTitle"><span>02</span>Glyph index</h2>
+          <span class="muted">Select a glyph to inspect it</span>
+        </div>
+        <div class="index" id="index"></div>
+      </section>
+      <section id="walk" aria-labelledby="walkTitle">
+        <div class="row">
+          <h2 id="walkTitle"><span>03</span>Order study</h2>
+          <span class="muted">Worked example · N = 15, a = 2</span>
+        </div>
+        <div class="lesson">
+          <div id="steps" role="group" aria-label="Inspect a step"></div>
+          <div class="orbit" id="orbit" aria-label="Remainders from powers of 2 modulo 15"></div>
+          <div class="explain">
+            <h3 id="stepTitle"></h3>
+            <div id="proposals" hidden>
+              <strong>Try a proposed order</strong>
+              <div class="segments" role="group" aria-label="Proposed order">
+                <button data-r="3">r = 3</button><button data-r="4">r = 4</button><button data-r="8">r = 8</button>
+              </div>
+            </div>
+            <p id="stepText" aria-live="polite"></p>
+            <div class="actions"><button class="text" id="next"></button>
+              <button class="text" id="inspectStep">Inspect request</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <aside id="inspector" aria-label="Selected operation">
+      <div class="cap"><strong class="kicker">Glyph inspector</strong><span id="position"></span></div>
+      <div class="content">
+        <div class="identity">
+          <button id="zoom" aria-label="Enlarge glyph and read the design idea" title="Enlarge and inspect the drawing">
+            <span id="preview"></span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-8 8M4 14v6h6"/></svg>
+          </button>
+          <div><h2 id="name" aria-live="polite"></h2><code id="symbol"></code></div>
+        </div>
+        <p id="meaning"></p>
+        <div class="formula"><div class="kicker">Illustrative result</div><div id="maths"></div><p id="detail"></p></div>
+        <dl>
+          <div><dt>Notation</dt><dd id="notation"></dd></div>
+          <div><dt>Text spelling</dt><dd><code id="ascii"></code></dd></div>
+          <div><dt>Input</dt><dd><code id="type"></code></dd></div>
+          <div><dt>Returns</dt><dd><code id="result"></code></dd></div>
+        </dl>
+        <div id="inputChoice" hidden>
+          <span>Compare the same number</span>
+          <div class="segments"><button data-n="15">n = 15</button><button data-n="4">n = 4</button></div>
+        </div>
+      </div>
+      <div class="source">
+        <div class="source-head">
+          <div role="group" aria-label="Record view">
+            <button id="request" aria-pressed="true">Typed request</button>
+            <button id="visual" aria-pressed="false">Visual object</button>
+          </div>
+          <button id="copyBtn" aria-label="Copy record" title="Copy record"><svg class="icon"><use href="#copy"/></svg><span></span></button>
+        </div>
+        <pre id="record" tabindex="0"></pre>
+      </div>
+      <div class="footnote">Static examples · No evaluator runs here.<br>The typed request defines the operation and its inputs. A drawing grants no permissions.</div>
+      <button id="back" class="text">Back to selection ↑</button>
+    </aside>
+    <aside id="challenge" hidden>
+      <div class="cap"><strong class="kicker">Shape check</strong><span>01 / 02</span></div>
+      <div class="content">
+        <h2>Which input is a checked order?</h2>
+        <p>Pick one glyph in each pair. The positions are shuffled independently.</p>
+        <div id="answers" aria-live="polite"></div>
+        <p>Use Reading notes to record what helped you decide. Your picks stay on this page.</p>
+      </div>
+    </aside>
+  </div>
+  <noscript>Enable local JavaScript to draw and inspect these glyphs.</noscript>
+  
+</main>
+<dialog id="lens" aria-labelledby="lensName">
+  <div class="row">
+    <div class="kicker" id="lensKicker"></div>
+    <button class="icon-btn" id="closeLens" aria-label="Close enlargement"><svg class="icon"><use href="#cross"/></svg></button>
+  </div>
+  <h2 id="lensName"></h2>
+  <div id="scales"></div>
+  <p id="cue"></p>
+  <p id="question"></p>
+  <div class="actions">
+    <button class="text" id="prevLens">← Previous</button>
+    <button class="text" id="nextLens">Next →</button>
+  </div>
+</dialog>
+<dialog id="notes" aria-labelledby="notesTitle">
+  <div class="row">
+    <h2 id="notesTitle">Reading notes</h2>
+    <button class="icon-btn" id="dismiss" aria-label="Close notes"><svg class="icon"><use href="#cross"/></svg></button>
+  </div>
+  <p>Which treatment made the input easier to recognise?</p>
+  <div id="vote" class="segments" role="group" aria-label="Design preference">
+    <button aria-pressed="false">A · Mark</button><button aria-pressed="false">B · Frame</button><button aria-pressed="false">Neither</button><button aria-pressed="true">Undecided</button>
+  </div>
+  <label for="comment">What did you see first?</label>
+  <textarea id="comment" rows="5" placeholder="Which shapes did you confuse? What would you change?"></textarea>
+  <div id="context"></div>
+  <div id="noteCount" aria-live="polite"></div>
+  <p class="muted">Notes follow the selected drawing. Save them together before reloading or closing this page. Choices are provisional.</p>
+  <button id="save" class="btn primary">Save notes as .md</button>
+</dialog>
+<script id="model">
+'use strict';
+const Atlas = (() => {
+  const schema = 'visilang.math-query.v0.1-candidate';
+  const drawing = 'visilang.atlas.visual.draft-01';
+  // The seven rc1 templates are presentation aliases. Request roles come from SEMANTICS.
+  const entries = [
+    {
+      symbol_id:'arith.factor.integer', reference_operation:'arithmetic.factor_integer',
+      roles:['n'], argument_type:'Z≥2', result_type:'PrimeExponents[Z]',
+      glyph:'𝔉ℤ(n)', ascii:'factor_integer(n)',
+      short:'Factor integer', title:'Factor an integer', shape:'integer',
+      meaning:'Split a whole number into primes and count how often each one appears.',
+      maths:'15 = 3 · 5', note:'The primes 3 and 5 each occur once.'
+    },
+    {
+      symbol_id:'arith.order.mod', reference_operation:'arithmetic.order.discover',
+      roles:['N','a'], argument_type:'UnitGroup(Z/NZ)', result_type:'CertifiedOrder[ZModUnits]',
+      glyph:'ordₙ(a)', ascii:'ord_N(a)',
+      short:'Find order', title:'Discover the order', shape:'discover',
+      meaning:'Find the first positive power of 2 that leaves a remainder of 1 when divided by 15.',
+      maths:'ord₁₅(2) = 4', note:'The first return to 1 takes four steps.'
+    },
+    {
+      symbol_id:'arith.order.certificate', reference_operation:'arithmetic.order.verify',
+      roles:['N','a','r'], argument_type:'(N,a,r), gcd(N,a)=1', result_type:'CertifiedOrder[ZModUnits]',
+      glyph:'CertOrd(N,a,r)', ascii:'cert_order(N,a,r)',
+      short:'Verify order', title:'Verify an order', shape:'verify',
+      meaning:'Test a proposed return time. It must bring us back to 1 for the first time.',
+      maths:'2⁴ ≡ 1 (mod 15)', note:'The only prime divisor of 4 is 2. Halving the exponent gives 2² ≡ 4, so the return is minimal.'
+    },
+    {
+      symbol_id:'arith.factor.order', reference_operation:'arithmetic.factor_order',
+      roles:['N','a','r'], argument_type:'CertifiedOrder', result_type:'PrimeExponents[Order]',
+      glyph:'𝔉ℤ(r)', ascii:'factor_order(r)',
+      short:'Factor order', title:'Factor a checked order', shape:'order',
+      meaning:'Recheck that 4 is the order of 2 modulo 15, then split that count into primes.',
+      maths:'4 = 2²', note:'Two factors of 2. The request retains the modulus and base that give 4 its meaning.'
+    },
+    {
+      symbol_id:'poly.cyclotomic.product', reference_operation:'polynomial.cyclotomic.decompose',
+      roles:['N','a','r'], argument_type:'r from CertifiedOrder, polynomial over QQ',
+      result_type:'CyclotomicFactorGraph[Q[x]]', glyph:'∏_{d|r} Φ_d(x)', ascii:'cyclotomic_decompose(r)',
+      short:'Cyclotomic product', title:'Cyclotomic product', shape:'product',
+      meaning:'Use the divisors of the checked order as indices for a symbolic polynomial product over the rationals.',
+      maths:'x⁴ − 1 = Φ₁(x) Φ₂(x) Φ₄(x)', note:'The indices are 1, 2 and 4. The reference leaves the product unexpanded.'
+    },
+    {
+      symbol_id:'geom.root.unity', reference_operation:'geometric.roots_of_unity',
+      roles:['N','a','r'], argument_type:'CertifiedOrder and k mod r',
+      result_type:'FormalRoots[ComplexUnitCircle]', glyph:'ωᵣᵏ', ascii:'root_unity(r,k)',
+      short:'Roots of unity', title:'Roots of unity', shape:'roots',
+      meaning:'Describe the four evenly spaced roots of unity on a circle. The index k names a member of the family.',
+      maths:'ω₄ᵏ = exp(2πik / 4)', note:'The primitive indices are 1 and 3. The request describes the whole family, so k stays in the notation.'
+    },
+    {
+      symbol_id:'time.modular.cycle', reference_operation:'temporal.cycle_from_order',
+      roles:['N','a','r'], argument_type:'CertifiedOrder for modular generator',
+      result_type:'PeriodCertificate[ModularOrbit]', glyph:'𝒯ₙ,ₐ', ascii:'modular_cycle(N,a,r)',
+      short:'Modular cycle', title:'Modular cycle', shape:'cycle',
+      meaning:'Start at 1. Double the last remainder and take the remainder modulo 15 again. Describe the repeating orbit.',
+      maths:'1 → 2 → 4 → 8 → 1', note:'The period is 4. Each step advances one quarter of the cycle.'
+    }
+  ];
+  const requireThat = (ok, label) => { if (!ok) throw new TypeError('Invalid ' + label); };
+  function fields(x, names) {
+    requireThat(x && typeof x === 'object' && !Array.isArray(x)
+      && Object.keys(x).length === names.length && names.every(k => Object.hasOwn(x,k)), 'fields');
+  }
+  function lookup(key, value) {
+    const entry = entries.find(x => x[key] === value);
+    requireThat(entry, key);
+    return entry;
+  }
+  function checkValues(entry, args) {
+    fields(args,entry.roles);
+    requireThat(entry.roles.every(k=>Number.isSafeInteger(args[k])), 'integer');
+    const {n,N,a,r} = args;
+    if (entry.roles.includes('n')) {
+      requireThat(n>=2 && n<=1000000, 'n');
+      return;
+    }
+    requireThat(N>=3 && N<=100000 && a>1 && a<N, 'N or a');
+    let x=N, y=a;
+    while (y) [x,y] = [y,x%y];
+    requireThat(x===1,'unit');
+    if (entry.roles.includes('r')) requireThat(r>=1 && r<N, 'r');
+    if (entry.symbol_id==='geom.root.unity') requireThat(r<=128,'sector count');
+    // A well-formed proposal can fail verification. No certificate is issued here.
+  }
+  function makeRequest(id, args, scope) {
+    const e = lookup('symbol_id',id);
+    fields(scope,['source_id','revision']);
+    for (const v of [scope.source_id, scope.revision]) {
+      requireThat(typeof v==='string' && /^[A-Za-z0-9][A-Za-z0-9._/-]{0,95}$/.test(v),'scope');
+    }
+    checkValues(e,args);
+    return {
+      arguments:Object.fromEntries(e.roles.map(k=>[k,args[k]])),
+      operation:e.reference_operation, schema,
+      scope:{revision:scope.revision,source_id:scope.source_id}
+    };
+  }
+  function validate(q) {
+    fields(q,['arguments','operation','schema','scope']);
+    requireThat(q.schema===schema,'query schema');
+    return makeRequest(lookup('reference_operation',q.operation).symbol_id,q.arguments,q.scope);
+  }
+  function checkStyle(style) { requireThat(style==='A'||style==='B','style'); }
+  function toVisual(record,style) {
+    checkStyle(style);
+    const q=validate(record), e=lookup('reference_operation',q.operation);
+    return {
+      schema:drawing, symbol_id:e.symbol_id, style, scope:q.scope,
+      input_type:e.argument_type, result_type:e.result_type,
+      slots:e.roles.map(role=>({role,type:'integer',value:q.arguments[role]}))
+    };
+  }
+  function fromVisual(v) {
+    fields(v,['schema','symbol_id','style','scope','input_type','result_type','slots']);
+    checkStyle(v.style);
+    const e = lookup('symbol_id',v.symbol_id);
+    requireThat(v.schema===drawing && v.input_type===e.argument_type && v.result_type===e.result_type,'visual type');
+    requireThat(Array.isArray(v.slots) && v.slots.length===e.roles.length,'slots');
+    const args={};
+    for (const [i,role] of e.roles.entries()) {
+      const slot=v.slots[i];
+      fields(slot,['role','type','value']);
+      requireThat(slot.type==='integer' && slot.role===role,'slot');
+      args[role]=slot.value;
+    }
+    return makeRequest(v.symbol_id,args,v.scope);
+  }
+  // All permitted strings are ASCII. makeRequest emits keys in lexical order at each level.
+  return {entries,makeRequest,toVisual,fromVisual,canonical:q=>JSON.stringify(validate(q))};
+})();
+</script>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const all = selector=>Array.from(document.querySelectorAll(selector));
+const press = (el,on)=>el.setAttribute('aria-pressed',String(on));
+const icon = id=>'<svg aria-hidden="true" class="icon"><use href="#'+id+'"/></svg>';
+const entries=Atlas.entries;
+const state = {selected:0,style:'A',size:112,mono:false,blind:false,revealed:false,
+  n:15,r:4,step:1,visual:false,choice:{},pairs:{A:[0,3],B:[0,3]}};
+
+// All art is drawn from a semantic selection. No shape is parsed as an instruction.
+function circle(x,y,r,solid=false) {
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+(solid?'fill="currentColor" stroke="none"':'')+'/>';
+}
+function fork() {
+  return '<path d="M60 39V50 C60 66 25 64 25 92 M60 50 C60 66 95 64 95 92" />'
+    + circle(25,94,14,true) + circle(95,94,14,true);
+}
+function factor(order,style) {
+  const group=order?'loop':'block';
+  if (style==='A') {
+    const head=order ? circle(60,23,16) : '<rect x="44" y="7" width="32" height="32" rx="2" fill="currentColor" stroke="none"/>';
+    return fork()+'<g class="'+group+'">'+head+'</g>';
+  }
+  const frame=order ? circle(60,60,51) : '<rect x="10" y="10" width="100" height="100" rx="6"/>';
+  return '<g class="'+group+'" stroke-width="8">'+frame+'</g>'
+    +'<g transform="translate(22.8 13) scale(.62)" stroke-width="12">'+fork()+'</g>';
+}
+
+function draw(id,style) {
+  const kind=entries[id].shape;
+  let shapes;
+  switch(kind) {
+    case 'integer': case 'order': shapes=factor(kind==='order',style);break;
+    case 'discover':
+      shapes='<path class="loop" d="M74 34A36 36 0 1 0 82 65M51 53l19-20-1 23"/>'
+        +'<path d="M74 80l27 27"/>'+circle(48,51,8,true);break;
+    case 'verify':
+      shapes='<g class="loop">'+circle(60,60,46)+'</g>'
+        +'<path d="M36 46v28m0-14h48M84 46v28"/>';break;
+    case 'product':
+      shapes='<path d="M13 28h94M29 28v67M91 28v67"/><g class="loop">'
+        +circle(28,93,10,true)+circle(92,93,10,true)+circle(60,62,14)+'</g>';break;
+    case 'roots':
+      shapes='<path stroke-width="6" d="M60 16 16 60l44 44 44-44Z"/><g class="loop" stroke-width="6">'
+        +circle(60,60,44)+[0,1,2,3].map(i=>'<g transform="rotate('+90*i+' 60 60)">'+circle(60,16,11,true)+'</g>').join('')
+        +'</g>'+circle(60,60,7,true);break;
+    case 'cycle':
+      shapes='<path class="loop" d="M26 42a39 39 0 0 1 70-3l6 17m-20-7 20 7 6-21M94 78a39 39 0 0 1-70 3L18 64m20 7-20-7-6 21"/>'
+        +'<path d="M60 41v19l15 9"/>';break;
+  }
+  return '<svg class="glyph" viewBox="0 0 120 120" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'+shapes+'</svg>';
+}
+
+function buildPairs() {
+  for (const key of ['A','B']) {
+    const panel=$('pair'+key);
+    panel.replaceChildren();
+    state.pairs[key].forEach((id,i)=>{
+      const btn=document.createElement('button');
+      btn.className='sample';
+      btn.dataset.variant=key;
+      btn.dataset.id=id;
+      const anonymous=state.blind&&!state.revealed;
+      const label=anonymous ? 'Option '+key+', '+(i?'right':'left') : entries[id].title+', option '+key;
+      btn.setAttribute('aria-label',label);
+      btn.innerHTML='<span class="art">'+draw(id,key)+'</span>';
+      if (!anonymous) {
+        const name=id===0?'Integer':'Checked order';
+        btn.innerHTML+='<strong>'+name+'</strong><small>'+(id===0?'n = '+state.n:'r = 4')+'</small>';
+      }
+      btn.onclick=()=>{
+        if (state.blind) {
+          if(state.revealed) return;
+          state.choice[key]=i;
+          showChoices();
+        } else select(id,key,btn);
+      };
+      panel.append(btn);
+    });
+  }
+}
+function buildIndex() {
+  entries.forEach((e,id)=>{
+    const el=document.createElement('button');
+    el.className='tile';
+    el.setAttribute('aria-label',e.title);
+    el.onclick=()=>select(id,state.style,el);
+    $('index').append(el);
+  });
+}
+let previous;
+function select(id,style,control) {
+  state.selected=id;
+  state.style=style;
+  state.r=4;
+  if ([1,2,3].includes(id)) state.step=id;
+  previous=control;
+  display();
+  if (control.closest('#walk')) return;
+  if (matchMedia('(max-width:1060px)').matches) {
+    $('inspector').scrollIntoView({block:'start'});
+    $('inspector').focus({preventScroll:true});
+  } else if (innerWidth>1060) {
+    const box=$('inspector').getBoundingClientRect();
+    if(box.top < -5 || box.top > innerHeight*.5) $('inspector').scrollIntoView({block:'start'});
+  }
+}
+$('inspector').tabIndex=-1;
+$('inspectStep').onclick=()=>{
+  state.selected=state.step;
+  state.visual=false;
+  previous=$('inspectStep');
+  display();
+  $('inspector').scrollIntoView({block:'start'});
+  $('inspector').focus({preventScroll:true});
+};
+$('back').onclick=()=>{if(previous?.isConnected) previous.focus();else $('pair').scrollIntoView();};
+
+function recordFor(id) {
+  const e=entries[id];
+  const values={n:state.n,N:15,a:2,r:id===2?state.r:4};
+  const scope={source_id:id===0?'atlas/n'+state.n:'atlas/N15/a2',revision:'draft-01'};
+  const args=Object.fromEntries(e.roles.map(k=>[k,values[k]]));
+  return Atlas.makeRequest(e.symbol_id,args,scope);
+}
+const failed = {
+  3:{maths:'2³ ≡ 8 (mod 15)',note:'The remainder is 8. The proposed order fails the return test.'},
+  8:{maths:'2⁸ ≡ 1 (mod 15)',note:'There is an earlier return at 4. The proposal passes the return test but fails minimality.'}
+};
+function inspect() {
+  const id=state.selected, q=recordFor(id), v=Atlas.toVisual(q,state.style);
+  const entry=entries.find(e=>e.symbol_id===v.symbol_id);
+  const example=id===0&&state.n===4?{maths:'4 = 2²',note:'The same factors as the checked order, but this 4 is an ordinary integer.'}
+    : id===2&&failed[state.r] || entry;
+  $('name').textContent=entry.title;
+  $('symbol').textContent=v.symbol_id;
+  $('position').textContent=(id===0||id===3 ? 'Option '+state.style+'  ·  ':'')+'0'+(id+1)+' / 07';
+  $('preview').innerHTML=draw(id,state.style);
+  $('meaning').textContent=entry.meaning;
+  $('maths').textContent=example.maths;
+  $('detail').textContent=example.note;
+  $('ascii').textContent=entry.ascii;
+  $('notation').textContent=entry.glyph;
+  $('type').textContent=v.input_type;
+  $('result').textContent=v.result_type;
+  $('result').parentNode.previousElementSibling.textContent=id===2&&state.r!==4?'If valid':'Returns';
+  $('inputChoice').hidden=id!==0;
+  all('[data-n]').forEach(el=>press(el,Number(el.dataset.n)===state.n));
+  showRecord(q,v);
+}
+function showRecord(q,v) {
+  press($('request'),!state.visual);
+  press($('visual'),state.visual);
+  const data=state.visual?v:q;
+  const pre=$('record');
+  pre.replaceChildren();
+  const lines=Object.entries(data);
+  pre.append('{\n');
+  lines.forEach(([key,value],i)=>{
+    const keySpan=document.createElement('span');
+    keySpan.textContent='  "'+key+'": ';
+    const json=key==='scope' ? JSON.stringify(value,null,2).replaceAll('\n','\n  ')
+      : Array.isArray(value)?'[\n    '+value.map(x=>JSON.stringify(x)).join(',\n    ')+'\n  ]':JSON.stringify(value);
+    pre.append(keySpan,json+(i===lines.length-1?'':',')+'\n');
+  });
+  pre.append('}');
+  $('copyBtn').title=state.visual?'Copy visual object':'Copy canonical request';
+  $('copyBtn').setAttribute('aria-label',$('copyBtn').title);
+  $('copyBtn').querySelector('span').textContent='';
+}
+$('request').onclick=()=>{state.visual=false;inspect();};
+$('visual').onclick=()=>{state.visual=true;inspect();};
+$('copyBtn').onclick=async()=>{
+  const q=recordFor(state.selected);
+  const json=state.visual?JSON.stringify(Atlas.toVisual(q,state.style)):Atlas.canonical(q);
+  const label=$('copyBtn').querySelector('span');
+  try {
+    await navigator.clipboard.writeText(json);
+    label.textContent='Copied';
+  } catch {
+    // If local clipboard access is unavailable, offer the same exact bytes for manual copy.
+    window.prompt('Copy this record',json);
+  }
+};
+function display() {
+  all('.sample').forEach(el=>press(el,Number(el.dataset.id)===state.selected&&el.dataset.variant===state.style));
+  all('.tile').forEach((el,id)=>{
+    press(el,state.selected===id);
+    el.innerHTML=draw(id,state.style)+'<span>'+entries[id].short+'</span>';
+  });
+  inspect();
+  study();
+}
+const steps = [
+  null,
+  {label:'Discover',heading:'When does 1 first come back?',
+    text:'Start at 1. Multiply by 2, then keep the remainder after division by 15. The first return is at step 4. Discovery takes N and a as inputs and finds r.',
+    next:'Verify the proposal'},
+  {label:'Verify',heading:'Is the proposed order the first return?',
+    text:'Verification adds r as an input. For r = 4, the remainder is 1. The only prime divisor of 4 is 2, and step 2 gives 4. So no smaller divisor works.',
+    next:'Factor the checked 4'},
+  {label:'Factor order',heading:'What are the prime factors of that count?',
+    text:'Keep N = 15, a = 2 and r = 4. The reference rechecks the order, then factors 4 as 2 · 2. The result records the prime 2 with exponent 2 for an order.',
+    next:'Return to discovery'}
+];
+for (let i=1;i<=3;i++) {
+  const button=document.createElement('button');
+  button.onclick=()=>select(i,state.style,button);
+  $('steps').append(button);
+}
+function study() {
+  const id=state.step;
+  const step=steps[id];
+  const wrong=id===2 && state.r!==4;
+  all('#steps button').forEach((btn,i)=>{
+    press(btn,i+1===id);
+    btn.innerHTML=draw(i+1,state.style)+'<span>'+steps[i+1].label+'</span>';
+  });
+  const powers=['2⁰','2¹','2²','2³','2⁴'];
+  $('orbit').innerHTML=[1,2,4,8,1].map((value,i)=>{
+    const marked=i===(wrong && state.r===3 ? 3 : 4);
+    return '<span class="'+(marked?'marked':'')+'">'+powers[i]+'<b>'+value+'</b></span>';
+  }).join(icon('arrow'));
+  $('stepTitle').textContent=step.heading;
+  $('proposals').hidden=id!==2;
+  all('[data-r]').forEach(el=>press(el,Number(el.dataset.r)===state.r));
+  $('stepText').textContent=wrong ? failed[state.r].maths+'. '+failed[state.r].note+' Try 4 to continue.' : step.text;
+  $('next').innerHTML=(wrong?'Check 4 instead':step.next)+' '+icon('arrow');
+}
+$('next').onclick=()=>{
+  const i=state.step;
+  select(i===2&&state.r!==4 ? 2 : i%3+1,state.style,$('next'));
+};
+all('[data-r]').forEach(el=>el.onclick=()=>{
+  state.r=Number(el.dataset.r);
+  state.selected=state.step=2;
+  display();
+});
+all('[data-n]').forEach(el=>el.onclick=()=>{
+  state.n=Number(el.dataset.n);
+  buildPairs();
+  display();
+});
+all('[data-size]').forEach(el=>{
+  el.setAttribute('aria-label',el.dataset.size+' pixels');
+  el.onclick=()=>{
+    state.size=Number(el.dataset.size);
+    document.documentElement.style.setProperty('--drawing',state.size+'px');
+    all('[data-size]').forEach(b=>press(b,b===el));
+  };
+});
+$('theme').onclick=()=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  $('theme').innerHTML=icon(dark?'sun':'moon');
+  press($('theme'),dark);
+};
+$('mono').onclick=()=>{
+  state.mono=document.body.classList.toggle('mono');
+  press($('mono'),state.mono);
+};
+
+function showChoices() {
+  const count=Object.keys(state.choice).length;
+  $('challenge').querySelector('.cap span').textContent='0'+count+' / 02';
+  $('answers').replaceChildren();
+  for(const key of ['A','B']) {
+    const pick=state.choice[key];
+    const target=state.pairs[key].indexOf(3);
+    const side=i=>i===0?'left':'right';
+    const line=document.createElement('div');
+    line.textContent=key+' · '+(pick===undefined?'No pick':'Picked '+side(pick));
+    if (state.revealed) line.textContent+=' · Checked order on the '+side(target);
+    $('answers').append(line);
+    all('#pair'+key+' button').forEach((btn,i)=>{
+      press(btn,pick===i);
+      if (state.revealed) btn.setAttribute('aria-disabled','true');
+    });
+  }
+  $('hide').innerHTML=icon('closed')+(state.revealed?'Back to atlas':'Show labels');
+  $('reveal').textContent=state.revealed?'Try again':'Reveal answers';
+}
+function randomise() {
+  document.body.classList.remove('answers-open');
+  state.revealed=false;
+  state.choice={};
+  for(const key of ['A','B']) state.pairs[key]=Math.random()<.5?[3,0]:[0,3];
+  buildPairs();
+  showChoices();
+}
+$('hide').onclick=()=>{
+  document.body.classList.remove('answers-open');
+  state.blind=!state.blind;
+  document.body.classList.toggle('blind',state.blind);
+  press($('hide'),state.blind);
+  $('hide').innerHTML=state.blind ? icon('closed')+'Show labels' : icon('eye')+'Hide labels';
+  $('challenge').hidden=$('blindBar').hidden=!state.blind;
+  $('inspector').hidden=state.blind;
+  if(state.blind) randomise();
+  else {
+    state.pairs={A:[0,3],B:[0,3]};
+    buildPairs();
+    display();
+  }
+};
+$('shuffle').onclick=randomise;
+$('reveal').onclick=()=>{
+  if(state.revealed) return randomise();
+  state.revealed=true;
+  buildPairs();
+  document.body.classList.add('answers-open');
+  showChoices();
+};
+
+// These are questions for visual review. They assign no new semantics.
+const ideas = [
+  ['The square suggests one discrete input. The fork splits it into prime factors.','Does the square read as a number, a box or something else?'],
+  ['A handle turns an open orbit into a magnifying glass. Its arrow searches for the first return.','Do you see a search, or the start of a cycle?'],
+  ['A gauge spans the orbit. The bars ask whether the proposed count fits the first return.','Does this suggest checking a claim, or measuring a length?'],
+  ['The loop stands for a return that has been checked. The fork splits its count into prime factors.','Can you still see the fork when the loop surrounds it?'],
+  ['A product bar joins the factors. The small loop recalls the order used to choose their indices.','Is the product distinct enough from the fork?'],
+  ['Four points sit on the unit circle. The diamond joins the four roots in this example.','Would the four points mislead you if the order changed?'],
+  ['Two arrows repeat around a clock hand. They trace a sequence in time.','Can you distinguish a repeating orbit from a search for its period?']
+];
+function enlarge() {
+  const id=state.selected;
+  const pair=id===0||id===3;
+  $('lensKicker').textContent='Drawing study · '+(pair?'Option '+state.style:entries[id].symbol_id);
+  $('lensName').textContent=entries[id].title;
+  const large=innerWidth<410?112:176;
+  $('scales').replaceChildren();
+  for(const width of [24,56,large]) {
+    const specimen=document.createElement('div');
+    specimen.style.setProperty('--drawing',width+'px');
+    specimen.innerHTML=draw(id,state.style)+'<span>'+width+' px</span>';
+    $('scales').append(specimen);
+  }
+  $('cue').textContent=ideas[id][0]+(pair?(state.style==='A'?' The input mark sits above the fork.':' The input mark frames the fork.'):'');
+  $('question').textContent=ideas[id][1];
+}
+$('zoom').onclick=()=>{enlarge();$('lens').showModal();};
+$('closeLens').onclick=()=>$('lens').close();
+for (const [button,direction] of [['prevLens',-1],['nextLens',1]]) {
+  $(button).onclick=()=>{
+    state.selected=(state.selected+direction+entries.length)%entries.length;
+    if([1,2,3].includes(state.selected)) state.step=state.selected;
+    state.r=4;
+    display();
+    enlarge();
+  };
+}
+
+const notes=new Map();
+function noteCount() {
+  const count=notes.size;
+  $('noteCount').textContent=count ? count+' note'+(count===1?'':'s')+' in this review' : '';
+}
+$('comment').oninput=()=>{
+  const context=$('context').textContent;
+  if($('comment').value.trim()) notes.set(context,$('comment').value);
+  else notes.delete(context);
+  noteCount();
+};
+all('#vote button').forEach(el=>el.onclick=()=>all('#vote button').forEach(b=>press(b,b===el)));
+$('review').onclick=()=>{
+  const id=state.selected;
+  const pair=id===0||id===3;
+  const ref=state.blind?'Shape check':entries[id].symbol_id+(pair?' · Option '+state.style:'');
+  const size=state.blind||pair?' · Pair size '+state.size+' px':'';
+  $('context').textContent=ref+size+' · '+(state.mono?'Monochrome':'Colour');
+  $('comment').value=notes.get($('context').textContent)||'';
+  noteCount();
+  $('notes').showModal();
+};
+$('dismiss').onclick=()=>$('notes').close();
+$('save').onclick=()=>{
+  const vote=$('vote').querySelector('[aria-pressed=true]').textContent;
+  const lines=['# VisiLang · Visual grammar review','', 'Draft 01 · Personal observation', '',
+    'Factorisation preference — '+vote];
+  for(const [context,comment] of notes) lines.push('','## '+context,'',comment);
+  if(state.blind&&state.revealed) lines.push('','## Last shape check','',...all('#answers div').map(el=>el.textContent));
+  const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/markdown;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.download='visilang-review-01.md';
+  link.href=url;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+buildPairs();
+buildIndex();
+display();
+</script>
+</body>
+</html>

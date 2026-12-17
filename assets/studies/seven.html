@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VisiLang · Shape and fill · Seven glyphs</title>
+<style>
+:root{--paper:var(--swatch-f5f3ed);--card:var(--swatch-fffef9);--ink:var(--swatch-1c2a26);--body:var(--swatch-122f2c);--quiet:var(--swatch-55615d);--teal:var(--swatch-11685e);--rust:var(--swatch-b34826);--edge:var(--swatch-d7d9ce);
+  --tint:var(--swatch-e7f3ed);--grid:var(--swatch-e4e6dc);--line:1px solid var(--edge);--serif:Georgia,serif;--type:Consolas,monospace;--size:112px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);font:15px/1.5 "Segoe UI",sans-serif;color:var(--ink)}
+.wrap{width:min(92%,1372px);margin:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2,.brand{font:normal 27px/1.13 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(38px,4vw,60px);letter-spacing:-.05em}
+h1 em{color:var(--rust)}
+p,small,nav,footer{color:var(--quiet)}
+code{font:13px var(--type);overflow-wrap:anywhere}
+button,textarea{color:inherit;background:var(--card);border:var(--line);border-radius:7px;font:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;gap:7px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled),button[aria-pressed=true]{color:var(--teal);background:var(--tint);border-color:var(--teal)}
+button:disabled{color:var(--swatch-737974);background:transparent;cursor:default}
+button.primary,.segment button[aria-pressed=true]{background:var(--teal);color:var(--swatch-ffffff)}
+button.dark{background:var(--swatch-183934);color:var(--swatch-ffffff)}
+button.primary:hover:not(:disabled),button.dark:hover:not(:disabled){background:var(--swatch-204f47);color:var(--swatch-ffffff)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px;z-index:1}
+a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bar,.brand,nav,.intro,.toolbar,.tools,.segment,.key,.key span,.line,footer{display:flex;align-items:center;gap:12px}
+header{border-top:4px solid var(--rust);border-bottom:var(--line)}
+.bar{height:70px;gap:clamp(28px,6vw,84px)}
+.brand{font-weight:bold;letter-spacing:-.055em;font-size:29px;gap:6px}
+nav{gap:28px;font-weight:550;font-size:14px}
+nav strong{color:var(--teal)}
+#review,.hint,footer span{margin-left:auto}
+#counter:empty{display:none}
+.intro{gap:18px;flex-wrap:wrap;padding:30px 0 8px}
+.stamp,.kicker{font:600 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.09em;color:var(--rust)}
+.stamp{border:var(--line);color:var(--quiet);padding:6px 10px;border-radius:4px;margin-top:6px}
+.lead{font-size:clamp(15px,1.25vw,18px)}
+#plate{margin:26px 0 20px}
+.toolbar,.line{justify-content:space-between;flex-wrap:wrap}
+.toolbar{margin-bottom:14px}
+.tools{gap:8px}
+#labels{min-width:133px}
+.half,.key i{display:inline-block;height:14px;width:14px;border-radius:50%;border:1.6px solid currentColor}
+.half{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.segment{border:var(--line);border-radius:8px;background:var(--card);padding:3px;gap:1px}
+.segment button{padding:5px 10px;border:0;border-radius:5px}
+[data-size]::after{content:' px';margin-left:-4px;font-weight:400}
+#board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:var(--line);border-radius:12px;overflow:hidden;background:var(--edge);gap:1px}
+.tile{position:relative;min-width:0;display:flex;flex-direction:column;border:0;border-radius:0;padding:16px 3px 13px;gap:9px;
+  color:var(--ink);background:var(--card);white-space:normal}
+.tile:focus-visible{outline-offset:-4px}
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--teal)}
+.tile[aria-pressed=true]::before{content:'';position:absolute;top:11px;right:11px;width:7px;height:7px;background:var(--teal);border-radius:50%}
+.tile .art{width:100%;height:clamp(96px,10vw,120px);display:flex;align-items:center;justify-content:center}
+.art svg{display:block;width:min(var(--size),100%);height:auto;max-height:100%}
+.operation{color:var(--body)}
+.input{color:var(--teal)}
+.discrete .input{color:var(--rust)}
+.mono{--body:var(--ink)}
+.mono .operation,.mono .input{color:var(--ink)}
+.label{width:100%;height:45px;line-height:1.3;font-size:clamp(13px,1vw,15px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.label small{display:block;font-size:13px;line-height:1.3;font-weight:400}
+.key{margin-top:14px;font-size:14px;gap:22px;flex-wrap:wrap;color:var(--quiet);min-height:22px}
+.key span{gap:7px}
+.key i{width:12px;height:12px;border:2px solid var(--ink)}
+.solid{background:var(--ink)}
+.key b{font-weight:600;color:var(--ink)}
+.key b:before{content:'·';font-weight:400;margin-right:7px;color:var(--quiet)}
+#detail{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(255px,27%);align-items:center;gap:24px;min-height:194px;padding:20px 24px;
+  background:var(--card);border:var(--line);border-radius:12px}
+#large{padding:4px;background:radial-gradient(var(--grid) .9px,transparent 1px) center/13px 13px;border-radius:6px}
+#large svg{width:100%;display:block}
+#description{min-width:0}
+#title{margin:5px 0}
+#reference{margin-top:9px;color:var(--teal);line-height:1.3}
+#status{font-size:11px}
+.write{display:grid;gap:6px}
+.write label{font-weight:600;font-size:14px}
+textarea{min-width:0;resize:vertical;padding:9px 11px;background:var(--paper);width:100%}
+.write small{font-size:12px}
+footer{border-top:var(--line);margin:32px 0 20px;padding-top:15px;font-size:13px;gap:20px;flex-wrap:wrap}
+dialog{color:inherit;border:var(--line);border-radius:13px;background:var(--card);padding:24px;width:min(95%,560px)}
+dialog::backdrop{background:#132e2a80}
+dialog p{margin:14px 0}
+#list{margin-bottom:20px}
+#list div{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 0;border-top:var(--line)}
+#list b{display:block;color:var(--teal);margin-bottom:3px}
+@media(max-width:1170px){
+  .wrap{width:95%}.tools{gap:5px}
+  .label{height:58px}.label small{font-size:12px}
+  .tile{gap:5px;padding:10px 3px 8px}
+  .key{font-size:13px;gap:14px}
+  #detail{gap:16px;padding:18px;grid-template-columns:105px minmax(0,1fr) minmax(235px,27%)}
+  button{padding-inline:10px}
+}
+@media(max-width:1000px){
+  [data-size]::after{display:none}
+  .segment button{padding-inline:8px}
+  .art svg{max-width:100%}
+  .label{font-size:12px}
+  .tile .art{height:90px}
+  .tile[aria-pressed=true]::before{width:5px;height:5px;top:6px;right:6px}
+  .hint{margin-left:0}
+}
+@media(max-width:850px){
+  .intro{padding-top:20px}.bar{gap:20px}nav{gap:12px;font-size:13px}
+  .toolbar{justify-content:flex-start;gap:8px}
+  .key .hint{display:none}
+  #detail{grid-template-columns:92px minmax(0,1fr);min-height:0}.write{grid-column:1/-1}
+  .label{height:68px}.label small{font-size:11px}
+  footer span{margin-left:0}
+}
+@media(max-width:750px){
+  nav,.stamp{display:none}.bar{height:58px}
+  .brand{font-size:25px}.brand svg{width:30px}
+  #board{grid-template-columns:repeat(4,minmax(0,1fr));background:transparent;border:none;border-radius:0;gap:4px}
+  .tile{border:var(--line);border-radius:7px;padding:6px 2px}
+  .tile:nth-child(8){grid-column:1}
+  .tile .art{height:clamp(73px,21vw,110px)}
+  .label{height:56px}
+  .label small{font-size:12px}
+  .wrap{width:94%}.key{gap:10px}
+  .toolbar{align-items:flex-start;flex-direction:column}
+  .tools{flex-wrap:wrap}
+  #plate{margin-top:18px}
+  h1{font-size:clamp(29px,7.9vw,42px)}
+  button,.segment button{font-size:12px;padding-inline:7px}
+  #labels{min-width:108px}.icon{width:15px;height:15px}
+  .segment button{padding-inline:6px}
+}
+@media(max-width:485px){
+  .label{height:65px;overflow-wrap:anywhere;font-size:11px}.label small{font-size:11px}
+  .key{font-size:12px}.key span{gap:4px}.key b:before{margin-right:4px}
+  #detail{padding:12px;grid-template-columns:62px minmax(0,1fr);gap:12px}
+  #title{font-size:23px}#cue{font-size:14px}
+  .tools{gap:4px}
+  .segment button{padding-inline:5px}
+  .tile[aria-pressed=true]::before{display:none}
+  .tile .art{height:20vw}
+  footer{gap:10px}
+}
+</style>
+<style>:root{--swatch-f5f3ed:#f5f3ed;--swatch-fffef9:#fffef9;--swatch-1c2a26:#1c2a26;--swatch-122f2c:#122f2c;--swatch-55615d:#55615d;--swatch-11685e:#11685e;--swatch-b34826:#b34826;--swatch-d7d9ce:#d7d9ce;--swatch-e7f3ed:#e7f3ed;--swatch-e4e6dc:#e4e6dc;--swatch-737974:#737974;--swatch-ffffff:#fff;--swatch-183934:#183934;--swatch-204f47:#204f47}:root[data-scheme=dark]{color-scheme:dark;--swatch-f5f3ed:#232e36;--swatch-fffef9:#1a1f26;--swatch-1c2a26:#e8ecf0;--swatch-122f2c:#e8ecf0;--swatch-55615d:#b9c5ce;--swatch-11685e:#84ebdf;--swatch-b34826:#e6a089;--swatch-d7d9ce:#46525f;--swatch-e7f3ed:#232e36;--swatch-e4e6dc:#232e36;--swatch-737974:#b9c5ce;--swatch-ffffff:#1a1f26;--swatch-183934:#e8ecf0;--swatch-204f47:#e8ecf0}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="lab-name">VisiLang · Visual grammar</span>
+    
+    <button id="review" class="dark">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1Zm10-10 4 4M14 20h7"/></svg>
+      Reading notes<span id="counter"></span>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Seven glyphs, <em>two readings</em></h1>
+    <span class="stamp">Study 03 &nbsp;·&nbsp; Draft</span>
+  </div>
+  <p class="lead">Compare the pairs, hide the labels or shuffle all fourteen drawings. Select any glyph to record what you see.</p>
+  <section aria-label="Drawing comparison" id="plate">
+    <div class="toolbar">
+      <div class="tools">
+        <button class="primary" id="labels">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 3 21 21"/></svg>
+          <span>Hide labels</span>
+        </button>
+        <button id="mix">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5c9 0 9 14 18 14m-4-4 4 4-4 4M3 19q4 0 7-5m4-5q3-4 7-4m-4-4 4 4-4 4"/></svg>Shuffle all
+        </button>
+        <button id="pair" disabled>Restore pairs</button>
+      </div>
+      <div class="tools">
+        <div class="segment" role="group" aria-label="Design variant">
+          <button id="simple" aria-pressed="true">Simple</button>
+          <button id="nested" aria-pressed="false">Nested</button>
+        </div>
+        <div class="segment" role="group" aria-label="Drawing size in CSS pixels">
+          <button data-size="24" aria-pressed="false">24</button>
+          <button data-size="56" aria-pressed="false">56</button>
+          <button data-size="112" aria-pressed="true">112</button>
+        </div>
+        <button id="mono" aria-pressed="false"><span class="half"></span>Mono</button>
+      </div>
+    </div>
+    <div id="board"></div>
+    <div class="key" id="key">
+      <span><i class="outline"></i>Hollow head <b>Input type</b></span>
+      <span><i class="solid"></i>Filled head <b>Supplied value</b></span>
+      <span class="hint">Only the head changes fill. The lower strokes carry the action.</span>
+    </div>
+    <div class="key" id="blindKey" hidden>
+      <span>Labels hidden</span>
+      <span class="hint">Reveal the names to check your reading. Each drawing stays where it is.</span>
+    </div>
+  </section>
+  <section id="detail" aria-label="Selected drawing">
+    <div id="large"></div>
+    <div id="description">
+      <div id="status" class="kicker"></div>
+      <h2 id="title" aria-live="polite"></h2>
+      <p id="cue"></p>
+      <div id="reference"><code id="identity"></code><span> → </span><code id="result"></code></div>
+    </div>
+    <div class="write">
+      <label for="note">Your reading</label>
+      <textarea id="note" rows="2" placeholder="What did you see first?"></textarea>
+      <small id="noteHelp">Held in this page until you reload or close it.</small>
+    </div>
+  </section>
+  
+</main>
+<dialog id="notes" aria-labelledby="notesTitle">
+  <div class="line"><h2 id="notesTitle">Reading notes</h2><button id="close">Close</button></div>
+  <p id="summary"></p>
+  <div id="list"></div>
+  <button class="primary" id="save">Save local Markdown</button>
+</dialog>
+<noscript>This offline study needs JavaScript to draw the glyphs.</noscript>
+<script>
+'use strict';
+// The head encodes a proposed input family. The operation and the rc1 result stay fixed.
+const fork='<path d="M64 44V59M25 105C25 43 103 43 103 105"/><circle cx="25" cy="105" r="11" fill="currentColor" stroke="none"/><circle cx="103" cy="105" r="11" fill="currentColor" stroke="none"/>';
+const studies=[
+  {
+    id:'arith.factor.integer',name:'Factor integer',result:'PrimeExponents[Z]',
+    family:'integer',value:'n = 4',input:'square',body:fork,
+    cue:'A square supplies one integer. The fork splits it into primes.',
+    example:'4 = 2². The tips suggest splitting, regardless of the number of factors.'
+  },
+  {
+    id:'arith.order.mod',name:'Find order',result:'CertifiedOrder[ZModUnits]',
+    family:'modular pair',value:'15, 2',input:'pair',
+    body:'<path d="M64 44v11M81 98l21 20"/><circle cx="64" cy="79" r="24"/><path d="M55 88 72 71m-13 0h13v13" stroke-width="5"/>',
+    cue:'Two squares supply a modulus and a base. The lens searches for the first return.',
+    example:'For N = 15 and a = 2, the remainders 1, 2, 4, 8, 1 give order 4.'
+  },
+  {
+    id:'arith.order.certificate',name:'Verify order',result:'CertifiedOrder[ZModUnits]',
+    family:'proposal',value:'15, 2, 4',input:'diamond',
+    body:'<path d="M64 45V80M26 57v46m0-23h76M102 57v46"/>',
+    cue:'A diamond supplies a claim for testing. The gauge asks whether the first return matches the proposed count.',
+    example:'For N = 15 and a = 2, r = 4 passes. Fill means supplied, even if the proposal is wrong.'
+  },
+  {
+    id:'arith.factor.order',name:'Factor order',result:'PrimeExponents[Order]',
+    family:'checked order',value:'r = 4',input:'order',body:fork,
+    cue:'A round head supplies a checked order. The fork is identical to the integer fork.',
+    example:'With N = 15 and a = 2, the checked 4 also gives 2². The input retains its witness.'
+  },
+  {
+    id:'poly.cyclotomic.product',name:'Cyclotomic product',result:'CyclotomicFactorGraph[Q[x]]',
+    family:'checked order',value:'r = 4',input:'order',
+    body:'<path d="M64 44v16M17 60h94M36 60v50H24M92 60v50h12"/>',
+    cue:'A checked order feeds the product sign. Its straight top bar distinguishes it from the curved fork.',
+    example:'At r = 4, the symbolic product has indices 1, 2 and 4 over the rationals.'
+  },
+  {
+    id:'geom.root.unity',name:'Roots of unity',result:'FormalRoots[ComplexUnitCircle]',
+    family:'checked order',value:'r = 4',input:'order',
+    body:'<path d="M64 44v13"/><circle cx="64" cy="85" r="29" stroke-width="6"/>'+
+      '<path d="M64 56 93 85 64 114 35 85Z" stroke-width="5"/>'+
+      '<g stroke="none" fill="currentColor"><circle cx="64" cy="56" r="8"/><circle cx="93" cy="85" r="8"/><circle cx="64" cy="114" r="8"/><circle cx="35" cy="85" r="8"/></g>',
+    cue:'The round head supplies a checked order. Points around a circle suggest a family of formal roots.',
+    example:'The four points illustrate r = 4. The primitive indices are 1 and 3.'
+  },
+  {
+    id:'time.modular.cycle',name:'Modular cycle',result:'PeriodCertificate[ModularOrbit]',
+    family:'checked order',value:'r = 4',input:'order',
+    body:'<path d="M64 44v11M94 77a31 31 0 1 0-4 25M76 71l18 7 7-18M64 71v15l13 8" stroke-width="7"/>',
+    cue:'A checked order feeds a clock. The arrow suggests the orbit keeps repeating.',
+    example:'For N = 15 and a = 2, the orbit 1, 2, 4, 8, 1 repeats every four steps.'
+  }
+];
+const $=id=>document.getElementById(id);
+const press=(el,state)=>el.setAttribute('aria-pressed',String(state));
+const paired=()=>Array.from({length:14},(_,i)=>i);
+const state={labels:location.hash!=='#blind',nested:false,mono:false,size:112,order:paired(),selected:null};
+const notes=new Map();
+function draw(id) {
+  const {input,body}=studies[id%7];
+  const nested=state.nested&&input==='order';
+  const shapes={
+    square:'<rect x="47" y="8" width="34" height="34" rx="1"/>',
+    pair:'<rect x="36" y="9" width="22" height="26"/><rect x="70" y="9" width="22" height="26"/>'+
+      '<path d="M47 38v4h34v-4" fill="none" stroke="var(--body)" stroke-width="6"/>',
+    diamond:'<path d="M64 5 85 24 64 43 43 24Z"/>',
+    order:nested?'<circle cx="64" cy="25" r="19" fill="none" stroke-width="5"/><circle cx="64" cy="25" r="9" stroke-width="5"/>':
+      '<circle cx="64" cy="25" r="17"/>'
+  };
+  return '<svg viewBox="0 0 128 128" class="'+(input==='square'||input==='pair'?'discrete':'modular')+
+    '" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+
+    '<g class="operation" stroke-width="8">'+body+'</g>'+
+    '<g class="input" stroke-width="6" fill="'+(id<7?'none':'currentColor')+'">'+shapes[input]+'</g></svg>';
+}
+const tiles=paired().map(i=>{
+  const b=document.createElement('button');
+  b.className='tile';
+  b.onclick=()=>{
+    state.selected=state.order[i];
+    refreshSelection();
+    if(innerWidth<=750) $('detail').scrollIntoView({block:'nearest'});
+  };
+  $('board').append(b);
+  return b;
+});
+function card(id) {
+  const study=studies[id%7], value=id>=7;
+  return {study,value,caption:value?'Value · '+study.value:'Type · '+study.family};
+}
+function layout(){
+  $('labels').querySelector('span').textContent=state.labels?'Hide labels':'Show labels';
+  $('slash').style.display=state.labels?'none':'';
+  $('key').hidden=!state.labels;
+  $('blindKey').hidden=state.labels;
+  $('pair').disabled=state.order.every((id,i)=>id===i);
+  press($('nested'),state.nested);
+  press($('simple'),!state.nested);
+  tiles.forEach((tile,i)=>{
+    const id=state.order[i];
+    const {study,caption}=card(id);
+    tile.setAttribute('aria-label',state.labels?study.name+', '+caption:'Drawing '+(i+1));
+    tile.innerHTML='<span class="art">'+draw(id)+'</span><span class="label">'+
+      (state.labels?study.name+'<small>'+caption+'</small>':'')+'</span>';
+  });
+  refreshSelection();
+}
+function currentKey(labelled=state.labels){
+  return [state.selected,state.nested,state.size,state.mono,labelled].join('/');
+}
+function refreshSelection(){
+  const id=state.selected;
+  tiles.forEach((b,i)=>press(b,state.order[i]===id));
+  const visible=id!==null&&state.labels;
+  const index=state.order.indexOf(id);
+  $('large').innerHTML=id===null?'':draw(id);
+  $('reference').hidden=!visible;
+  $('note').disabled=id===null;
+  const prior=visible && !notes.has(currentKey()) && notes.get(currentKey(false));
+  $('note').value=(prior||notes.get(currentKey()))?.text||'';
+  $('noteHelp').textContent=prior?'Your first reading. Editing it adds a separate labelled note.':'Held in this page until you reload or close it.';
+  $('status').textContent=id===null?'Visual review':'Drawing '+(index+1)+' / 14';
+  $('identity').textContent=$('result').textContent='';
+  if(visible){
+    const {study,caption,value}=card(id);
+    $('status').textContent=caption;
+    $('title').textContent=study.name;
+    $('cue').textContent=study.cue+' '+(value?study.example:'The hollow head leaves a place for an input.');
+    $('identity').textContent=study.id;
+    $('result').textContent=study.result;
+  }else{
+    $('title').textContent=id===null?'Choose a glyph':'What does this glyph say?';
+    $('cue').textContent=id===null?'Select a drawing above to see it enlarged and write down your first impression.':
+      'Describe the action and what you think the head means. Show the labels when you are ready to compare.';
+  }
+}
+function shuffle(){
+  const next=state.order.slice();
+  for(let i=next.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [next[i],next[j]]=[next[j],next[i]];
+  }
+  if(next.every((id,i)=>id===state.order[i]))next.push(next.shift());
+  state.order=next;
+  state.selected=null;
+}
+$('labels').onclick=()=>{
+  state.labels=!state.labels;
+  if(!state.labels) state.selected=null;
+  layout();
+};
+$('mix').onclick=()=>{shuffle();layout();};
+$('pair').onclick=()=>{state.order=paired();state.selected=null;layout();};
+$('nested').onclick=()=>{state.nested=true;layout();};
+$('simple').onclick=()=>{state.nested=false;layout();};
+$('mono').onclick=()=>{
+  state.mono=document.body.classList.toggle('mono');
+  press($('mono'),state.mono);
+  refreshSelection();
+};
+const sizes=Array.from(document.querySelectorAll('[data-size]'));
+sizes.forEach(btn=>{
+  btn.setAttribute('aria-label',btn.dataset.size+' pixels');
+  btn.onclick=()=>{
+    state.size=Number(btn.dataset.size);
+    document.documentElement.style.setProperty('--size',state.size+'px');
+    sizes.forEach(el=>press(el,btn===el));
+    refreshSelection();
+  };
+});
+$('note').oninput=()=>{
+  const text=$('note').value;
+  if(text.trim()){
+    const {study,value}=card(state.selected);
+    const tag=[study.id,value?'value':'type',state.nested?'nested':'simple',
+      state.size+' px',state.mono?'mono':'colour',state.labels?'labelled':'unlabelled'].join(' · ');
+    notes.set(currentKey(),{tag,text});
+  }else notes.delete(currentKey());
+  $('noteHelp').textContent='Held in this page until you reload or close it.';
+  $('counter').textContent=notes.size||'';
+};
+$('review').onclick=()=>{
+  $('list').replaceChildren();
+  $('summary').textContent=notes.size?'Notes stay with the drawing and the settings used when you wrote them.':
+    'Select a glyph and type your first impression under Your reading. Notes stay on this page until you close or reload it.';
+  const available=Array.from(notes.values()).filter(n=>state.labels||n.tag.endsWith('· unlabelled'));
+  if(!state.labels) $('summary').textContent='Only unlabelled observations are shown. The download includes all notes and their identities.';
+  for(const [i,entry] of available.entries()){
+    const item=document.createElement('div'),heading=document.createElement('b');
+    heading.textContent=state.labels?entry.tag:'Observation '+(i+1);
+    item.append(heading,entry.text);
+    $('list').append(item);
+  }
+  $('save').disabled=!notes.size;
+  $('notes').showModal();
+};
+$('close').onclick=()=>$('notes').close();
+$('save').onclick=()=>{
+  const rows=['# VisiLang · Shape and fill · Review 03'];
+  for(const {tag,text} of notes.values()) rows.push('## '+tag,text);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([rows.join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}));
+  link.download='visilang-seven-review.md';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+if(!state.labels) shuffle();
+layout();
+</script>
+</body>
+</html>

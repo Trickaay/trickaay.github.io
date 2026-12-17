@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What could the observer miss? · Domain Representation Algebra</title><style>:root{--ink:var(--swatch-102e32);--teal:var(--swatch-006453);--orange:var(--swatch-a74319);--line:var(--swatch-cdd9d5);--paper:var(--swatch-faf9f4);--muted:var(--swatch-466366)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.62 system-ui,sans-serif}
+main{width:min(1110px,92vw);margin:auto;padding-bottom:70px}
+main.reader{max-width:800px}
+nav,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+nav b{letter-spacing:.2em}
+nav a{text-decoration:none}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button,input{accent-color:var(--swatch-006453);cursor:pointer}
+button{font:inherit;border:1px solid var(--teal);color:var(--teal);background:transparent;padding:6px 16px;border-radius:50px}
+button:hover{background:var(--swatch-dfeee8)}
+:focus-visible{outline:3px solid var(--swatch-c9521f);outline-offset:4px}
+header{padding:58px 0 24px}
+h1,h2,h3{font:normal 2.5rem/1.12 Georgia,serif;text-wrap:balance;margin:.4em 0;letter-spacing:-.03em}
+h1{font-size:clamp(2.6rem,6vw,5rem);margin:.28em 0}
+h2{font-size:clamp(1.95rem,4vw,3rem)}
+h3{font-size:1.6rem}
+.eyebrow,small,th{font:600 .79rem/1.45 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.lead{font:1.38rem/1.49 Georgia,serif;color:var(--swatch-325050);max-width:790px}
+section{border-top:1px solid var(--line);margin-top:28px;padding:35px 0 12px;scroll-margin-top:8px}
+p{max-width:79ch}
+.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(18px,4vw,64px);align-items:center}
+.demo{background:var(--swatch-e7f0ec);padding:clamp(15px,3vw,35px);border-radius:10px}
+.demo svg{display:block;width:100%;max-height:325px}
+.controls{font-weight:600}
+.controls input{width:100%;margin:10px 0 18px}
+.ledger{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:1rem}
+.ledger output,td{font-variant-numeric:tabular-nums}
+.ledger output{font-weight:700}
+.first{color:var(--teal)}
+.second{color:var(--orange)}
+.note{color:var(--muted);font-size:.92rem}
+.formula{font:1.09rem/1.6 ui-monospace,monospace;border-left:3px solid var(--teal);background:var(--swatch-e8f1ec);padding:15px 20px;overflow-wrap:anywhere}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+td,th{padding:12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.72rem;letter-spacing:.075em}
+td:first-child,th:first-child{text-align:left;padding-left:2px}
+td:last-child{font-weight:700;color:var(--teal)}
+details{margin:16px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:28px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}body{font-size:16px}header{padding:30px 0 10px}nav{font-size:.82rem}td,th{padding:10px 8px}h1{font-size:2.7rem}.lead{font-size:1.24rem}.demo svg{max-height:240px}.formula{font-size:.97rem;padding:12px}section{padding-top:26px}.ledger{font-size:.92rem}}
+</style>
+<style>
+select{width:100%;font:inherit;border:1px solid var(--muted);padding:10px;border-radius:6px;color:var(--ink);background:var(--swatch-ffffff);margin-top:8px}
+label{font-weight:600}.read{background:var(--paper);border-radius:8px;padding:18px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.lanes div{padding:10px 2px;text-align:center;background:var(--swatch-ffffff);border:1px solid var(--line);border-radius:6px}
+.lanes output{display:block;font:2rem Georgia,serif}.lanes small{letter-spacing:.02em}
+.out{padding:14px 0;font:1.55rem Georgia,serif}.read p{margin:8px 0}
+#truth{border-left:3px solid var(--orange);padding-left:12px}
+</style><style>:root{--swatch-102e32:#102e32;--swatch-006453:#006453;--swatch-a74319:#a74319;--swatch-cdd9d5:#cdd9d5;--swatch-faf9f4:#faf9f4;--swatch-466366:#466366;--swatch-dfeee8:#dfeee8;--swatch-c9521f:#c9521f;--swatch-325050:#325050;--swatch-e7f0ec:#e7f0ec;--swatch-e8f1ec:#e8f1ec;--swatch-ffffff:#fff}:root[data-scheme=dark]{color-scheme:dark;--swatch-102e32:#e8ecf0;--swatch-006453:#e8ecf0;--swatch-a74319:#eca283;--swatch-cdd9d5:#46525f;--swatch-faf9f4:#1a1f26;--swatch-466366:#b9c5ce;--swatch-dfeee8:#232e36;--swatch-c9521f:#eca383;--swatch-325050:#a7c8c8;--swatch-e7f0ec:#232e36;--swatch-e8f1ec:#232e36;--swatch-ffffff:#1a1f26}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script><style>
+.mathline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55em;margin:1em auto;font:normal clamp(18px,2vw,24px)/1.35 Cambria,'Times New Roman',serif;color:inherit;font-variant-numeric:lining-nums tabular-nums}
+.mathline>span{display:inline-flex;align-items:center;gap:.45em}
+.mathline sup{font-size:.66em}
+.dra-matrix{display:inline-grid!important;grid-template-columns:repeat(var(--cols),max-content);padding:.16em .58em;gap:.14em .65em!important;border-inline:1.6px solid currentColor;position:relative;text-align:right;line-height:1.12;vertical-align:middle;font-family:Cambria,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.dra-matrix::before,.dra-matrix::after{content:"";position:absolute;inset-block:0;width:.31em;border-block:1.6px solid currentColor}
+.dra-matrix::before{left:0}.dra-matrix::after{right:0}
+.dra-matrix>span{display:block;min-width:.6em}
+.dra-matrix[data-values="answer"]{color:var(--ember-text,var(--blue,inherit))}
+.mathbox{margin:1.2em 0;border-block:1px solid var(--hairline,var(--line,currentColor));padding:.9em 0;text-align:center}
+.mathbox p{margin:0 auto;max-width:66ch}
+.mathbox .mathline{margin:.7em auto}
+.mathbox h3{margin:.2em auto}
+.mathgraph{width:100%;max-width:490px;display:block;margin:10px auto}
+.mathgraph text{font:16px system-ui;fill:currentColor;text-anchor:middle}
+.mathgraph .edge{fill:var(--blue);font-weight:600}
+.mathenergy{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.32em;font:normal clamp(18px,2vw,23px)/1.5 Cambria,Georgia,serif;margin:1em 0}
+.mathenergy strong{font-size:1.25em;color:var(--blue)}
+.mathenergy span{white-space:nowrap}
+td .dra-matrix{font-size:1.14em;margin:3px 0}
+#maps.mathmaps{display:flex;flex-wrap:wrap;gap:1em;align-items:center}
+#maps.mathmaps .mathline{font-size:16px;margin:0}
+@media(max-width:540px){.mathline{font-size:17px;gap:.34em}.dra-matrix{padding:.19em .4em;column-gap:.5em!important}.mathline>span{gap:.3em}.mathgraph text{font-size:19px}.mathbox{padding-inline:0}.mathenergy{font-size:17px}}
+</style></head><body><main>
+
+<header><div class="eyebrow">Domain Representation Algebra &nbsp; / &nbsp; Richard Cross</div>
+<h1>When three readings agree</h1>
+<p class="lead">The observer checks a total using two known changes to the same hidden state. Agreement is reassuring. Can all three readings agree and still be wrong?</p></header>
+<div class="grid demo"><div>
+<small>Live comparison &nbsp; / &nbsp; Synthetic example</small>
+<h2>Change the instrument</h2>
+<label for="mode">Instrument response</label>
+<select id="mode"><option value="cubic">Cubic interaction</option><option value="late">Changed after calibration</option><option value="offset">Common offset</option><option value="blind">Blind direction</option><option value="clean">Calibrated response</option></select>
+<p id="law"></p>
+<p class="note">The first reading uses the original state. The next two add (0,1,0,0) and (0,0,1,1). The observer subtracts each known addition from the total. All values wrap modulo 5.</p></div>
+<div class="read" aria-live="polite">
+<small>Corrected totals</small>
+<div class="lanes"><div><small>Original</small><output id="a"></output></div><div><small>Probe 1</small><output id="b"></output></div><div><small>Probe 2</small><output id="c"></output></div></div>
+<p>Cyclic differences (mod 5)</p><div id="delta"><div class="mathline"><span><span class="dra-matrix" style="--cols:3" role="img" aria-label="row 1, 0, 1, −1; row 2, −1, 0, 1; row 3, 1, −1, 0"><span>0</span><span>1</span><span>−1</span><span>−1</span><span>0</span><span>1</span><span>1</span><span>−1</span><span>0</span></span><span class="dra-matrix" style="--cols:1" data-values="input"><span>a</span><span>b</span><span>c</span></span></span><span>≡ <span class="dra-matrix" style="--cols:1" data-values="answer"><span>b − c</span><span>c − a</span><span>a − b</span></span></span></div></div><div class="out" id="signal"></div>
+<button id="reveal" type="button" aria-controls="truth" aria-expanded="false">Check against truth</button>
+<p id="truth" hidden></p></div></div>
+<section><small>01 &nbsp; / &nbsp; Calibration and change</small><h2>Test the answer as well as the instrument</h2>
+<p>Across 96 changes of coordinates and orientation, the recalibrated observer preserved the total in every state. The four original basis probes missed all 96 mixed quadratic faults. A larger set of 11 or 15 probes caught every harmful persistent fault in the quadratic family.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Alarm counts"><table><thead><tr><th>Intervention</th><th>Harmful</th><th>Basis alarm</th><th>Raw change</th><th>Answer alarm</th></tr></thead><tbody><tr><td>Recalibrated</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Silent sign reversal</td><td>72</td><td>72</td><td>72</td><td>72</td></tr>
+<tr><td>Offset</td><td>96</td><td>96</td><td>96</td><td>96</td></tr>
+<tr><td>Linear change</td><td>96</td><td>96</td><td>96</td><td>96</td></tr>
+<tr><td>Mixed quadratic</td><td>96</td><td>0</td><td>96</td><td>96</td></tr>
+<tr><td>Harmless shift</td><td>0</td><td>0</td><td>96</td><td>0</td></tr>
+<tr><td>Cubic</td><td>96</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>After calibration</td><td>96</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p class="note">Each row contains 96 tests. “Harmful” means at least one input would give a wrong total. “Raw change” and “Answer alarm” use the larger reference set. Reversing sign has no effect modulo 2.</p>
+<h3>What the live comparison rescued</h3>
+<p>The three readings caught every corrupted baseline answer in the three faults they were designed for. The same shifts missed 3,225 harmful cases across the broader set of fourteen individual monomial faults. A fault common to all three readings cancels in the differences. An independent absolute reference is still needed.</p></section>
+<section id="hodge"><small>02 &nbsp; / &nbsp; Fresh numerical replay</small>
+<h2>Nine paths from v16 to C15</h2>
+<p>We ran the v16 marking twice. The run with a step recorder produced the same certificate bytes as the run without it. The two runs used the same integrator. Each took 3,467 accepted steps and 74 refinements.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="v16 loop results"><table><thead><tr><th>Finite loop</th><th>Return matrix</th><th>Steps</th><th>Retries</th></tr></thead><tbody><tr><td>qplus_outer</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, 1, 2; row 2, 0, 1"><span>1</span><span>2</span><span>0</span><span>1</span></span></td><td>652</td><td>20</td></tr>
+<tr><td>qminus_outer</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, −3, 8; row 2, −2, 5"><span>−3</span><span>8</span><span>−2</span><span>5</span></span></td><td>652</td><td>20</td></tr>
+<tr><td>minus3c</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, −2, 3; row 2, −3, 4"><span>−2</span><span>3</span><span>−3</span><span>4</span></span></td><td>540</td><td>20</td></tr>
+<tr><td>minus_c_over3</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, 0, 1; row 2, −1, 2"><span>0</span><span>1</span><span>−1</span><span>2</span></span></td><td>267</td><td>14</td></tr>
+<tr><td>A0minus</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, −1, 2; row 2, −2, 3"><span>−1</span><span>2</span><span>−2</span><span>3</span></span></td><td>291</td><td>0</td></tr>
+<tr><td>qplus_inner</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, −3, 2; row 2, −8, 5"><span>−3</span><span>2</span><span>−8</span><span>5</span></span></td><td>291</td><td>0</td></tr>
+<tr><td>zero</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, 1, 0; row 2, −6, 1"><span>1</span><span>0</span><span>−6</span><span>1</span></span></td><td>220</td><td>0</td></tr>
+<tr><td>A0plus</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, 3, 2; row 2, −2, −1"><span>3</span><span>2</span><span>−2</span><span>−1</span></span></td><td>277</td><td>0</td></tr>
+<tr><td>qminus_inner</td><td><span class="dra-matrix" style="--cols:2" role="img" aria-label="row 1, 1, 2; row 2, 0, 1"><span>1</span><span>2</span><span>0</span><span>1</span></span></td><td>277</td><td>0</td></tr></tbody></table></div>
+<p>The new v17 period run passed all 99 checks. All 58 complex enclosures overlapped the archived intervals. We also assembled the six period chains using the fresh v16 matrices and the new v17 integrals. Both reconstructed sections passed the zero-period check.</p>
+<div class="formula">P = (−1, −1, −3, 1, 0, 1)<br>R = (0, −1, −5, 3, 2, 1)<br>j₊ + j₋ ≈ 1496.1714265245</div>
+<p>Under C9’s two-choice argument the positive sum excludes the negative conjugate and selects the original β subgroup. The geometric hypotheses are inherited. A subgroup does not specify the sign of an oriented generator.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; Exact test on the first Jacobian</small>
+<h2>Which part of the marking survives?</h2>
+<p>Four generators give two subgroups. In the C9 coordinates, multiply each representative by six and retain the first coordinate modulo six. Its parity separates the groups. Its residue modulo three alone leaves both groups possible.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="C9 subgroup choices"><table><thead><tr><th>Generator</th><th>Numerator</th><th>First mod 2</th><th>First mod 3</th></tr></thead><tbody><tr><td>β</td><td>(1, 0, 5, 0)</td><td>1</td><td>1</td></tr>
+<tr><td>β′</td><td>(2, 3, 4, 0)</td><td>0</td><td>2</td></tr>
+<tr><td>−β′</td><td>(4, 3, 2, 0)</td><td>0</td><td>1</td></tr>
+<tr><td>−β</td><td>(5, 0, 1, 0)</td><td>1</td><td>2</td></tr></tbody></table></div>
+<p>After 24 integral basis changes, a fixed first-coordinate test worked in 15. The observer found a separating coordinate in all 24. This identifies how to encode an already marked choice. The period argument supplies the geometric selection.</p></section>
+
+</main>
+<script>
+const el=id=>document.getElementById(id),m=x=>(x%5+5)%5;
+const laws={cubic:"The reading picks up x₁x₂x₃.",late:"The fourth coordinate enters twice.",offset:"The instrument adds one to every reading.",blind:"The reading picks up an extra x₁. Neither probe changes x₁.",clean:"The instrument returns the four-coordinate total."};
+function update(){
+const mode=el('mode').value,x=[1,2,3,1],sum=y=>m(y.reduce((a,b)=>a+b,0));
+const extra=y=>({cubic:y[0]*y[1]*y[2],late:y[3],offset:1,blind:y[0],clean:0})[mode];
+const [a,b,c]=[[0,0,0,0],[0,1,0,0],[0,0,1,1]].map(d=>{const y=x.map((v,k)=>m(v+d[k]));return m(sum(y)+extra(y)-sum(d))});
+const dif=[m(b-c),m(c-a),m(a-b)],alarm=dif.some(Boolean);
+el('law').textContent=laws[mode];el('a').textContent=a;el('b').textContent=b;el('c').textContent=c;el('delta').querySelectorAll('[data-values] > span').forEach((s,i)=>s.textContent=[a,b,c,...dif][i]);
+el('signal').textContent=alarm?'Disagreement detected':'No disagreement detected';el('signal').className=alarm?'out second':'out first';
+el('truth').textContent='State (1, 2, 3, 1) has total '+sum(x)+'. The first answer is '+(sum(x)===a?'correct.':'wrong.')+(!alarm&&sum(x)!==a?' The same error survives both changes.':'');
+el('truth').hidden=true;el('reveal').textContent='Check against truth';el('reveal').setAttribute('aria-expanded','false');
+}
+el('reveal').onclick=()=>{el('truth').hidden=!el('truth').hidden;el('reveal').setAttribute('aria-expanded',String(!el('truth').hidden));el('reveal').textContent=el('truth').hidden?'Check against truth':'Hide truth'};
+el('mode').onchange=update;update();
+</script></body></html>

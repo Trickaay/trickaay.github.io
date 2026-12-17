@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Ternary fields · Cross Dynamics demo</title>
+  <style>/* Cross Dynamics showcase — shared styles.
+   Offline/static. Palette and type echo the reviewed DRA research page so the
+   umbrella reads as one system. No external fonts, no CDN, no remote assets. */
+:root{
+  --paper:var(--swatch-f5f4ee);--white:var(--swatch-fffefa);--ink:var(--swatch-172d39);--muted:var(--swatch-586a71);--line:var(--swatch-ccd5d3);
+  --blue:var(--swatch-225f7c);--blue-soft:var(--swatch-e8f0f3);--green:var(--swatch-34664d);--green-soft:var(--swatch-eaf1e9);
+  --amber:var(--swatch-855116);--amber-soft:var(--swatch-faf0df);--max:1140px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6;font-size:17px}
+a{color:var(--blue);text-underline-offset:.22em}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--swatch-c8893b);outline-offset:4px}
+button{cursor:pointer;font:inherit}
+img,svg{max-width:100%}
+p{margin:0 0 1.05rem}
+h1,h2,h3,h4{font-weight:650;line-height:1.16;letter-spacing:-.025em;margin:0 0 1rem}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,6vw,4.8rem);font-weight:400;letter-spacing:-.05em;max-width:940px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,4vw,2.9rem);font-weight:400}
+h3{font-size:1.3rem}h4{font-size:1rem}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86em;overflow-wrap:anywhere}
+small{font-size:.81rem}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.skip{position:absolute;left:16px;top:-70px;background:var(--white);padding:10px 15px;z-index:10}
+.skip:focus{top:8px}
+
+/* masthead */
+.masthead{border-bottom:1px solid var(--line);background:rgba(245,244,238,.98);position:sticky;top:0;z-index:5}
+.navrow{display:flex;gap:24px;align-items:center;min-height:68px;justify-content:space-between}
+.brand{font-size:.84rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:750;text-decoration:none;white-space:nowrap}
+.navlinks{display:flex;flex-wrap:wrap;gap:18px;font-size:.81rem}
+.navlinks a{color:var(--muted);text-decoration:none}
+.navlinks a:hover,.navlinks a[aria-current="page"]{color:var(--blue);text-decoration:underline}
+
+/* hero + sections */
+.eyebrow{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;font-weight:750;color:var(--muted);margin-bottom:16px}
+.hero{padding:72px 0 48px}
+.subtitle{font-size:clamp(1.05rem,2vw,1.4rem);max-width:760px;color:var(--blue);margin-bottom:22px}
+.lead{font-size:1.12rem;max-width:760px;color:var(--muted)}
+.offline-label{display:inline-block;border:1px solid var(--swatch-b8c5c9);border-radius:3px;padding:6px 10px;font-size:.76rem;color:var(--muted);margin-bottom:26px;background:var(--white)}
+.section{border-top:1px solid var(--line);padding:54px 0}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start;margin-bottom:30px}
+.section-head p{color:var(--muted);margin-top:2px}
+.number{font-size:.77rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue);display:block;margin-bottom:12px}
+.fine{font-size:.82rem;color:var(--muted)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.button{display:inline-block;border:1px solid var(--blue);border-radius:4px;padding:9px 15px;text-decoration:none;font-size:.87rem;font-weight:650;background:var(--blue);color:var(--swatch-ffffff);line-height:1.5}
+.button.secondary{background:transparent;color:var(--blue)}
+
+/* pillar cards */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pillar{border-top:2px solid var(--blue);padding:20px 0 6px;display:flex;flex-direction:column}
+.pillar h3{margin-bottom:6px}
+.pillar p{font-size:.94rem;color:var(--muted);flex:1}
+.pillar a{font-size:.85rem;font-weight:650;text-decoration:none}
+.pillar a:hover{text-decoration:underline}
+
+/* status chips */
+.status{display:inline-block;font-size:.66rem;letter-spacing:.055em;text-transform:uppercase;font-weight:750;padding:4px 7px;border-radius:3px;line-height:1.35;white-space:nowrap}
+.proposed{background:var(--blue-soft);color:var(--blue)}
+.reported{background:var(--green-soft);color:var(--green)}
+.open{background:var(--amber-soft);color:var(--amber)}
+.illustration{background:var(--swatch-eef0ee);color:var(--swatch-536267)}
+.frozen{background:var(--green-soft);color:var(--green)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px;align-items:center}
+
+/* generic card + table + figure */
+.card{border:1px solid var(--line);background:var(--white);border-radius:6px;padding:24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+table.data{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
+table.data th,table.data td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.data th{font-weight:600;color:var(--muted)}
+.figure{margin:0;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:16px}
+.figure img{display:block;width:100%;height:auto;border-radius:3px}
+.figure figcaption{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:.82rem;color:var(--muted)}
+.notice{padding:18px 22px;background:var(--blue-soft);font-size:.9rem;border-left:3px solid var(--blue);margin:22px 0}
+.notice.warn{background:var(--amber-soft);border-left-color:var(--swatch-be8b48)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:22px 0 32px;font-size:.77rem;color:var(--muted)}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media(max-width:900px){.pillars{grid-template-columns:1fr}.section-head,.grid-2{grid-template-columns:1fr;gap:20px}.navlinks{gap:12px;font-size:.76rem}}
+@media(max-width:660px){body{font-size:16px}.wrap{width:calc(100% - 32px)}.hero{padding:46px 0 32px}.section{padding:36px 0}.navrow{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>:root{--swatch-f5f4ee:#f5f4ee;--swatch-fffefa:#fffefa;--swatch-172d39:#172d39;--swatch-586a71:#586a71;--swatch-ccd5d3:#ccd5d3;--swatch-225f7c:#225f7c;--swatch-e8f0f3:#e8f0f3;--swatch-34664d:#34664d;--swatch-eaf1e9:#eaf1e9;--swatch-855116:#855116;--swatch-faf0df:#faf0df;--swatch-c8893b:#c8893b;--swatch-b8c5c9:#b8c5c9;--swatch-ffffff:#fff;--swatch-eef0ee:#eef0ee;--swatch-536267:#536267;--swatch-be8b48:#be8b48}:root[data-scheme=dark]{color-scheme:dark;--swatch-f5f4ee:#232e36;--swatch-fffefa:#1a1f26;--swatch-172d39:#e8ecf0;--swatch-586a71:#b9c5ce;--swatch-ccd5d3:#46525f;--swatch-225f7c:#8fc6e0;--swatch-e8f0f3:#232e36;--swatch-34664d:#a0cfb8;--swatch-eaf1e9:#232e36;--swatch-855116:#ebbb84;--swatch-faf0df:#232e36;--swatch-c8893b:#e0bc8f;--swatch-b8c5c9:#46525f;--swatch-ffffff:#1a1f26;--swatch-eef0ee:#232e36;--swatch-536267:#b9c5ce;--swatch-be8b48:#dabc96}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <span class="offline-label">Demo · conceptual visualisation</span>
+      <span class="eyebrow">DRA · the frozen field contract</span>
+      <h1 id="title">One carrier. Many meanings.</h1>
+      <p class="lead">The carrier is <code>{−1, 0, +1}</code>. Its meaning is supplied by a
+      <strong>field-specific, versioned map</strong> — not by the value itself. Pick a field and read what each
+      carrier value means there.</p>
+    </section>
+
+    <section class="section wrap">
+      <div class="card">
+        <div role="group" aria-label="Choose a field" id="field-buttons" style="display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px">
+          <button type="button" data-f="temporal" aria-pressed="true">Temporal</button>
+          <button type="button" data-f="polarity" aria-pressed="false">Polarity</button>
+          <button type="button" data-f="curvature" aria-pressed="false">Curvature regime</button>
+          <button type="button" data-f="phase" aria-pressed="false">Phase / frequency</button>
+        </div>
+        <div style="padding-top:22px">
+          <p class="fine" id="field-meta"></p>
+          <table class="data">
+            <thead><tr><th>Carrier</th><th>Meaning in this field</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">−1</td><td id="v-neg"></td></tr>
+              <tr><td class="mono">&nbsp;0</td><td id="v-zero"></td></tr>
+              <tr><td class="mono">+1</td><td id="v-pos"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="notice warn"><strong>Why this matters:</strong> a field base <code>0</code> is <em>not</em>
+      ordinary numeric zero, an absent state, a missing value, an unrun experiment, or a quantizer's zero code.
+      Cross-field computation needs a <em>declared interaction rule</em> — the shared carrier does not supply
+      one. This page shows fixed contract examples; the phase/frequency sign assignment is owner-defined and not
+      invented here.</div>
+      
+    </section>
+  </main>
+
+  
+
+  <script>
+    (function(){
+      var F={
+        temporal:{meta:'Temporal field — an example in the frozen contract. One field instance among many; it does not define the carrier for every domain.',neg:'past',zero:'present',pos:'future'},
+        polarity:{meta:'Polarity field — an independent example in the same contract.',neg:'negative',zero:'neutral',pos:'positive'},
+        curvature:{meta:'Curvature regime (V1B.1 exploratory precommitment). A separate continuous magnitude ρ gives K = τ_K·ρ; regime and magnitude must not be substituted.',neg:'hyperbolic',zero:'Euclidean / parabolic',pos:'spherical / elliptic'},
+        phase:{meta:'Phase / frequency relation — owner-described application, relative to a declared reference. Sign assignment and thresholds are not invented here.',neg:'dissonant',zero:'base',pos:'resonant'}
+      };
+      var btns=document.querySelectorAll('#field-buttons button');
+      var meta=document.getElementById('field-meta');
+      var vn=document.getElementById('v-neg'),vz=document.getElementById('v-zero'),vp=document.getElementById('v-pos');
+      function pick(key){
+        var f=F[key];
+        meta.textContent=f.meta; vn.textContent=f.neg; vz.textContent=f.zero; vp.textContent=f.pos;
+        btns.forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-f')===key);
+          b.style.background=b.getAttribute('data-f')===key?'var(--blue)':'#fff';
+          b.style.color=b.getAttribute('data-f')===key?'#fff':'var(--blue)';
+          b.style.border='1px solid var(--blue)';b.style.borderRadius='3px';b.style.padding='8px 12px';});
+      }
+      btns.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-f'))})});
+      pick('temporal');
+    })();
+  </script>
+</body>
+</html>

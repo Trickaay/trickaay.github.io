@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="warm"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading between pixels · VisiLang</title><link rel="stylesheet" href="../tokens.css">
+<style>
+*{box-sizing:border-box}
+body{background:var(--surface);color:var(--ink);margin:0;font:16px/1.55 var(--font-sans)}
+main{max-width:1160px;width:90%;margin:clamp(24px,5vh,60px) auto 56px}
+h1,h2{font:normal clamp(32px,4vw,56px)/1.06 var(--font-serif);letter-spacing:-.03em;margin:8px 0 15px}h2{font-size:28px}
+p{margin:10px 0;max-width:78ch;color:var(--ink-muted)}
+small{color:var(--ember-text);text-transform:uppercase;letter-spacing:.1em;font:13px var(--font-mono)}
+code,output{font:14px/1.6 var(--font-mono);overflow-wrap:anywhere}
+button{border-radius:32px;color:inherit;border:1px solid var(--hairline);background:var(--surface-card);padding:10px 16px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--ember)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article{padding:clamp(16px,2.6vw,34px);border:1px solid var(--hairline);background:var(--surface-card);border-radius:14px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.row span{background:var(--surface-sunken);padding:12px;border-radius:6px;font:16px var(--font-mono)}
+.row span.misfit{color:var(--ember-text);background:var(--ember-tint);outline:1px solid}
+output{color:var(--ember-text);font-weight:600}strong{font-weight:600}
+hr{border:0;border-top:1px solid var(--hairline);margin:22px 0}
+label{display:grid;grid-template-columns:1fr auto;gap:2px;margin:12px 0}
+input{grid-column:1/-1;width:100%;accent-color:var(--ember)}
+svg{display:block;width:min(100%,340px);margin:0 auto;touch-action:none;cursor:crosshair}
+.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+.swatches b{display:block;height:clamp(55px,10vh,120px);border-radius:6px;margin:6px 0}
+@media(max-width:750px){.pair{grid-template-columns:1fr}body{font-size:15px}.swatches{gap:10px}.row span{padding:8px}}
+</style></head>
+<body><main><small>VisiLang / Sampling</small><h1>Reading between pixels</h1>
+<p>Drag the ring across the right edge of this four-by-four image. Each swatch samples the same point. Watch how a colour from the left edge can appear before you cross the boundary.</p>
+<div class="pair">
+<article><h2>Place the sample</h2>
+<svg id="map" viewBox="-1 -1 6 6" role="img" aria-label="Four by four texture with a sample marker. Change the position with the sliders below.">
+<rect x="-1" y="-1" width="6" height="6" fill="var(--surface-sunken)"/><g id="cells"></g>
+<g id="ring" fill="none"><circle r=".22" stroke="#151a20" stroke-width=".12"/><circle r=".22" stroke="white" stroke-width=".06"/><circle r=".035" fill="white"/></g>
+</svg>
+<label>u · horizontal <output id="x"></output><input id="u" type="range" value="0.975" min="-0.25" max="1.25" step="0.005"></label>
+<label>v · vertical <output id="y"></output><input id="v" type="range" value="0.31" min="-0.25" max="1.25" step="0.005"></label>
+<div class="row"><button id="reset">Near the edge</button><button id="corner">Across a corner</button><button id="centre">Pixel centre</button></div></article>
+<article><h2>Compare all four</h2>
+<div class="swatches" id="tiles"></div>
+<code>sample(albedo, uv)</code><p id="reading" aria-live="polite"></p>
+<hr><p><strong>Nearest</strong> takes one pixel. <strong>Linear</strong> blends four neighbours, weighting each by the distance to its centre.</p>
+<p><strong>Clamp</strong> stops at the nearest edge. <strong>Repeat</strong> wraps each neighbour separately to the opposite side.</p>
+</article></div>
+<small>One declaration, two choices</small><p>Keep the call unchanged and try <code>wrap repeat filter linear</code> after the sampler type. Omitting both clauses gives clamp and nearest.</p>
+<p>This teaching model uses JavaScript arithmetic and rounded RGB values. It illustrates the reference sampling convention without checking pixel accuracy on a GPU.</p>
+</main><script>
+const $=id=>document.getElementById(id);
+function theme(mode){document.documentElement.dataset.theme=mode==='dark'?'dark':'warm'}
+theme(new URLSearchParams(location.search).get('theme'));
+addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))theme(e.data)});
+
+const pixels=['f4b942','e78137','c75437','99334a','f8dc88','efab4f','d96745','873351','72c7be','57a5b3','467994','343f70','3fb398','308c93','2f6381','20274c'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
+const hex=p=>'#'+p.map(c=>Math.round(c).toString(16).padStart(2,'0')).join('');
+$('cells').innerHTML=pixels.map((p,i)=>'<rect x="'+i%4+'" y="'+Math.floor(i/4)+'" width="1" height="1" fill="'+hex(p)+'"/>').join('');
+const modes=['Clamp · nearest','Repeat · nearest','Clamp · linear','Repeat · linear'];
+$('tiles').innerHTML=modes.map((m,i)=>'<div>'+m+'<b id="c'+i+'"></b><code id="v'+i+'"></code></div>').join('');
+function sample(x,y,repeat,linear){
+ const wrap=i=>repeat?(i%4+4)%4:Math.max(0,Math.min(3,i));
+ const get=(i,j)=>pixels[4*wrap(j)+wrap(i)];
+ if(!linear)return get(Math.floor(x),Math.floor(y));
+ x-=.5;y-=.5;
+ const i=Math.floor(x), j=Math.floor(y), fx=x-i, fy=y-j;
+ const mix=(a,b,t)=>a.map((v,k)=>v*(1-t)+b[k]*t);
+ return mix(mix(get(i,j),get(i+1,j),fx),mix(get(i,j+1),get(i+1,j+1),fx),fy);
+}
+function draw(){
+ const u=+$('u').value,v=+$('v').value;
+ $('x').textContent=u.toFixed(3);$('y').textContent=v.toFixed(3);
+ $('ring').setAttribute('transform','translate('+4*u+' '+4*v+')');
+ const colours=modes.map((m,i)=>hex(sample(4*u,4*v,i%2,i>=2)));
+ colours.forEach((c,i)=>{$('c'+i).style.backgroundColor=c;$('v'+i).textContent=c});
+ $('reading').textContent=colours[0]!==colours[1]?'The nearest pixel is already outside. Clamp and repeat choose different edges.':colours[2]!==colours[3]?'Nearest still sees the same pixel. A neighbour in the linear blend has crossed the edge.':new Set(colours).size===1?'All four choices give the same colour here.':'All the neighbours are inside. Only the filter changes this colour.';
+}
+function set(u,v){$('u').value=u;$('v').value=v;draw()}
+function point(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('map').getScreenCTM().inverse());set(p.x/4,p.y/4)}
+$('map').onpointerdown=e=>{$('map').setPointerCapture(e.pointerId);point(e)};
+$('map').onpointermove=e=>{if($('map').hasPointerCapture(e.pointerId))point(e)};
+$('reset').onclick=()=>set(.975,.31);$('corner').onclick=()=>set(1.08,-.04);$('centre').onclick=()=>set(.625,.375);
+$('u').oninput=$('v').oninput=draw;
+draw();
+</script></body></html>

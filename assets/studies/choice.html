@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing a representation · DRA Observer 02</title><style>:root{--ink:var(--swatch-102e32);--teal:var(--swatch-006453);--orange:var(--swatch-a74319);--line:var(--swatch-cdd9d5);--paper:var(--swatch-faf9f4);--muted:var(--swatch-466366)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.62 system-ui,sans-serif}
+main{width:min(1110px,92vw);margin:auto;padding-bottom:70px}
+main.reader{max-width:800px}
+nav,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+nav b{letter-spacing:.2em}
+nav a{text-decoration:none}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button,input{accent-color:var(--swatch-006453);cursor:pointer}
+button{font:inherit;border:1px solid var(--teal);color:var(--teal);background:transparent;padding:6px 16px;border-radius:50px}
+button:hover{background:var(--swatch-dfeee8)}
+:focus-visible{outline:3px solid var(--swatch-c9521f);outline-offset:4px}
+header{padding:58px 0 24px}
+h1,h2,h3{font:normal 2.5rem/1.12 Georgia,serif;text-wrap:balance;margin:.4em 0;letter-spacing:-.03em}
+h1{font-size:clamp(2.6rem,6vw,5rem);margin:.28em 0}
+h2{font-size:clamp(1.95rem,4vw,3rem)}
+h3{font-size:1.6rem}
+.eyebrow,small,th{font:600 .79rem/1.45 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.lead{font:1.38rem/1.49 Georgia,serif;color:var(--swatch-325050);max-width:790px}
+section{border-top:1px solid var(--line);margin-top:28px;padding:35px 0 12px;scroll-margin-top:8px}
+p{max-width:79ch}
+.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(18px,4vw,64px);align-items:center}
+.demo{background:var(--swatch-e7f0ec);padding:clamp(15px,3vw,35px);border-radius:10px}
+.demo svg{display:block;width:100%;max-height:325px}
+.controls{font-weight:600}
+.controls input{width:100%;margin:10px 0 18px}
+.ledger{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:1rem}
+.ledger output,td{font-variant-numeric:tabular-nums}
+.ledger output{font-weight:700}
+.first{color:var(--teal)}
+.second{color:var(--orange)}
+.note{color:var(--muted);font-size:.92rem}
+.formula{font:1.09rem/1.6 ui-monospace,monospace;border-left:3px solid var(--teal);background:var(--swatch-e8f1ec);padding:15px 20px;overflow-wrap:anywhere}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+td,th{padding:12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.72rem;letter-spacing:.075em}
+td:first-child,th:first-child{text-align:left;padding-left:2px}
+td:last-child{font-weight:700;color:var(--teal)}
+details{margin:16px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:28px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}body{font-size:16px}header{padding:30px 0 10px}nav{font-size:.82rem}td,th{padding:10px 8px}h1{font-size:2.7rem}.lead{font-size:1.24rem}.demo svg{max-height:240px}.formula{font-size:.97rem;padding:12px}section{padding-top:26px}.ledger{font-size:.92rem}}
+</style>
+<style>
+.pick{display:grid;gap:14px}label{font-weight:600}select{width:100%;padding:.65em;margin-top:.28em;border-radius:5px;border:1px solid var(--swatch-68847d);background:var(--swatch-ffffff);color:var(--ink);font:inherit}
+.outcome{background:var(--paper);padding:20px 24px;border-radius:7px;min-height:18em}
+.outcome p{margin:10px 0}.controls input[type=checkbox]{width:20px;margin:0 5px 0 0;height:20px;vertical-align:middle}
+#comparison{margin:18px 0;background:var(--swatch-ffffff);border-left:4px solid var(--orange);padding:12px 22px}
+#comparison p{margin:5px 0}code{overflow-wrap:anywhere}
+#plan{font-size:1.85rem}.pick p{margin:0}.row a{white-space:nowrap}
+</style><style>:root{--swatch-102e32:#102e32;--swatch-006453:#006453;--swatch-a74319:#a74319;--swatch-cdd9d5:#cdd9d5;--swatch-faf9f4:#faf9f4;--swatch-466366:#466366;--swatch-dfeee8:#dfeee8;--swatch-c9521f:#c9521f;--swatch-325050:#325050;--swatch-e7f0ec:#e7f0ec;--swatch-e8f1ec:#e8f1ec;--swatch-68847d:#68847d;--swatch-ffffff:#fff}:root[data-scheme=dark]{color-scheme:dark;--swatch-102e32:#e8ecf0;--swatch-006453:#e8ecf0;--swatch-a74319:#eca283;--swatch-cdd9d5:#46525f;--swatch-faf9f4:#1a1f26;--swatch-466366:#b9c5ce;--swatch-dfeee8:#232e36;--swatch-c9521f:#eca383;--swatch-325050:#a7c8c8;--swatch-e7f0ec:#232e36;--swatch-e8f1ec:#232e36;--swatch-68847d:#b9c5ce;--swatch-ffffff:#1a1f26}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head>
+<body><main>
+
+<header><div class="eyebrow">Domain Representation Algebra &nbsp; / &nbsp; Richard Cross &nbsp; / &nbsp; Synthetic measurement study</div>
+<h1>Choose before measuring</h1>
+<p class="lead">Two interiors give exactly the same ordinary reading. Can you still recover their total? Does the answer change if you need the first coordinate?</p></header>
+<div class="grid demo">
+<div class="pick">
+<small>01 &nbsp; / &nbsp; Set the question</small>
+<label for="task">What must survive?
+<select id="task"><option value="total">The sum of all four coordinates</option><option value="first">The first coordinate</option><option value="contrast">Second minus third</option><option value="full">The entire state</option><option value="pairing">The first ordinary pairing</option><option value="inverse">The first inverse coordinate</option></select></label>
+<label for="field">Arithmetic
+<select id="field"><option value="3">Modulo 3</option><option value="2">Modulo 2</option><option value="5">Modulo 5</option><option value="7">Modulo 7</option></select></label>
+<div class="controls"><label><input id="marks" type="checkbox" checked> Direct coordinate sensors available</label></div>
+<p class="note">This display uses the decisions from the calibrated trials. The observer knew the prices and earlier responses. It never saw the next state during selection.</p>
+</div>
+<div class="outcome" aria-live="polite">
+<small>02 &nbsp; / &nbsp; Frozen decision</small>
+<h2 id="plan"></h2><p id="decision"></p><p class="note" id="why"></p>
+<button id="show" type="button" aria-controls="comparison" aria-expanded="false">Reveal the test pair</button>
+</div></div>
+<div id="comparison" hidden>
+<small>03 &nbsp; / &nbsp; Independent check</small><p id="states"></p><p id="values"></p><p id="verdict"></p></div>
+<section><small>What the observer had to learn</small>
+<h2>A missing direction matters only if it changes the answer</h2>
+<p>The ordinary reading is a vector of four pairings, written Gx. Modulo 3, the hidden displacement (1, 0, 2, 0) leaves every pairing untouched. It changes the first coordinate, but adds zero to the total. The observer can recover the total by doubling the first reading and adding the fourth.</p>
+<div class="formula">If Bd = 0, does Td also vanish?<br>Yes for every d &nbsp; ⇒ &nbsp; T can be decoded from B.</div>
+<p>Here B is the receiver and T is the question. The observer tries combinations in price order and constructs a decoder from earlier examples. The costs are illustrative. One additional coordinate can make an incomplete representation complete.</p>
+<div class="scroll" role="region" aria-label="Receiver choices and minimum costs" tabindex="0"><table><thead><tr><th>Arithmetic</th><th>Full state</th><th>Cost</th><th>Total</th><th>Cost</th></tr></thead><tbody><tr><td>Mod 2</td><td>Half-pairings</td><td>3</td><td>Inverse coordinates</td><td>2</td></tr>
+<tr><td>Mod 3</td><td>Mark 3 + Ordinary pairings</td><td>5</td><td>Ordinary pairings</td><td>1</td></tr>
+<tr><td>Mod 5</td><td>Ordinary pairings</td><td>1</td><td>Ordinary pairings</td><td>1</td></tr>
+<tr><td>Mod 7</td><td>Ordinary pairings</td><td>1</td><td>Ordinary pairings</td><td>1</td></tr></tbody></table></div>
+<p class="note">A pairing costs 1 unit per four-output bank, inverse coordinates cost 2 and the half-pairing costs 3. Each direct coordinate costs 4. When plans tie the display shows one tested option.</p></section>
+<section><small>Acquisition order</small><h2>When dividing first makes a difference</h2>
+<p>Every entry of G is even. Reducing the ordinary readings modulo 2 returns four zeros for every state. If the instrument can form the integral matrix G/2 before reduction, its four readings preserve the whole state. Once those four zeros have been recorded, division cannot restore the missing information.</p>
+<p>The inverse coordinates come from the reference marking N = M⁻¹. Its sign is fixed by convention for this simulation. Quadratic forms and the determinant cannot distinguish M from −M. An independent oriented reference is needed to identify a physical graph sign.</p></section>
+<section><small>Results &nbsp; / &nbsp; Exact finite tests</small><h2>540 usable plans out of 576</h2>
+<p>The observer picked a least-cost representation on every recoverable trial. It declined 36 when direct marks were unavailable. Every predicted answer matched across 446,796 state checks, including repeated states under different calibrations. The test used 12 scramblings per setting. This is a finite enumeration.</p>
+<p>In a separate run the observer had to check its own history. It distinguished 36 impossible requests from 36 where the calibration evidence was insufficient. A separate historical mark resolved all 36 uncertainties. With a deliberately missing preparation direction it deferred all 576 times.</p>
+<h3>Where it failed</h3>
+<p>A receiver that silently changed after calibration produced 500 wrong answers out of 625. A nonlinear impostor passed every basis check and failed on 400 states. The observer relies on a stable linear law, a known dimension bound and earlier matched observations.</p></section>
+<section id="hodge"><small>Source correction &nbsp; / &nbsp; C1–C15</small>
+<h2>Two distinct paths through the Hodge work</h2>
+<p>The v0.20 calculation concerns an auxiliary Prym pair. The later Jacobian construction uses a different identification. C9 and C10 give a rational matrix up to sign with determinant 1/12. C11 supplies a marked integral basis. The new study checks the matrix arithmetic and asks what survives when its coordinates are encoded over small fields.</p>
+<p>C12 addresses the starting cycles and section normalizations. C13 records an incomplete execution. C14 reports a successful example replay. C15 reports two complete period runs with 99 checks each and 58 overlapping enclosure comparisons. This study checks stored observations separately. It does not repeat the integrations or establish a new Hodge correspondence.</p></section>
+<section id="review"><small>Review the evidence</small></section>
+
+</main>
+<script>
+const rows=[{"p": 2, "task": "full", "pool": "all", "cost": 3, "ordinary_collision": [0, 0, 0, 1], "certified": 12, "abstained": 0, "predictions": 192, "constant": false, "bundles": {"half": 12}}, {"p": 2, "task": "first", "pool": "all", "cost": 3, "ordinary_collision": [1, 0, 0, 0], "certified": 12, "abstained": 0, "predictions": 192, "constant": false, "bundles": {"half": 12}}, {"p": 2, "task": "contrast", "pool": "all", "cost": 3, "ordinary_collision": [0, 0, 1, 0], "certified": 12, "abstained": 0, "predictions": 192, "constant": false, "bundles": {"half": 12}}, {"p": 2, "task": "total", "pool": "all", "cost": 2, "ordinary_collision": [0, 0, 0, 1], "certified": 12, "abstained": 0, "predictions": 192, "constant": false, "bundles": {"inverse": 12}}, {"p": 2, "task": "pairing", "pool": "all", "cost": 0, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 192, "constant": true, "bundles": {"empty": 12}}, {"p": 2, "task": "inverse", "pool": "all", "cost": 0, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 192, "constant": true, "bundles": {"empty": 12}}, {"p": 2, "task": "full", "pool": "unmarked", "cost": 3, "ordinary_collision": [0, 0, 0, 1], "certified": 12, "abstained": 0, "predictions": 192, "constant": false, "bundles": {"half": 12}}, {"p": 2, "task": "first", "pool": "unmarked", "cost": 3, "ordinary_collision": [1, 0, 0, 0], "certified": 12, "abstained": 0, "predictions": 192, "constant": false, "bundles": {"half": 12}}, {"p": 2, "task": "contrast", "pool": "unmarked", "cost": 3, "ordinary_collision": [0, 0, 1, 0], "certified": 12, "abstained": 0, "predictions": 192, "constant": false, "bundles": {"half": 12}}, {"p": 2, "task": "total", "pool": "unmarked", "cost": 2, "ordinary_collision": [0, 0, 0, 1], "certified": 12, "abstained": 0, "predictions": 192, "constant": false, "bundles": {"inverse": 12}}, {"p": 2, "task": "pairing", "pool": "unmarked", "cost": 0, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 192, "constant": true, "bundles": {"empty": 12}}, {"p": 2, "task": "inverse", "pool": "unmarked", "cost": 0, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 192, "constant": true, "bundles": {"empty": 12}}, {"p": 3, "task": "full", "pool": "all", "cost": 5, "ordinary_collision": [1, 0, 2, 0], "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"mark3+pair": 4, "mark1+pair": 8}}, {"p": 3, "task": "first", "pool": "all", "cost": 4, "ordinary_collision": [1, 0, 2, 0], "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"mark1": 12}}, {"p": 3, "task": "contrast", "pool": "all", "cost": 5, "ordinary_collision": [1, 0, 2, 0], "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"mark3+pair": 4, "mark1+pair": 8}}, {"p": 3, "task": "total", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"pair": 12}}, {"p": 3, "task": "pairing", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"pair": 12}}, {"p": 3, "task": "inverse", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"pair": 12}}, {"p": 3, "task": "full", "pool": "unmarked", "cost": null, "ordinary_collision": [1, 0, 2, 0], "certified": 0, "abstained": 12, "predictions": 0, "constant": false, "bundles": {}}, {"p": 3, "task": "first", "pool": "unmarked", "cost": null, "ordinary_collision": [1, 0, 2, 0], "certified": 0, "abstained": 12, "predictions": 0, "constant": false, "bundles": {}}, {"p": 3, "task": "contrast", "pool": "unmarked", "cost": null, "ordinary_collision": [1, 0, 2, 0], "certified": 0, "abstained": 12, "predictions": 0, "constant": false, "bundles": {}}, {"p": 3, "task": "total", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"pair": 12}}, {"p": 3, "task": "pairing", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"pair": 12}}, {"p": 3, "task": "inverse", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 972, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "full", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "first", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "contrast", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "total", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "pairing", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "inverse", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "full", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "first", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "contrast", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "total", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "pairing", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 5, "task": "inverse", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 7500, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "full", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "first", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "contrast", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "total", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "pairing", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "inverse", "pool": "all", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "full", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "first", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "contrast", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "total", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "pairing", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}, {"p": 7, "task": "inverse", "pool": "unmarked", "cost": 1, "ordinary_collision": null, "certified": 12, "abstained": 0, "predictions": 28812, "constant": false, "bundles": {"pair": 12}}], by=id=>document.getElementById(id);
+const names={empty:"No measurement needed",pair:"Ordinary pairings",half:"Half-pairings",inverse:"Inverse coordinates",mark1:"First coordinate",mark2:"Second coordinate",mark3:"Third coordinate",mark4:"Fourth coordinate"};
+const fmt=a=>"("+a.join(", ")+")", mod=(x,p)=>((x%p)+p)%p;
+let row;
+function update(){
+ const pool=by("marks").checked?"all":"unmarked";
+ row=rows.find(r=>r.p===+by("field").value&&r.task===by("task").value&&r.pool===pool);
+ const plans=Object.keys(row.bundles);
+ by("plan").textContent=plans.length?plans[0].split("+").map(k=>names[k]).join(" + "):"Decline the measurement";
+ by("decision").textContent=row.cost===null?"Every available combination loses a difference this question needs.":"Minimum cost "+row.cost+" · "+row.certified+" of 12 selections certified"+(plans.length>1?" · two equally priced options":"");
+ by("why").textContent=row.constant?"This requested quantity is identically zero in this field.":row.ordinary_collision?"The ordinary pairing alone leaves at least two different answers.":"All states with identical ordinary readings have the same answer to this question.";
+ by("comparison").hidden=true;by("show").setAttribute("aria-expanded","false");by("show").textContent="Reveal the test pair";
+}
+function reveal(){
+ const p=row.p,d=row.ordinary_collision||[1,0,p-1,0],G=[[2, -6, 2, 0], [-6, 0, 0, 4], [2, 0, 2, 0], [0, 4, 0, -2]],N=[[-6, 0, 0, 4], [-1, 0, -1, 1], [-1, 0, -1, -1], [0, -1, 0, 0]];
+ const mul=(A,x)=>A.map(v=>mod(v.reduce((s,b,i)=>s+b*x[i],0),p));
+ const ask=x=>({first:[x[0]],full:x,contrast:[mod(x[1]-x[2],p)],total:[mod(x.reduce((a,b)=>a+b),p)],pairing:[mul(G,x)[0]],inverse:[mul(N,x)[0]]})[row.task];
+ const u=[0,0,0,0],a=mul(G,u),b=mul(G,d),v=ask(u),w=ask(d);
+ by("states").textContent="States "+fmt(u)+" and "+fmt(d)+" give ordinary readings "+fmt(a)+" and "+fmt(b)+".";
+ by("values").textContent="The requested answers are "+fmt(v)+" and "+fmt(w)+".";
+ by("verdict").textContent=fmt(a)!==fmt(b)?"The ordinary receiver separates this pair. The exhaustive test covers every state.":fmt(v)===fmt(w)?"The receiver loses the difference. This question is insensitive to it.":"Same reading, different answers. The ordinary receiver cannot settle this question.";
+ by("comparison").hidden=!by("comparison").hidden;by("show").setAttribute("aria-expanded",String(!by("comparison").hidden));by("show").textContent=by("comparison").hidden?"Reveal the test pair":"Hide the test pair";
+}
+["marks","field","task"].forEach(id=>by(id).onchange=update);by("show").onclick=reveal;update();
+</script></body></html>

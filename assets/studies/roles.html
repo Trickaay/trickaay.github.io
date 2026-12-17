@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="warm"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does argument order matter? · VisiLang</title><link rel="stylesheet" href="../tokens.css">
+<style>
+*{box-sizing:border-box}
+body{background:var(--surface);color:var(--ink);margin:0;font:16px/1.55 var(--font-sans)}
+main{max-width:1160px;width:90%;margin:clamp(24px,5vh,60px) auto 56px}
+h1,h2{font:normal clamp(32px,4vw,56px)/1.06 var(--font-serif);letter-spacing:-.03em;margin:8px 0 15px}h2{font-size:28px}
+p{margin:10px 0;max-width:78ch;color:var(--ink-muted)}
+small{color:var(--ember-text);text-transform:uppercase;letter-spacing:.1em;font:13px var(--font-mono)}
+code,output{font:14px/1.6 var(--font-mono);overflow-wrap:anywhere}
+button{border-radius:32px;color:inherit;border:1px solid var(--hairline);background:var(--surface-card);padding:10px 16px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--ember)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article{padding:clamp(16px,2.6vw,34px);border:1px solid var(--hairline);background:var(--surface-card);border-radius:14px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.row span{background:var(--surface-sunken);padding:12px;border-radius:6px;font:16px var(--font-mono)}
+.row span.misfit{color:var(--ember-text);background:var(--ember-tint);outline:1px solid}
+output{color:var(--ember-text);font-weight:600}strong{font-weight:600}
+hr{border:0;border-top:1px solid var(--hairline);margin:22px 0}
+label{display:grid;grid-template-columns:1fr auto;gap:2px;margin:12px 0}
+input{grid-column:1/-1;width:100%;accent-color:var(--ember)}
+svg{display:block;width:min(100%,340px);margin:0 auto;touch-action:none;cursor:crosshair}
+.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+.swatches b{display:block;height:clamp(55px,10vh,120px);border-radius:6px;margin:6px 0}
+@media(max-width:750px){.pair{grid-template-columns:1fr}body{font-size:15px}.swatches{gap:10px}.row span{padding:8px}}
+</style></head>
+<body><main><small>VisiLang / Verification</small><h1>Does argument order matter?</h1>
+<p>Two integers can play different roles. Swap the first two entries, keeping each value attached to its name. Then change the proposed order <i>r</i> to see which checks can run.</p>
+<div class="row" id="examples" role="group" aria-label="Input example">
+<button>a = 2, r = 4</button><button>a = 2, r = 3</button><button>a = 2, r = 8</button><button>a = 3, r = 1</button></div>
+<button id="swap" aria-pressed="false">Swap N and a</button>
+<div class="pair" aria-live="polite">
+<article><h2>Ordered slots</h2><p>Expect N, then a, then r.</p><div class="row" id="slots"></div><output id="ordered"></output><p id="left"></p></article>
+<article><h2>Named record</h2><p>Look up each value by its name.</p><div class="row" id="record"></div><output id="named"></output><p id="right"></p></article></div>
+<h2>Why this verdict?</h2><p id="reason"></p><p><code id="sequence"></code></p>
+<hr><p>JavaScript illustration of the four cases in <code>relativity.rc1-language-check-example/v1</code>. Each request starts from scratch. This checks the slot roles first, then the mathematical witness. It does not run the compiler or schedule any readers.</p>
+</main><script>
+const $=id=>document.getElementById(id);
+function theme(mode){document.documentElement.dataset.theme=mode==='dark'?'dark':'warm'}
+theme(new URLSearchParams(location.search).get('theme'));
+addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))theme(e.data)});
+
+let swapped=false;
+const examples=Array.from($('examples').children);
+function draw(i){
+ const [a,r]=[[2,4],[2,3],[2,8],[3,1]][i], N=15;
+ examples.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('swap').setAttribute('aria-pressed',swapped);
+ $('swap').textContent=swapped?'Restore N, a, r':'Swap N and a';
+ const values={N,a,r},keys=swapped?['a','N','r']:['N','a','r'];
+ $('slots').innerHTML=keys.map((k,j)=>'<span class="'+(swapped&&j<2?'misfit':'')+'">'+k+' = '+values[k]+'</span>').join('');
+ $('record').innerHTML=keys.map(k=>'<span>'+k+': '+values[k]+'</span>').join('');
+ const steps=[1];
+ for(let j=1;j<=r;j++)steps.push(steps[j-1]*a%N);
+ const first=steps.indexOf(1,1);
+ const [verdict,reason]=a===3?['NONUNIT','3 and 15 have a common factor of 3. The base has no multiplicative inverse modulo 15.']:
+ steps[r]!==1?['BAD_ORDER_WITNESS','After three steps the remainder is 8. There is no return to 1 yet.']:
+ first<r?['NONMINIMAL_ORDER','The sequence returns to 1 at step 8, but step 4 already got there. The order is the first positive return.']:
+ ['CERTIFIED_ORDER','The first positive return to 1 is at step 4. The proposed order is correct.'];
+ const note=verdict==='CERTIFIED_ORDER'?'Certificate issued for N = 15, a = 2 and r = 4.':'No certificate issued.';
+ $('ordered').textContent=swapped?'WRONG_ORDER':verdict;
+ $('left').textContent=swapped?'The first slot needs N. Checking stops before the arithmetic. No certificate issued.':note;
+ $('named').textContent=verdict;
+ $('right').textContent=note;
+ $('reason').textContent=(swapped?'Only the named record reaches the arithmetic. ':'Both forms reach the arithmetic. ')+reason;
+ $('sequence').textContent=a===3?'gcd(3, 15) = 3':'× 2 mod 15     '+steps.join(' → ');
+}
+let chosen=0;
+examples.forEach((b,j)=>b.onclick=()=>draw(chosen=j));
+$('swap').onclick=()=>{swapped=!swapped;draw(chosen)};
+draw(0);
+</script></body></html>

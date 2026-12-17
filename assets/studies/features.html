@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VisiLang · Featural grammar</title>
+<style>
+:root{--paper:var(--swatch-f5f3ed);--card:var(--swatch-fffef9);--ink:var(--swatch-192c28);--quiet:var(--swatch-55635f);--teal:var(--swatch-12695f);--rust:var(--swatch-b64925);--edge:var(--swatch-d6d9ce);--mist:var(--swatch-e8f3ed);--soft:var(--swatch-f7f8f3);--grid:var(--swatch-d9dfd6);--black:var(--swatch-112f2b);--line:1px solid var(--edge);--serif:Georgia,serif;--type:Consolas,monospace;--square:var(--rust);--ring:var(--teal)}
+.mono{--square:var(--ink);--ring:var(--ink);--black:var(--ink)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.52 "Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 29px/1.15 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(40px,4.4vw,62px);letter-spacing:-.05em;margin:8px 0}
+h1 em,.kicker,h2 span{color:var(--rust)}
+h3{font-size:25px}
+p,small,nav,footer{color:var(--quiet)}
+.kicker,h2 span,.axis{font:600 12px/1.35 var(--type);letter-spacing:.095em;text-transform:uppercase}
+h2 span{font-size:14px;vertical-align:middle;margin-right:14px}
+code,input{font:15px var(--type)}
+button,select,textarea,input{background:var(--card);color:inherit;border:var(--line);padding:9px 13px;border-radius:7px}
+button,select{cursor:pointer;font:600 13px "Segoe UI",sans-serif}
+button:hover,button[aria-pressed=true],select:hover{color:var(--teal);background:var(--mist);border-color:var(--teal)}
+button.primary,.seg button[aria-pressed=true]{color:var(--swatch-ffffff);background:var(--teal)}
+button.primary:hover{background:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px;z-index:1}
+a:hover,.link{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.link{background:none;border:0;padding:5px 0;font-size:14px}
+.wrap{width:min(91%,1230px);margin:auto}
+header{border-top:4px solid var(--rust);border-bottom:var(--line)}
+.bar,.brand,nav,.line,.tools,.seg,footer,.readhead,.editor{display:flex;align-items:center;gap:12px}
+.bar{height:70px;gap:60px}
+.brand{font:bold 29px var(--serif);letter-spacing:-.055em;gap:6px}
+nav{font-size:14px;font-weight:600;gap:30px}
+.bar .tools{margin-left:auto}
+.half{background:linear-gradient(90deg,currentColor 50%,transparent 50%);display:inline-block;width:13px;height:13px;border:1.5px solid;border-radius:50%;vertical-align:-2px;margin-right:7px}
+.intro{padding:32px 0}
+.intro p{font-size:17px}
+section{scroll-margin:16px}
+section+section{border-top:var(--line);padding-top:26px;margin-top:32px}
+.line,.readhead,footer{justify-content:space-between;flex-wrap:wrap}
+.line{margin-bottom:16px}
+.tools{gap:8px;flex-wrap:wrap}
+.seg{padding:3px;background:var(--card);border:var(--line);gap:1px;border-radius:8px}
+.seg button{padding:6px 11px;border:0;border-radius:5px}
+.study,.studio{display:grid;gap:20px;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr)}
+.matrix,aside,.studio,.phraseText,dialog{border:var(--line);border-radius:13px;overflow:hidden;background:var(--card)}
+.matrix{display:grid;grid-template-columns:minmax(95px,17%) 1fr 1fr;grid-template-rows:54px repeat(2,minmax(155px,1fr))}
+.matrix>*{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.column,.rowhead{font-size:16px;font-weight:600}
+.column{flex-direction:row;gap:8px}
+small{font-size:13px;font-weight:400}
+.axis,.rowhead{background:var(--soft);color:var(--teal)}
+.matrix>:not(:nth-child(3n+1)){border-left:var(--line)}
+.matrix>:nth-child(n+4){border-top:var(--line)}
+.cell,.plot{background:radial-gradient(var(--grid) .85px,transparent 1px) center/15px 15px,var(--card)}
+.cell{position:relative;border:none;border-radius:0;gap:4px;padding:12px 3px}
+.cell svg{width:100px;height:100px}
+.cell code{font-size:14px;font-weight:600;white-space:nowrap}
+.cell[aria-pressed=true],#strips button[aria-pressed=true]{background-color:var(--mist);box-shadow:inset 0 0 0 2px var(--teal)}
+.cell[aria-pressed=true]::before{position:absolute;right:12px;top:12px;content:"";background:var(--teal);width:7px;height:7px;border-radius:50%}
+.cell:focus-visible{outline-offset:-4px}
+.compact .cell svg{width:24px;height:24px}
+.compact .cell{gap:14px}
+.anon .matrix{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(155px,1fr))}
+.anon .matrix .cell{border:var(--line)}
+.anon #wire,.anon #phrases,.anon nav,.anon .axis,.anon .column,.anon .rowhead,.anon #shapeNote,.anon .intro p{display:none}
+aside{padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.readhead{width:100%;border-bottom:var(--line);padding-bottom:14px;color:var(--teal)}
+.readhead .kicker{color:inherit}
+.readhead code{font-weight:bold}
+.example{background:var(--paper);padding:14px 16px;border-left:3px solid var(--rust);width:100%;border-radius:0 6px 6px 0}
+.example code{display:block;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap;margin:7px 0}
+.example p,.question,details,footer,#notes p{font-size:14px}
+aside .link{margin-top:auto}
+.question{margin-top:16px;color:var(--quiet)}
+.question strong{color:var(--teal)}
+.studio{grid-template-columns:minmax(320px,.9fr) minmax(0,1.45fr);gap:0}
+#controls{padding:18px 24px}
+.control{display:grid;grid-template-columns:85px 1fr;align-items:center;gap:9px;margin:6px 0;font-size:14px;font-weight:600}
+.control select{width:100%;min-width:0;padding:7px 11px;font-weight:500}
+.canvas{border-left:var(--line);display:flex;flex-direction:column}
+.plot{display:grid;place-items:center;flex:1;min-height:200px}
+.plot svg{width:min(98%,560px)}
+.caption{padding:18px 24px;border-top:var(--line)}
+.caption h3{font-size:22px}
+.caption p{margin-top:6px;font-size:14px}
+#caution,#phraseQuestion{color:var(--rust)}
+.editor{margin-top:14px;padding:14px 20px;background:var(--swatch-183834);color:var(--swatch-ffffff);border-radius:9px;flex-wrap:wrap}
+.editor button{color:var(--black)}
+.editor label{font-weight:600}
+.editor input{width:230px;max-width:100%;background:var(--swatch-112c28);color:var(--swatch-dcfff5);border-color:var(--swatch-51706b)}
+#syntax{color:var(--swatch-c2e3da);font-size:13px}
+#message{font-size:14px;margin-top:6px;color:var(--teal)}
+#message.error{color:var(--rust)}
+details{margin-top:14px;line-height:1.65}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+#key{margin:12px 0;white-space:pre-wrap;line-height:2}
+#key code{color:var(--teal);font-weight:bold}
+#strips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#strips button{padding:14px 4px;display:flex;flex-direction:column;align-items:center;gap:9px}
+#strips svg{width:min(100%,190px)}
+.phraseText{margin-top:14px;padding:20px 24px}
+.phraseText p{margin-top:8px}
+footer{margin:32px 0 20px;border-top:var(--line);padding-top:18px}
+dialog{width:min(93vw,510px);padding:24px;color:inherit;overflow:auto}
+dialog::backdrop{background:#14332b70}
+dialog select,textarea{display:block;width:100%;margin:6px 0 14px;font:15px "Segoe UI",sans-serif}
+dialog p{margin:12px 0}
+@media(max-width:990px){
+ .bar{gap:24px}nav{gap:16px}.wrap{width:94%}.study{gap:12px;grid-template-columns:1.4fr 1fr}
+ aside{padding:16px}.column{flex-direction:column;gap:0}
+ #strips{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:790px){
+ nav{display:none}.bar{gap:6px;height:60px}.brand{font-size:25px}
+ .study,.studio{grid-template-columns:1fr}.canvas{border:0;border-top:var(--line)}
+ #controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:15px}
+ .control{display:block;margin:0}.control select{margin-top:4px}
+ .intro{padding:24px 0}.intro p{font-size:16px}
+ h2{font-size:26px}.wrap{width:92%}
+}
+@media(max-width:550px){
+ .brand{font-size:21px;gap:3px}.brand svg{width:27px}.bar .tools{gap:4px}
+ button,.seg button{font-size:12px;padding:8px}.half{display:none}.tools{gap:5px}
+ .matrix{grid-template-columns:72px 1fr 1fr;grid-template-rows:48px repeat(2,130px)}
+ .matrix .cell svg{width:78px;height:78px}.compact .matrix .cell svg{width:24px;height:24px}
+ .cell code{font-size:12px}.rowhead,.column{font-size:14px}small{font-size:12px}
+ .editor{gap:8px;padding:12px}.editor input{width:100%;order:3}#syntax{order:4}
+ .plot{min-height:155px}.anon #blind{grid-row:1}.anon #blind p{margin:0}
+ #strips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:890px){nav{display:none}}
+</style>
+<style>:root{--swatch-f5f3ed:#f5f3ed;--swatch-fffef9:#fffef9;--swatch-192c28:#192c28;--swatch-55635f:#55635f;--swatch-12695f:#12695f;--swatch-b64925:#b64925;--swatch-d6d9ce:#d6d9ce;--swatch-e8f3ed:#e8f3ed;--swatch-f7f8f3:#f7f8f3;--swatch-d9dfd6:#d9dfd6;--swatch-112f2b:#112f2b;--swatch-ffffff:#fff;--swatch-183834:#183834;--swatch-112c28:#112c28;--swatch-dcfff5:#dcfff5;--swatch-51706b:#51706b;--swatch-c2e3da:#c2e3da}:root[data-scheme=dark]{color-scheme:dark;--swatch-f5f3ed:#232e36;--swatch-fffef9:#1a1f26;--swatch-192c28:#e8ecf0;--swatch-55635f:#b9c5ce;--swatch-12695f:#85eade;--swatch-b64925:#e7a088;--swatch-d6d9ce:#46525f;--swatch-e8f3ed:#232e36;--swatch-f7f8f3:#1a1f26;--swatch-d9dfd6:#232e36;--swatch-112f2b:#e8ecf0;--swatch-ffffff:#1a1f26;--swatch-183834:#e8ecf0;--swatch-112c28:#e8ecf0;--swatch-dcfff5:#232e36;--swatch-51706b:#b9c5ce;--swatch-c2e3da:#46525f}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head>
+<body>
+<header>
+  <div class="bar wrap">
+    <span class="lab-name">VisiLang · Visual grammar</span>
+    
+    <div class="tools">
+      <button id="mono" aria-pressed="false"><span class="half"></span>Mono</button>
+      <button id="review" class="primary">Reading notes</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div class="kicker">Visual grammar atlas &nbsp; / &nbsp; Study 02 &nbsp; · &nbsp; Design study</div>
+    <h1>How glyphs <em>inflect</em></h1>
+    <p>Keep the fork. Change the shape to name its input, then fill that shape when a value is present.</p>
+  </div>
+  <section id="forks" aria-labelledby="first">
+    <div class="line">
+      <h2 id="first"><span>01</span>One fork, four readings</h2>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Order mark">
+          <button data-form="circle" aria-pressed="true">Simple circle</button>
+          <button data-form="nested" aria-pressed="false">Nested ring</button>
+        </div>
+        <button id="small" aria-pressed="false">24 px</button>
+        <button id="hide" aria-pressed="false">Hide labels</button>
+      </div>
+    </div>
+    <div class="study">
+      <div class="matrix">
+        <div class="axis" aria-hidden="true">Fill →</div>
+        <div class="column">Type <small>Hollow</small></div>
+        <div class="column">Value <small>Filled</small></div>
+        <div class="rowhead">Integer <small>Square</small></div>
+        <button class="cell" data-case="0"></button>
+        <button class="cell" data-case="1"></button>
+        <div class="rowhead">Order <small id="orderHead">Circle</small></div>
+        <button class="cell" data-case="2"></button>
+        <button class="cell" data-case="3"></button>
+      </div>
+      <aside id="reading">
+        <div class="readhead"><span class="kicker">Selected reading</span><code id="mark"></code></div>
+        <h3 id="name" aria-live="polite"></h3>
+        <p id="explanation"></p>
+        <div class="example">
+          <div class="kicker" id="exampleLabel"></div>
+          <code id="contract"></code>
+          <p id="outcome"></p>
+        </div>
+        <button class="link" id="send">Place this fork on a wire →</button>
+      </aside>
+      <aside id="blind" hidden>
+        <div class="kicker">Shape check</div>
+        <h3>Where is the order value?</h3>
+        <p>Choose the fork that takes a particular checked order. The four drawings are shuffled.</p>
+        <p id="feedback" aria-live="polite"></p>
+        <button id="retry">Shuffle again</button>
+      </aside>
+    </div>
+    <div class="question" id="shapeNote"></div>
+  </section>
+  <section id="wire" aria-labelledby="second">
+    <div class="line">
+      <h2 id="second"><span>02</span>Wire studio</h2>
+      <button id="reset">Reset drawing</button>
+    </div>
+    <div class="studio">
+      <div id="controls"></div>
+      <div class="canvas">
+        <div class="plot" id="drawing"></div>
+        <div class="caption">
+          <h3 id="sentence"></h3>
+          <p id="meaning"></p>
+          <p id="caution"></p>
+        </div>
+      </div>
+    </div>
+    <div class="editor">
+      <label for="spelling">Draft ASCII</label>
+      <input id="spelling" spellcheck="false" autocomplete="off" aria-describedby="syntax">
+      <button id="redraw">Draw spelling</button>
+      <div id="syntax">Wire · Position · Strands · Mark · Optional fork</div>
+    </div>
+    <div id="message" role="status"></div>
+    <details><summary>Read the tokens and the proposed rules</summary>
+      <div id="key"></div>
+      <p>The first three slots keep a wave wire separate from a doubled or braided channel. The position and strand tokens are trial additions. Spaces separate slots. The spelling recovers a drawing only. It carries no symbol ID, checked witness, resource policy or execution rights.</p>
+    </details>
+  </section>
+  <section id="phrases" aria-labelledby="third">
+    <div class="line"><h2 id="third"><span>03</span>Read a phrase</h2><span class="kicker">Proposed compositions</span></div>
+    <div id="strips"></div>
+    <div class="phraseText">
+      <h3 id="phraseName" aria-live="polite"></h3>
+      <p id="phraseReading"></p><p id="phraseQuestion"></p>
+    </div>
+  </section>
+  
+</main>
+<dialog id="notes" aria-labelledby="noteTitle">
+  <div class="line"><h2 id="noteTitle">Reading notes</h2><button id="dismiss">Close</button></div>
+  <p>Does the order need a second ring to distinguish it from a plain value?</p>
+  <label for="preference">Order mark</label>
+  <select id="preference"><option>Undecided</option><option>Simple circle</option><option>Nested ring</option><option>Another form</option></select>
+  <label for="remark">What was easy to read or confusing?</label>
+  <textarea id="remark" rows="4"></textarea>
+  <p id="context"></p>
+  <button class="primary" id="keep">Add to notes</button>
+  <button id="save">Save .md</button>
+  <p id="noteInfo" role="status"></p>
+</dialog>
+
+<script id="features">
+'use strict';
+const Features=(()=>{
+  const wires=['--','..','~~'], places=['^','=','_'], strands=['1','2','><'];
+  const marks=[
+    ['[]','[#]'],['()','(*)'],['(())','((*))'],['<>','<#>'],
+    ['/>','/#>'],['/\\','/#\\'],['</','<#/'],['\\/','\\#/']
+  ];
+  const fork='/|\\';
+  const fields=[
+    ['Wire',['Classical','Modular','Quantum']],
+    ['Position',['Above','Across','Below']],
+    ['Strands',['Single','Double','Braided']],
+    ['Mark',['Square','Circle','Nested ring','Diamond','Right triangle','Up triangle','Left triangle','Down triangle']],
+    ['Fill',['Hollow','Solid']],
+    ['Fork',['Off','Attached']]
+  ];
+  function encode(a) {
+    if(!Array.isArray(a)||a.length!==6||!fields.every(([,names],i)=>
+      Number.isInteger(a[i])&&a[i]>=0&&a[i]<names.length)) throw new TypeError('Choose one setting per feature.');
+    const [w,p,s,m,f,k]=a;
+    return [wires[w],places[p],strands[s],marks[m][f],...(k?[fork]:[])].join(' ');
+  }
+  function decode(text) {
+    if(typeof text!=='string') throw new TypeError('Expected a drawing spelling.');
+    const parts=text.trim().split(/[ \t]+/);
+    if(!(parts.length===4||parts.length===5&&parts[4]===fork)) throw new TypeError('Use four slots, followed only by an optional fork.');
+    const [w,p,s,x]=parts;
+    const m=marks.findIndex(pair=>pair.includes(x));
+    const a=[wires.indexOf(w),places.indexOf(p),strands.indexOf(s),m,marks[m]?.indexOf(x),parts.length-4];
+    const bad=a.findIndex(i=>i===undefined||i<0);
+    if(bad>=0) throw new TypeError('Unknown '+fields[bad][0].toLowerCase()+' token. See the key below.');
+    return a;
+  }
+  return {fields,marks,wires,places,strands,fork,encode,decode};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const {fields,marks,wires,places,strands,fork,encode,decode}=Features;
+const press=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
+const svg=(box,body)=>'<svg aria-hidden="true" viewBox="'+box+'" fill="none" stroke="var(--black)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>';
+const path=d=>'<path d="'+d+'"/>';
+const dot=(x,y,r)=>'<circle fill="var(--black)" stroke="none" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+function mark(m,f){
+  const paint=m===0?'var(--square)':'var(--ring)';
+  const style='stroke="'+paint+'" fill="'+(f?paint:'var(--card)')+'"';
+  if(m===0) return '<rect x="-15" y="-15" width="30" height="30" '+style+'/>';
+  if(m===1) return '<circle r="16" '+style+'/>';
+  if(m===2) return '<circle r="19" fill="var(--card)" stroke="'+paint+'"/><circle r="9" '+style+'/>';
+  if(m===3) return '<path d="M0 -19 19 0 0 19 -19 0Z" '+style+'/>';
+  return '<path transform="rotate('+(-90*(m-4))+')" d="M-13 -17 17 0 -13 17Z" '+style+'/>';
+}
+function unit(m,f,k){
+  const split=path('M0 10V46M-34 87C-34 32 34 32 34 87')+dot(-34,87,10)+dot(34,87,10);
+  return '<g stroke-width="5">'+(k?split:'')+mark(m,f)+'</g>';
+}
+function wire(w,s){
+  let lines='';
+  for(let i=0;i<=(s?1:0);i++){
+    const y=x=>(w===2?6*Math.sin(x*Math.PI/24):0)+
+      (s===1?(i?7:-7):s===2?(i?-14:14)*Math.cos(x*Math.PI/80):0);
+    let d='M-240 '+y(-240).toFixed(2);
+    for(let x=-238;x<=240;x+=2) d+='L'+x+' '+y(x).toFixed(2);
+    lines+='<path stroke="'+(i?'var(--square)':'var(--ring)')+'" '+(w===1?'stroke-dasharray="9 7" ':'')+'d="'+d+'"/>';
+  }
+  return '<g stroke-width="2.8">'+lines+'</g>';
+}
+let form=1, picked=3, anonymous=false;
+const cells=all('.cell');
+const names=['Integer type','Integer value','Order type','Checked order value'];
+const slots=i=>[i<2?0:1,0,0,i<2?0:form,i%2,1];
+
+function matrix() {
+  $('orderHead').textContent=form===1?'Circle':'Nested ring';
+  cells.forEach((cell,i)=>{
+    const id=Number(cell.dataset.case),[,,,m,f]=slots(id);
+    press(cell,!anonymous&&id===picked);
+    cell.setAttribute('aria-label',anonymous?'Drawing '+(i+1):names[id]);
+    cell.innerHTML=svg('-57 -25 114 128',unit(m,f,1));
+    if(!anonymous) {
+      const text=document.createElement('code');
+      text.textContent=marks[m][f]+' '+fork;
+      cell.append(text);
+    }
+  });
+  const order=picked>=2, value=picked%2;
+  $('name').textContent=names[picked];
+  $('mark').textContent=encode(slots(picked)).split(' ').slice(3).join(' ');
+  $('explanation').textContent=[
+    'An empty square names the kind of input. It leaves the number open.',
+    'A filled square supplies a particular integer. Here it is 4, independent of any modular orbit.',
+    'An empty '+(form===1?'circle':'centre')+' names the order input. There is no particular period to factor yet.',
+    'The filled '+(form===1?'circle':'centre inside the ring')+' stands for a particular order. Here 2 first returns to 1 modulo 15 after four steps.'
+  ][picked];
+  $('exampleLabel').textContent=value?'Worked value · rc1':'Type study · no request';
+  $('contract').textContent=(value?(order?'N = 15, a = 2, r = 4':'n = 4'):(order?'CertifiedOrder':'Z≥2'))+
+    '\n→ PrimeExponents['+(order?'Order':'Z')+']';
+  $('outcome').textContent=value?'4 = 2². The two tips signal factorisation. The result counts prime powers.':'Filling the head supplies a value. The fork stays the same.';
+  $('shapeNote').innerHTML=form===1?'<strong>Simple circle.</strong> The original hollow order now reads as a type. Does the filled version look too much like a fork tip?':
+    '<strong>Nested ring.</strong> The outline survives filling. Would you mistake the extra ring for a context or a register?';
+}
+cells.forEach(cell=>cell.onclick=()=>{
+  const id=Number(cell.dataset.case);
+  if(anonymous) {
+    cells.forEach(c=>press(c,c===cell));
+    $('feedback').textContent=id===3?'Yes. A filled centre marks the order value.':'That is the '+names[id].toLowerCase()+'. Try another.';
+  } else {picked=id;matrix();}
+});
+function shuffle() {
+  const ids=[0,1,2,3];
+  for(const cell of cells) cell.dataset.case=ids.splice(Math.floor(Math.random()*ids.length),1)[0];
+  $('feedback').textContent='';
+  matrix();
+}
+$('retry').onclick=shuffle;
+$('hide').onclick=()=>{
+  anonymous=document.body.classList.toggle('anon');
+  press($('hide'),anonymous);
+  $('hide').textContent=anonymous?'Show labels':'Hide labels';
+  all('[data-form]').forEach((btn,i)=>btn.textContent=anonymous?['A','B'][i]:['Simple circle','Nested ring'][i]);
+  $('blind').hidden=!anonymous;
+  $('reading').hidden=anonymous;
+  if(anonymous) return shuffle();
+  cells.forEach((cell,i)=>cell.dataset.case=i);
+  matrix();
+};
+all('[data-form]').forEach(b=>b.onclick=()=>{
+  form=b.dataset.form==='circle'?1:2;
+  all('[data-form]').forEach(t=>press(t,t===b));
+  if(anonymous) shuffle(); else matrix();
+});
+for(const [btn,cls] of [['mono','mono'],['small','compact']])
+  $(btn).onclick=()=>press($(btn),document.body.classList.toggle(cls));
+matrix();
+
+const inputs=fields.map(([name,choices])=>{
+  const label=document.createElement('label');
+  label.className='control';
+  label.textContent=name;
+  const input=document.createElement('select');
+  choices.forEach((choice,i)=>input.add(new Option(choice,String(i))));
+  input.onchange=()=>render(inputs.map(el=>el.selectedIndex));
+  label.append(input);
+  $('controls').append(label);
+  return input;
+});
+function render(a){
+  const text=encode(a),[w,p,s,m,f,k]=a;
+  inputs.forEach((input,i)=>input.selectedIndex=a[i]);
+  $('spelling').value=text;
+  $('spelling').removeAttribute('aria-invalid');
+  $('message').textContent='';
+  const clearance=s===2?20:10;
+  const dy=[-35-clearance-(k?72:0),0,35+clearance][p];
+  const base=-(dy+36*k)*.5;
+  $('drawing').innerHTML=svg('-260 -115 520 230','<g transform="translate(0 '+base+')">'+wire(w,s)+
+    '<g transform="translate(0 '+dy+') scale(.86)">'+unit(m,f,k)+'</g></g>');
+  $('sentence').textContent=[f?'Filled':'Hollow',fields[3][1][m].toLowerCase(),k?'with a fork':''].join(' ').trim();
+  const operation=['a discrete input','a state or order','a nested context','a guard'][m];
+  $('meaning').textContent='The '+fields[0][1][w].toLowerCase()+' wire sets the domain. '+(f?'Solid fill suggests a value. ':'An outline suggests a type. ')+
+    (m<4?'The shape suggests '+operation+'. ':['Point right to apply. ','Point up to construct. ','Point left to invert. ','Point down to decompose. '][m-4])+['Above suggests purity.','Crossing suggests an effect.','Below suggests a deferred value or reference.'][p]+
+    ' '+['One strand suggests local work.','Two strands suggest parallel work.','A braid suggests coupled channels.'][s];
+  $('caution').textContent=w===2?'Quantum sketch only. The drawing cannot establish linear use, measurement or entanglement.':
+    p===2?'A reference can be eager. Can this position distinguish a reference from a deferred computation?':
+    k?'A fork suggests decomposition. Only a typed operation can specify what splits and what comes back.':
+    'These readings are proposals. The drawing does not set a type or grant effects.';
+}
+$('send').onclick=()=>{render(slots(picked));$('wire').scrollIntoView();inputs[0].focus({preventScroll:true});};
+$('reset').onclick=()=>render([1,0,0,1,1,1]);
+$('redraw').onclick=()=>{
+  try {
+    render(decode($('spelling').value));
+    $('message').className='';
+    $('message').textContent='Drawing restored. No operation ran.';
+  } catch(error) {
+    $('message').className='error';
+    $('message').textContent=error.message+' The drawing is unchanged.';
+    $('spelling').setAttribute('aria-invalid','true');
+  }
+};
+$('spelling').onkeydown=e=>{if(e.key==='Enter') $('redraw').click();};
+for(const [index,tokens] of [[0,wires],[1,places],[2,strands],[3,marks],[5,['omit',fork]]]){
+  const row=document.createElement('div');
+  row.append(fields[index][0]+'   ');
+  tokens.forEach((token,i)=>{
+    const code=document.createElement('code');
+    code.textContent=Array.isArray(token)?token.join(' / '):token;
+    row.append(code,' '+fields[index][1][i]+'    ');
+  });
+  $('key').append(row);
+}
+render([1,0,0,1,1,1]);
+
+// Phrase studies are illustrated readings, separate from the editable one-mark shorthand.
+const at=(x,y,shape)=>'<g transform="translate('+x+' '+y+')">'+shape+'</g>';
+const wave=path('M-22 0Q-11 -26 0 0T22 0');
+const braid=path('M-28 12C-8 -28 8 28 28 -12')+'<g stroke="var(--square)">'+path('M-28 -12C-8 28 8 -28 28 12')+'</g>';
+const plus='<circle r="15"/>'+path('M-8 0H8M0-8V8');
+const cycle=path('M15 -13A21 21 0 1 0 20 8 M3 -10L16 -12 14 -25');
+const phrases=[
+  ['Lift',at(-62,0,mark(0,1))+mark(4,0)+at(62,0,wave),
+   'Discrete input to continuous signal','Read the square as a supplied value, the triangle as a forward map and the short wave as the resulting field.',
+   'Does a wave confined to a mark look different enough from a full quantum wire?'],
+  ['Join','<rect x="-86" y="-33" width="172" height="66" rx="33"/>'+at(-49,0,mark(1,0))+plus+at(49,0,mark(1,0)),
+   'Join inside a context','Two hollow states flank a join inside a shared enclosure. This drawing tests the scope of the surrounding line.',
+   'Here the plus suggests a join. Phase and TVA polarity would need their own explicit profiles.'],
+  ['Couple',at(-68,0,wave)+braid+at(68,0,wave),
+   'Couple two streams','The short waves name streams. The central crossing asks the reader to treat them as related.',
+   'Should a braid mean synchronisation, a controlled operation or just a link?'],
+  ['Guard',at(-39,0,cycle)+at(36,0,mark(3,0))+path('M-12 0H11'),
+   'Guard a loop','A cycle meets a diamond. The diamond stands for testing a condition before another pass.',
+   'Can you tell when the test happens? Direction and attachment may need a stronger cue.'],
+  ['Measure','<g stroke="var(--ring)">'+path('M-92 0q9 -17 18 0t18 0t18 0t18 0')+'</g>'+
+    path('M20 0H90')+'<rect x="-20" y="-20" width="40" height="40" rx="5"/>'+path('M-12 5a12 12 0 0 1 24 0M0 10 9 -9'),
+   'A possible measurement boundary','A meter separates a wave wire from a classical wire in this proposed quantum profile. It gives the change of domain a visible location.',
+   'Order verification in the seven-operation reference checks N, a and r. On success it returns a certified order. Which cue should distinguish those two actions?']
+];
+let current=0;
+function phrase(i){
+  current=i;
+  all('#strips button').forEach((b,j)=>press(b,i===j));
+  const [,,title,text,question]=phrases[i];
+  $('phraseName').textContent=title;
+  $('phraseReading').textContent=text;
+  $('phraseQuestion').textContent=question;
+}
+phrases.forEach(([label,art],i)=>{
+  const el=document.createElement('button');
+  el.innerHTML=svg('-100 -43 200 86',art)+label;
+  el.onclick=()=>phrase(i);
+  $('strips').append(el);
+});
+phrase(0);
+
+const observations=[];
+function context(){
+  if(anonymous) return 'Shuffled · '+(form===1?'A':'B')+(document.body.classList.contains('mono')?' · Mono':' · Colour')+(document.body.classList.contains('compact')?' · 24 px':'');
+  return (form===1?'Simple circle':'Nested ring')+' · '+names[picked]+
+    ' · '+(document.body.classList.contains('mono')?'Mono':'Colour')+
+    (document.body.classList.contains('compact')?' · 24 px':'')+
+    ' · '+encode(inputs.map(el=>el.selectedIndex))+' · '+phrases[current][0];
+}
+function updateNotes(){
+  $('context').textContent=context();
+  $('noteInfo').textContent=observations.length+' saved in this page. Download before closing or reloading.';
+}
+$('review').onclick=()=>{updateNotes();$('notes').showModal();};
+$('dismiss').onclick=()=>$('notes').close();
+function entry(){
+  return context()+'\n\nOrder preference — '+$('preference').value+'\n\n'+$('remark').value;
+}
+$('keep').onclick=()=>{
+  observations.push(entry());
+  $('remark').value='';
+  updateNotes();
+};
+$('save').onclick=()=>{
+  const items=observations.slice();
+  if(!items.length||$('remark').value.trim()||!items.at(-1).startsWith(context()+'\n\nOrder preference — '+$('preference').value+'\n')) items.push(entry());
+  const content='# VisiLang · Featural grammar review\n\n'+items.join('\n\n---\n\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([content],{type:'text/markdown;charset=utf-8'}));
+  link.download='visilang-features-02.md';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VisiLang · Reading a wire</title>
+<style>
+:root{--paper:var(--swatch-f5f3ed);--card:var(--swatch-fffef9);--ink:var(--swatch-1c2a26);--body:var(--swatch-122f2c);--quiet:var(--swatch-55615d);--teal:var(--swatch-11685e);--rust:var(--swatch-b34826);--edge:var(--swatch-d7d9ce);
+  --tint:var(--swatch-e7f3ed);--grid:var(--swatch-e4e6dc);--line:1px solid var(--edge);--serif:Georgia,serif;--type:Consolas,monospace;--size:112px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);font:15px/1.5 "Segoe UI",sans-serif;color:var(--ink)}
+.wrap{width:min(92%,1260px);margin:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2,.brand{font:normal 27px/1.13 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(38px,4vw,60px);letter-spacing:-.05em}
+h1 em{color:var(--rust)}
+p,small,nav,footer{color:var(--quiet)}
+code{font:13px var(--type);overflow-wrap:anywhere}
+button,textarea{color:inherit;background:var(--card);border:var(--line);border-radius:7px;font:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;gap:7px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled),button[aria-pressed=true]{color:var(--teal);background:var(--tint);border-color:var(--teal)}
+button:disabled{color:var(--swatch-737974);background:transparent;cursor:default}
+button.primary,.segment button[aria-pressed=true]{background:var(--teal);color:var(--swatch-ffffff)}
+button.dark{background:var(--swatch-183934);color:var(--swatch-ffffff)}
+button.primary:hover:not(:disabled),button.dark:hover:not(:disabled){background:var(--swatch-204f47);color:var(--swatch-ffffff)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px;z-index:1}
+a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bar,.brand,nav,.intro,.toolbar,.tools,.segment,.key,.key span,.line,footer{display:flex;align-items:center;gap:12px}
+header{border-top:4px solid var(--rust);border-bottom:var(--line)}
+.bar{height:66px;gap:clamp(28px,5vw,70px)}
+.brand{font-weight:bold;letter-spacing:-.055em;font-size:29px;gap:6px}
+nav{gap:28px;font-weight:550;font-size:14px}
+nav strong{color:var(--teal)}
+#review,.hint,footer span{margin-left:auto}
+#counter:empty{display:none}
+.intro{gap:18px;flex-wrap:wrap;padding:26px 0 6px}
+.stamp,.kicker{font:600 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.09em;color:var(--rust)}
+.stamp{border:var(--line);color:var(--quiet);padding:6px 10px;border-radius:4px;margin-top:6px}
+.lead{font-size:clamp(15px,1.25vw,18px)}
+
+h2 span{font:600 14px var(--type);color:var(--rust);vertical-align:middle;letter-spacing:.05em;margin-right:12px}
+.toolbar,.line{justify-content:space-between;flex-wrap:wrap}
+.toolbar{margin-top:22px;gap:10px}
+.tools{gap:8px}
+.tools button{height:38px}
+.tools i,.legend i{display:inline-block}
+.tools i{border:2px solid currentColor;border-radius:50%;width:14px;height:14px}
+#mono i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.segment{border:var(--line);border-radius:8px;background:var(--card);padding:3px;gap:1px}
+.segment button{padding:5px 12px;border:0;border-radius:5px}
+.alignment{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--quiet)}
+#live{color:var(--rust)}
+section{margin:24px 0 32px}
+.line{margin-bottom:13px}
+.legend{display:flex;align-items:center;gap:18px;color:var(--quiet);font-size:14px}
+.legend i{border-top:2px solid var(--rust);width:26px;vertical-align:middle;margin-right:8px}
+.legend i.dash{border-top:2px dashed var(--teal)}
+.plate{border:var(--line);background:var(--card);border-radius:13px;box-shadow:0 2px 3px #34230506;overflow:hidden}
+.sequence{padding:24px clamp(12px,2.4vw,38px);--mark:clamp(80px,8.1vw,105px);--gap:15px}
+.plain{background:radial-gradient(var(--grid) .8px,transparent .95px) center/16px 16px,var(--swatch-fcfcf7)}
+.plain:not([hidden]) + .named{box-shadow:inset 0 1px var(--edge)}
+#short .track{max-width:990px;margin:auto}
+#full .sequence{--mark:clamp(70px,7.5vw,104px)}
+.track{--top:13px;--bottom:13px;position:relative;--line-ink:var(--teal);--solid-ink:var(--rust)}
+.track.hasAbove{--top:calc(var(--mark) + var(--gap))}
+.track.hasAcross:not(.hasAbove){--top:calc(var(--mark)*.25 + 8px)}
+.track.hasAcross{--bottom:calc(var(--mark)*.82 + 6px)}
+.track.hasBelow{--drop:30px;--bottom:calc(var(--mark) + var(--drop))}
+.stage{position:relative;height:calc(var(--top) + var(--bottom));display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+.base{position:absolute;left:0;right:0;top:var(--top);height:0;color:var(--line-ink);pointer-events:none}
+.stroke{position:absolute;height:0;border-top:2px dashed currentColor;transform:translateY(-1px);left:var(--start);width:var(--span)}
+.stroke::before,.stroke::after,.direction,.tap,.break{position:absolute}
+.stroke::before,.stroke::after{content:'';top:-6px;width:10px;height:10px;border-radius:50%;background:currentColor}
+.stroke::before{left:-4px}
+.stroke::after{right:-4px}
+.classical{color:var(--solid-ink);border-top-style:solid}
+.direction{top:0;transform:translate(-50%,-50%);height:22px;width:22px;display:block}
+.direction svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.tap{width:12px;height:12px;border:2px solid currentColor;left:var(--at);transform:translate(-50%,-50%);border-radius:50%;background:var(--card)}
+.tap:before{content:'';position:absolute;left:3px;top:-10px;border-left:2px solid currentColor;height:8px}
+.tap[data-place=below]{transform:translate(-50%,-50%) rotate(180deg)}
+.tap[data-place=across]{left:calc(var(--at) - var(--mark)*.16 - 10px);transform:translate(-50%,-50%) rotate(90deg)}
+.tap[data-place=across]:before{height:5px;top:-7px}
+.break{height:25px;width:7px;border-inline:2px solid var(--quiet);transform:translate(-50%,-50%)}
+.word{position:relative;align-self:start;justify-self:center;background:transparent;color:var(--body);width:var(--mark);height:var(--mark);border:0;padding:0;border-radius:8px;top:var(--top)}
+.word[data-place=above]{transform:translateY(calc(-100% - var(--gap)))}
+.word[data-place=across]{transform:translateY(-19.53125%)}
+.word[data-place=below]{transform:translateY(var(--drop))}
+.word:hover:not(:disabled){background:transparent;outline:2px dotted var(--teal);outline-offset:4px}
+.word svg{display:block;width:100%;height:100%;pointer-events:none}
+.operation{color:var(--body)}
+.input{color:var(--teal)}
+.discrete .input{color:var(--rust)}
+.mono .plate{--body:var(--ink);--teal:var(--ink);--rust:var(--ink);--quiet:var(--ink)}
+.captions{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));text-align:center;margin-top:8px}
+.label{padding-inline:3px;min-width:0;display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.label b{font-weight:620;font-size:17px;display:block;line-height:1.25}
+.label small{display:block;margin-top:5px;font:14px/1.4 var(--type)}
+#full .label b{font-size:clamp(14px,1.18vw,16px)}
+#full .label small{font-size:13px}
+.reading{font-size:15px;margin:14px 0;color:var(--quiet)}
+.reading strong{color:var(--ink);font-weight:600}
+#readFull{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+footer{margin:32px 0 20px;flex-wrap:wrap;gap:16px;border-top:var(--line);padding-top:18px;font-size:13px}
+dialog{width:min(94vw,495px);background:var(--card);color:var(--ink);padding:24px;border:var(--line);border-radius:12px}
+dialog::backdrop{background:#132e2a80}
+dialog p{margin-top:12px;font-size:14px}
+dialog .tools{margin-top:20px}
+textarea{display:block;width:100%;margin-top:12px;padding:10px;resize:vertical}
+@media(max-width:1100px){
+  .wrap{width:94%}.segment button{padding-inline:8px}.tools button{padding-inline:9px}.bar{gap:26px}nav{gap:16px}
+}
+@media(max-width:960px){
+  .toolbar{justify-content:flex-start}.segment button,.tools button{font-size:12px;gap:5px}.segment button{padding-inline:7px}
+  .toolbar .icon{display:none}
+  .label small,#full .label small{font-size:12px}
+}
+@media(max-width:790px){
+  nav,.stamp{display:none}.bar{height:59px}.brand{font-size:24px}.brand svg{width:30px}
+  .intro{padding-top:19px}h1{font-size:clamp(33px,7.8vw,44px)}
+  .sequence{--mark:clamp(58px,19vw,84px);--gap:14px;padding:20px 8px}
+  #full .sequence{--mark:clamp(46px,15vw,82px)}
+  .track+.track{margin-top:24px;padding-top:20px;border-top:1px solid var(--edge)}
+  .track.solo{max-width:270px;margin-inline:auto}
+  .track.solo .stage{max-width:180px;margin:auto}
+  .label b{font-size:15px}
+  #readFull{display:block}#readFull p+p{margin-top:6px}
+  footer span{margin-left:0}
+}
+@media(max-width:550px){
+  .wrap{width:93%}.toolbar{margin-top:16px;gap:7px}.tools{gap:5px}
+  #layouts{order:3}
+  .toolbar button{padding-inline:6px}.tools button{height:36px}
+  .tools i{display:none}.alignment{font-size:13px}
+  .line{gap:7px}h2{font-size:23px}
+  .label b,#full .label b{font-size:13px}
+  .label small,#full .label small{font-size:11px;overflow-wrap:anywhere}
+  .legend{font-size:13px;gap:9px}.legend i{width:16px;margin-right:4px}
+  .legend#inputs{font-size:12px}.reading{font-size:14px}
+  .uses .label:nth-child(4) small,.uses .label:nth-child(2) small{word-spacing:-.36em}
+  .track+.track{margin-top:17px;padding-top:17px}
+  footer{gap:9px}.stroke::before,.stroke::after{width:8px;height:8px;top:-5px}
+}
+@media(max-width:370px){
+  .label b,#full .label b{font-size:12px}.label{padding-inline:2px}.tools button{padding:7px 6px}
+  .uses .label:nth-child(4) small{word-spacing:-.56em}
+  .legend#inputs{font-size:11px}.bar{gap:5px}#review{padding-inline:8px}
+}
+
+details{border-block:var(--line);padding:14px 0;margin-top:18px}
+summary{cursor:pointer;font-weight:600;color:var(--teal);width:fit-content}
+details p{margin:10px 0;max-width:88ch}
+details h3{font:normal 23px var(--serif);margin:20px 0 6px;letter-spacing:-.02em}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px 14px;margin:18px 0}
+.keys span{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3}
+.keys svg{width:40px;height:34px;flex:none;fill:none;stroke:var(--teal);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
+.readings{display:flex;align-items:stretch;gap:10px;max-width:680px}
+.readings button{display:flex;flex:1;white-space:normal;padding:14px 10px}
+.readings button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--teal)}
+.readings svg{display:block;width:82px;height:82px;flex:none}
+.mono :is(.readings,.keys){--body:var(--ink);--teal:var(--ink);--rust:var(--ink)}
+@media(max-width:550px){.readings button{flex-direction:column}.keys{grid-template-columns:1fr 1fr}.keys span{font-size:12px;gap:6px}.keys svg{width:32px}}
+@media(max-width:370px){.keys{grid-template-columns:1fr}}
+/* In study 05 each mark has a 128-unit viewBox. Centres are 30 units apart. */
+#grammar{margin-left:auto}
+.slots{position:absolute;left:0;right:0;bottom:96%;display:flex;justify-content:center;
+  font:600 clamp(11px,1vw,15px)/1 var(--type);pointer-events:none}
+.slots span{width:23.4375%;color:var(--rust)}
+.slots span[data-slot="r"]{color:var(--teal)}
+.expanded .tap[data-place=across]{left:calc(var(--at) - var(--mark)*.34 - 10px)}
+.expanded .word:hover:not(:disabled){outline-offset:2px}
+#guide{margin-top:10px;font-size:15px;color:var(--quiet)}
+#guide b{font:600 15px var(--type);color:var(--ink)}
+#guide .var{color:var(--rust)}
+#guide .order{color:var(--teal)}
+.mono #guide b{color:var(--ink)}
+@media(max-width:790px){
+  #grammar{margin-left:0}
+  .expanded .slots{font-size:11px}
+  #guide{font-size:14px}
+}
+@media(max-width:550px){
+  #grammar{margin:0 0 5px}
+  #grammar button{padding:5px 9px}
+  .intro{gap:10px}
+  .expanded .tap[data-place=across]{width:8px;height:8px;left:calc(var(--at) - var(--mark)*.34 - 7px)}
+  .expanded .tap[data-place=across]:before{left:1px;top:-5px;height:3px}
+  .expanded .slots{font-size:10px}
+}
+@media(max-width:410px){
+  .uses .stroke{left:1px;width:calc(100% - 5px)}
+  .uses{margin-inline:-4px}
+}
+</style>
+<style>:root{--swatch-f5f3ed:#f5f3ed;--swatch-fffef9:#fffef9;--swatch-1c2a26:#1c2a26;--swatch-122f2c:#122f2c;--swatch-55615d:#55615d;--swatch-11685e:#11685e;--swatch-b34826:#b34826;--swatch-d7d9ce:#d7d9ce;--swatch-e7f3ed:#e7f3ed;--swatch-e4e6dc:#e4e6dc;--swatch-737974:#737974;--swatch-ffffff:#fff;--swatch-183934:#183934;--swatch-204f47:#204f47;--swatch-fcfcf7:#fcfcf7}:root[data-scheme=dark]{color-scheme:dark;--swatch-f5f3ed:#232e36;--swatch-fffef9:#1a1f26;--swatch-1c2a26:#e8ecf0;--swatch-122f2c:#e8ecf0;--swatch-55615d:#b9c5ce;--swatch-11685e:#84ebdf;--swatch-b34826:#e6a089;--swatch-d7d9ce:#46525f;--swatch-e7f3ed:#232e36;--swatch-e4e6dc:#232e36;--swatch-737974:#b9c5ce;--swatch-ffffff:#1a1f26;--swatch-183934:#e8ecf0;--swatch-204f47:#e8ecf0;--swatch-fcfcf7:#1a1f26}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="lab-name">VisiLang · Visual grammar</span>
+    
+    <button id="review" class="dark">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1Zm10-10 4 4M14 20h7"/></svg>
+      Reading notes<span id="counter"></span>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="intro">
+    <h1>Reading <em>a wire</em></h1><span class="stamp" id="stamp">Study 04 &nbsp;·&nbsp; Draft</span>
+    <div id="grammar" class="segment" role="group" aria-label="Glyph construction">
+      <button id="compact">Compact</button>
+      <button id="one">B on one</button>
+      <button id="every">B on all seven</button>
+    </div>
+  </div>
+  <p class="lead">Read left to right. Select any glyph to move it above, across or below its wire.</p>
+  <div class="toolbar" aria-label="Drawing controls">
+    <div class="segment" id="views" role="group" aria-label="Show captions">
+      <button id="both">Both</button>
+      <button id="plain">Glyphs only</button>
+      <button id="named">Labelled</button>
+    </div>
+    <div class="segment" id="layouts" role="group" aria-label="Set alignment">
+      <button id="above"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20"/><circle cx="12" cy="8" r="5"/></svg>Above</button>
+      <button id="across"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><circle cx="12" cy="12" r="5"/></svg>Across</button>
+      <button id="below"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20"/><circle cx="12" cy="16" r="5"/></svg>Below</button>
+      <button id="mixed">Mixed</button>
+    </div>
+    <div class="tools">
+      <button id="hollow" aria-pressed="false"><i></i>Hollow</button>
+      <button id="mono" aria-pressed="false"><i></i>Mono</button>
+    </div>
+  </div>
+  <div class="alignment">
+    <span id="notice"></span>
+    <span id="live" aria-live="polite"></span>
+  </div>
+  <section id="short" aria-labelledby="first">
+    <div class="line"><h2 id="first"><span>01</span>Three glyphs</h2><span id="inputs" class="legend"></span></div>
+    <div class="plate"></div>
+    <p id="readShort" class="reading"></p>
+  </section>
+  <section id="full" aria-labelledby="second">
+    <div class="line"><h2 id="second"><span>02</span>All seven</h2>
+      <div class="legend"><span><i class="dash"></i>Modular</span><span><i></i>Integer</span></div>
+    </div>
+    <div class="plate"></div>
+    <p id="guide" class="reading" hidden>
+      Read each glyph downwards. The squares carry <b class="var">N</b> (15) and <b class="var">a</b> (2).
+      The circle carries <b class="order">r</b> (4). A single square carries <b class="var">n</b> (4).
+    </p>
+    <p id="typeGuide" class="reading" hidden>The squares stand for integer arguments. The circle stands for the order. Read the arguments across, then the action below.</p>
+    <div id="readFull" class="reading">
+      <p><strong>One checked order, four uses.</strong> <span id="share"></span></p>
+      <p><strong>Separate integer.</strong> <span id="independent"></span></p>
+    </div>
+  </section>
+  <details id="key">
+    <summary>Design notes · Two readings of the diamond</summary>
+    <h3>What does the diamond name?</h3>
+    <p>These two buttons recall Study 04. For Study 05 choose <strong>B on all seven</strong> at the top. Each argument then gets its own mark above the operation.</p>
+    <p>Choose a drawing to try it in both sentences. A puts the proposed order and its context in a diamond. B draws the two integers and the proposed order separately, then uses a diamond for the test itself.</p>
+    <div class="readings" role="group" aria-label="Verify order drawing">
+      <button id="bundle"><span aria-hidden="true"></span>A · The input</button>
+      <button id="guard"><span aria-hidden="true"></span>B · The test</button>
+    </div>
+    <p><a href="#views">↑ See the sentences</a></p>
+    <p>Both mean <code>cert_order(N,a,r)</code>. The typed operation <code>arith.order.certificate</code> returns a certified order on success. Fill marks a supplied input. Only the check can establish whether it is correct.</p>
+    <h3>Proposed geometric vocabulary</h3>
+    <div class="keys" id="primitives"></div>
+    <p>These are possible starting forms. In the sentences, the dashed line carries modular context. Its small circles mark shared inputs. A wave or braid has no assigned role in this example.</p>
+    <h3>Where meaning lives</h3>
+    <p>People compose visual glyphs or write textual VisiLang. Both should express the same canonical typed record, with the operation, argument roles and types intact. In the proposed architecture the compiler uses that meaning to target a CPU, GPU or other backend.</p>
+    <p>Glyph9 and VisiTile explore ternary representations for numerical work. Any mapping to the typed record needs its own checks. This page only experiments with human readings.</p>
+  </details>
+  
+</main>
+<dialog id="notes" aria-labelledby="notesTitle">
+  <div class="line"><h2 id="notesTitle">Reading notes</h2><button id="close">Close</button></div>
+  <label for="note">Where did you pause or read a connection differently?</label>
+  <textarea id="note" rows="5" placeholder="My first reading…"></textarea>
+  <p id="settings"></p>
+  <div class="tools"><button id="record">Add observation</button><button class="primary" id="save">Save local Markdown</button></div>
+  <p id="summary" role="status"></p>
+</dialog>
+<noscript>Enable local JavaScript to see the wire studies.</noscript>
+<script>
+'use strict';
+const fork='<path d="M64 44V59M25 105C25 43 103 43 103 105"/><circle cx="25" cy="105" r="11" fill="currentColor" stroke="none"/><circle cx="103" cy="105" r="11" fill="currentColor" stroke="none"/>';
+const studies=[
+  {
+    id:'arith.factor.integer',name:'Factor integer',
+    input:'square',body:fork,
+  },
+  {
+    id:'arith.order.mod',name:'Find order',
+    input:'pair',
+    body:'<path d="M64 44v11M81 98l21 20"/><circle cx="64" cy="79" r="24"/><path d="M55 88 72 71m-13 0h13v13" stroke-width="5"/>',
+  },
+  {
+    id:'arith.order.certificate',name:'Verify order',
+    input:'diamond',
+    body:'<path d="M64 45V80M26 57v46m0-23h76M102 57v46"/>',
+  },
+  {
+    id:'arith.factor.order',name:'Factor order',
+    input:'order',body:fork,
+  },
+  {
+    id:'poly.cyclotomic.product',name:'Cyclotomic product',
+    input:'order',
+    body:'<path d="M64 44v16M17 60h94M36 60v50H24M92 60v50h12"/>',
+  },
+  {
+    id:'geom.root.unity',name:'Roots of unity',
+    input:'order',
+    body:'<path d="M64 44v13"/><circle cx="64" cy="85" r="29" stroke-width="6"/>'+
+      '<path d="M64 56 93 85 64 114 35 85Z" stroke-width="5"/>'+
+      '<g stroke="none" fill="currentColor"><circle cx="64" cy="56" r="8"/><circle cx="93" cy="85" r="8"/><circle cx="64" cy="114" r="8"/><circle cx="35" cy="85" r="8"/></g>',
+  },
+  {
+    id:'time.modular.cycle',name:'Modular cycle',
+    input:'order',
+    body:'<path d="M64 44v11M94 77a31 31 0 1 0-4 25M76 71l18 7 7-18M64 71v15l13 8" stroke-width="7"/>',
+  }
+];
+const $=id=>document.getElementById(id);
+const press=(el,state)=>el.setAttribute('aria-pressed',String(state));
+function draw(id) {
+  const {input,body}=studies[id%7];
+  const nested=state.nested&&input==='order';
+  const shapes={
+    square:'<rect x="47" y="8" width="34" height="34" rx="1"/>',
+    pair:'<rect x="36" y="9" width="22" height="26"/><rect x="70" y="9" width="22" height="26"/>'+
+      '<path d="M47 38v4h34v-4" fill="none" stroke="var(--body)" stroke-width="6"/>',
+    diamond:'<path d="M64 5 85 24 64 43 43 24Z"/>',
+    order:nested?'<circle cx="64" cy="25" r="19" fill="none" stroke-width="5"/><circle cx="64" cy="25" r="9" stroke-width="5"/>':
+      '<circle cx="64" cy="25" r="17"/>'
+  };
+  return '<svg viewBox="0 0 128 128" class="'+(input==='square'||input==='pair'?'discrete':'modular')+
+    '" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+
+    '<g class="operation" stroke-width="8">'+body+'</g>'+
+    '<g class="input" stroke-width="6" fill="'+(id<7?'none':'currentColor')+'">'+shapes[input]+'</g></svg>';
+}
+
+// The diagrams project a fixed reading. Alignment experiments do not alter its inputs.
+const order=[1,2,3];
+const all=[1,2,3,4,5,6,0];
+const mobile=matchMedia('(max-width:790px)');
+const trial=['#arguments','#arguments-plain','#arguments-mixed'].includes(location.hash);
+// Enter the new trial on the long sentence. Switching drawings keeps both plates in place.
+if(trial){
+  $('short').before($('full'));
+  $('first').querySelector('span').textContent='02';
+  $('second').querySelector('span').textContent='01';
+}
+const state={
+  view:['#plain','#arguments-plain'].includes(location.hash)?'plain':location.hash==='#named'?'named':'both',
+  drawing:trial?'every':'compact', nested:false, hollow:false, mono:false, places:studies.map(()=>'above')
+};
+const alignments=['above','across','below'];
+const samples=['n = 4 = 2²','2⁴ ≡ 1 (mod 15)','r = 4 is minimal','4 = 2²','Φ₁ · Φ₂ · Φ₄','Four formal roots','1 → 2 → 4 → 8 → 1'];
+const types=['Integer','N, a','N, a, proposed r','Checked order','Checked order','Checked order','Checked order'];
+const positions=['above','above','across','below','above','across','below'];
+if(['#mixed','#arguments-mixed'].includes(location.hash))state.places=positions.slice();
+const modes={above:studies.map(()=>'above'),across:studies.map(()=>'across'),below:studies.map(()=>'below'),mixed:positions};
+// Geometric suggestions remain open. Keep action strokes separate from the input fill.
+const proposals=[
+  ['State or entity','M32 17a12 12 0 1 0 0 .01'],
+  ['Interaction or transformation','M20 4 34 29H6Z'],
+  ['Storage or bounded structure','M8 5H32V29H8Z'],
+  ['Conditional evaluation','M20 3 35 17 20 31 5 17Z'],
+  ['Nested state or memory','M33 17a13 13 0 1 0 0 .01M26 17a6 6 0 1 0 0 .01'],
+  ['Iteration or cycle','M30 10a12 12 0 1 0 1 13M30 3v8h-8'],
+  ['Continuous field','M2 17Q11-4 20 17T38 17'],
+  ['Signed interaction','M18 17a8 8 0 1 0 0 .01M38 17a8 8 0 1 0 0 .01M6 17h8M10 13v8M26 17h8'],
+  ['Coupled channels','M2 17Q11-4 20 17T38 17M2 17Q11 38 20 17T38 17'],
+  ['Transport and dependencies','M9 17H31M25 11l6 6-6 6M9 17a3.5 3.5 0 1 0 0 .01M38 17a3.5 3.5 0 1 0 0 .01']
+];
+$('primitives').innerHTML=proposals.map(([name,d])=>'<span><svg viewBox="0 0 40 34" aria-hidden="true"><path d="'+d+'"/></svg>'+name+'</span>').join('');
+// Keep the ordered arguments of the rc1 examples distinct from the drawing.
+// A proposed r becomes a checked order only through the test, never through fill.
+const orderRoles=['N','a','r'];
+const argumentsByID={
+  'arith.factor.integer':['n'],
+  'arith.order.mod':['N','a'],
+  'arith.order.certificate':orderRoles,
+  'arith.factor.order':orderRoles,
+  'poly.cyclotomic.product':orderRoles,
+  'geom.root.unity':orderRoles,
+  'time.modular.cycle':orderRoles
+};
+const diamond='<path d="M64 45V53M64 53 100 85 64 117 28 85Z M49 85H79"/>';
+function argumentGlyph(study){
+  const roles=argumentsByID[study.id];
+  // Leave the original B circle one unit to the right for optical spacing.
+  const x0=64-15*(roles.length-1);
+  const span=30*(roles.length-1)+(roles.includes('r')?1:0);
+  const row=roles.map((role,j)=>{
+    const x=x0+30*j;
+    return role==='r'
+      ? '<circle cx="'+(x+1)+'" cy="25" r="10"/>'
+      : '<rect x="'+(x-9)+'" y="15" width="18" height="19" stroke="var(--rust)" fill="'+(state.hollow?'none':'var(--rust)')+'"/>';
+  }).join('');
+  const join=roles.length===1?'M64 37V45':'M'+x0+' 39v6h'+span+'v-6';
+  const action=study.id==='arith.order.certificate'?diamond:study.body;
+  return '<svg viewBox="0 0 128 128" class="'+(roles.includes('r')?'modular':'discrete')+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+
+    '<g class="operation" stroke-width="8">'+action+'</g>'+
+    '<g class="input" stroke-width="6" fill="'+(state.hollow?'none':'currentColor')+'">'+row+
+    '<path d="'+join+'" fill="none" stroke="var(--body)"/></g></svg>';
+}
+function roleLabels(study){
+  return '<span class="slots" aria-hidden="true">'+argumentsByID[study.id].map(role=>
+    '<span data-slot="'+role+'">'+role+'</span>').join('')+'</span>';
+}
+function chooseDrawing(mode){state.drawing=mode; update();}
+for(const el of $('grammar').children)el.onclick=()=>chooseDrawing(el.id);
+$('bundle').onclick=()=>chooseDrawing('compact');
+$('guard').onclick=()=>chooseDrawing('one');
+function wire(kind){
+  const line=(start,end,style='')=>'<i class="stroke '+style+'" style="--start:'+start+'%;--span:'+(end-start)+'%"></i>';
+  const arrow=x=>'<i class="direction" style="left:'+x+'%"><svg viewBox="0 0 22 22"><path d="m7 4 8 7-8 7"/></svg></i>';
+  const taps=(count,start=0)=>[0,1,2,3].map(i=>'<i class="tap" style="--at:'+(100*(i+start+.5)/count)+'%"></i>').join('');
+  if(kind==='short')return line(3,97)+arrow(100/3)+arrow(200/3);
+  // The four taps read one witness. There are no arrows from one derived view to another.
+  if(kind==='shared')return line(1.8,82.8)+arrow(100/7)+arrow(200/7)+taps(7,2)+
+    '<i class="break" style="left:85.71%"></i>'+line(88.5,98.5,'classical');
+  if(kind==='lead')return line(4,96)+arrow(50)+arrow(90);
+  if(kind==='uses')return line(1.5,98.5)+taps(4);
+  return line(5,95,'classical');
+}
+function move(i){
+  state.places[i]=alignments[(alignments.indexOf(state.places[i])+1)%3];
+  update();
+}
+function track(ids,kind,labelled){
+  const strip=document.createElement('div');
+  strip.className='track '+kind;
+  strip.style.setProperty('--count',ids.length);
+  const stage=document.createElement('div');
+  stage.className='stage';
+  const base=document.createElement('div');
+  base.className='base';
+  base.setAttribute('aria-hidden','true');
+  base.innerHTML=wire(kind);
+  stage.append(base);
+  strip.append(stage);
+  const captions=document.createElement('div');
+  captions.className='captions';
+  ids.forEach(i=>{
+    const b=document.createElement('button');
+    b.className='word';
+    b.dataset.index=i;
+    b.onclick=()=>move(i);
+    stage.append(b);
+    if(labelled) {
+      const label=document.createElement('div');
+      label.className='label';
+      const name=document.createElement('b');
+      name.textContent=studies[i].name;
+      label.append(name,document.createElement('small'));
+      captions.append(label);
+    }
+  });
+  if(labelled)strip.append(captions);
+  return strip;
+}
+function build(){
+  const sets={short:[[order,'short']],full:mobile.matches?
+    [[[1,2],'lead'],[[3,4,5,6],'uses'],[[0],'solo']]:[[all,'shared']]};
+  for(const [id,groups] of Object.entries(sets)){
+    const plate=$(id).querySelector('.plate');
+    plate.replaceChildren();
+    for(const variant of ['plain','named']){
+      const row=document.createElement('div');
+      row.className='sequence '+variant;
+      row.setAttribute('role','group');
+      row.setAttribute('aria-label',variant==='plain'?'Unlabelled reading':'Labelled reading');
+      for(const [ids,kind] of groups) row.append(track(ids,kind,variant==='named'));
+      plate.append(row);
+    }
+  }
+  update();
+}
+function update(){
+  const labelled=state.view!=='plain';
+  const expanded=state.drawing==='every';
+  document.body.classList.toggle('expanded',expanded);
+  $('stamp').textContent=(expanded?'Study 05':'Study 04')+' · Draft';
+  for(const el of $('grammar').children)press(el,el.id===state.drawing);
+  document.body.classList.toggle('mono',state.mono);
+  for(const el of $('views').children)press(el,el.id===state.view);
+  for(const el of $('layouts').children)press(el,modes[el.id].every((v,i)=>v===state.places[i]));
+  for(const name of ['hollow','mono'])press($(name),state[name]);
+  for(const el of document.querySelectorAll('.legend,.reading'))el.hidden=!labelled;
+  $('key').hidden=!labelled;
+  $('guide').hidden=!labelled||!expanded||state.hollow;
+  $('typeGuide').hidden=!labelled||!expanded||!state.hollow;
+  press($('guard'),state.drawing==='one');
+  press($('bundle'),state.drawing==='compact');
+  $('guard').firstElementChild.innerHTML=argumentGlyph(studies[2]);
+  $('bundle').firstElementChild.innerHTML=draw(state.hollow?2:9);
+  for(const row of document.querySelectorAll('.sequence')){
+    row.hidden=state.view!=='both'&&!row.classList.contains(state.view);
+    const named=row.classList.contains('named');
+    const words=Array.from(row.querySelectorAll('.word'));
+    const captions=row.querySelectorAll('.label small');
+    words.forEach((b,index)=>{
+      const i=Number(b.dataset.index);
+      const place=state.places[i];
+      b.dataset.place=place;
+      const study=studies[i];
+      const argText=expanded?' ('+argumentsByID[study.id].join(', ')+')':'';
+      b.setAttribute('aria-label',(named?study.name+argText:'Glyph '+(index+1))+', '+place+'. Select to move.');
+      const detailed=expanded||(i===2&&state.drawing==='one');
+      const variant=state.drawing+(state.hollow?' hollow':' filled');
+      if(b.dataset.variant!==variant){
+        b.innerHTML=(detailed?argumentGlyph(study):draw(state.hollow?i:i+7))+
+          (expanded&&named?roleLabels(study):'');
+        b.dataset.variant=variant;
+      }
+      if(named)captions[index].textContent=(state.hollow?types:samples)[i];
+    });
+    // Taps point at the reader. Shift a crossing tap aside so it cannot fill a hollow head.
+    row.querySelectorAll('.tap').forEach((tap,i)=>{tap.dataset.place=state.places[3+i];});
+    for(const group of row.children){
+      for(const place of alignments) {
+        const cls='has'+place[0].toUpperCase()+place.slice(1);
+        group.classList.toggle(cls,!!group.querySelector('[data-place="'+place+'"]'));
+      }
+    }
+  }
+  const pure=state.places.every(place=>place==='above');
+  $('notice').hidden=!labelled;
+  $('notice').textContent='Above for pure work · Across for effects · Below for a deferred value or reference';
+  $('live').textContent=pure?'All above · reference layout':'Placement experiment · the maths is unchanged';
+  $('inputs').textContent=state.hollow?'Type study':'N = 15   ·   a = 2';
+  $('readShort').textContent=state.hollow?
+    'Find the first return, test the proposed order, then factor the checked count.':
+    'Find the order of 2 modulo 15. Recheck that 4 is the smallest positive exponent that gives 1, then factor 4 into 2².';
+  $('share').textContent=expanded?
+    'The circle above the diamond holds a proposal. After the test, each of the four taps reads the same checked triple. Each operation gives its own result.':state.hollow?
+    'The four round heads share a witness. Each has its own result.':
+    'Each round head uses N = 15, a = 2 and r = 4. The four taps share that input. Each operation returns its own result.';
+  $('independent').textContent=state.hollow?'The square takes a plain integer on a solid wire.':
+    'The last fork takes the integer 4 on its own wire. It needs no modular witness.';
+}
+for(const button of $('views').children)button.onclick=()=>{state.view=button.id;update();};
+for(const button of $('layouts').children)button.onclick=()=>{state.places=modes[button.id].slice();update();};
+for(const key of ['hollow','mono'])$(key).onclick=()=>{state[key]=!state[key];update();};
+mobile.addEventListener('change',build);
+
+const saved=[];
+let draft;
+const drawingNames={compact:'diamond A (input)',one:'diamond B (test)',every:'B on all seven (arguments above)'};
+function snapshot(){
+  const settings=[state.view,state.hollow?'hollow':'filled',state.mono?'monochrome':'colour',drawingNames[state.drawing]].join(' · ');
+  const lines=all.map(i=>studies[i].id+' — '+state.places[i]+(state.drawing==='every'?' ('+argumentsByID[studies[i].id].join(', ')+')':''));
+  return {settings,lines:lines.join('\n'),drawing:state.drawing};
+}
+function status(){
+  $('summary').textContent=saved.length+' observations added. Save a copy before closing or reloading.';
+  $('counter').textContent=saved.length||'';
+  $('record').disabled=!$('note').value.trim();
+  $('save').disabled=!saved.length&&$('record').disabled;
+}
+function addNote(){
+  if(!$('note').value.trim())return;
+  saved.push({...draft,text:$('note').value});
+  $('note').value='';
+  status();
+}
+$('review').onclick=()=>{
+  if(!$('note').value.trim())draft=snapshot();
+  $('settings').textContent=draft.settings;
+  status();
+  $('notes').showModal();
+};
+$('note').oninput=status;
+$('record').onclick=()=>{
+  addNote();
+  draft=snapshot();
+  $('settings').textContent=draft.settings;
+};
+$('close').onclick=()=>$('notes').close();
+$('save').onclick=()=>{
+  addNote();
+  const records=saved.map(entry=>[entry.settings,entry.lines,entry.text].join('\n\n'));
+  const text='# VisiLang · Reading a wire\n\n'+records.join('\n\n---\n\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
+  a.download=saved.some(note=>note.drawing==='every')?'visilang-sentences-05.md':'visilang-sentences-04.md';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('notes').close();
+};
+if(location.hash==='#key')$('key').open=true;
+build();
+</script>
+</body>
+</html>

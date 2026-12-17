@@ -1,0 +1,19 @@
+Domain Representation Algebra · Research materials
+
+Original specification and RFC text, research prose, figures, diagrams and
+accompanying research tables and records in this repository are offered under
+the Creative Commons Attribution 4.0 International licence (CC BY 4.0) to the
+extent copyright applies.
+
+Full legal terms
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Plain-language summary
+https://creativecommons.org/licenses/by/4.0/
+
+Please credit the author or authors, identify the source, link to the licence
+and indicate any changes. See NOTICE for the project's suggested attribution.
+
+Software, including code embedded in a document, follows the Apache License
+2.0 in LICENSE. Third-party material retains its own terms. This notice concerns
+the DRA repository. It does not grant a licence to separate VisiLang materials.

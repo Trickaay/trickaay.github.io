@@ -1,0 +1,62 @@
+.plate{display:block;width:100%;height:auto}
+.drawing{padding:8px 10px}
+.operation,.input,.tag,.wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.operation{color:var(--action);stroke:currentColor;stroke-width:8}
+.wire{color:var(--wire);stroke:currentColor;stroke-width:2.8}
+.wire .integer{color:var(--int);stroke:currentColor}
+.wire .dash{stroke-dasharray:6 7;stroke-linecap:butt}
+.tap{fill:var(--face)}
+.break{stroke:var(--quiet);stroke-width:2.5}
+.input,.tag{stroke:var(--wire);stroke-width:6}
+.input rect,.tag rect{stroke:var(--int);fill:var(--int)}
+.input circle,.tag circle{fill:var(--wire)}
+.hollow :is(.input,.tag) :is(circle,rect){fill:none}
+.input path{stroke:var(--action)}
+.tag path{stroke-width:4.5}
+.plate text{font:600 18px "Segoe UI",sans-serif;fill:var(--label);stroke:none;text-anchor:middle}
+.plate .roles text{font:600 20px var(--type);fill:var(--int)}
+.plate .roles text.order{fill:var(--wire)}
+.plate .tag .roles text{font-size:26px}
+@media(min-width:1111px) and (max-width:1740px){
+  .triple #sheet:not(.stacked) .name{font-size:19px;letter-spacing:-.35px}
+  .triple #sheet:not(.stacked) .roles text{font-size:23px}
+  .triple #sheet:not(.stacked) .tag .roles text{font-size:29px}
+}
+.checking .verdict{stroke-width:5}
+.blocked .verdict{stroke:var(--stop)}
+.blocked .consumer .operation,.idle{color:var(--idle);stroke:currentColor}
+.blocked .consumer .name{fill:#58605c}
+.idle .outline{opacity:.57;stroke-width:2.3}
+.idle .absent{fill:var(--face);stroke-width:3.25}
+.idle .cut{stroke:var(--action);stroke-width:3.6}
+.reading{border-top:var(--line);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;font-size:14px}
+.reading .count{font-weight:600;color:var(--wire)}
+.blocked .count{color:var(--stop)}
+.reading .formula{font:600 15px var(--type);color:var(--ink)}
+.trial output{display:block;padding:11px 16px;border-top:var(--line);background:var(--tint);color:var(--body);font-size:14px}
+.ready .consumer[role=button]{cursor:pointer;outline:none}
+.ready .consumer:is(:hover,:focus-visible,[aria-pressed=true]) .operation{color:var(--wire)}
+.ready .consumer:is(:hover,:focus-visible,[aria-pressed=true]) .name{fill:var(--wire);text-decoration:underline}
+.ready .consumer:focus-visible .action{outline:3px solid var(--wire);outline-offset:6px}
+#trialNotes p{max-width:96ch}
+.returnMark{color:var(--result);stroke:currentColor;fill:none;stroke-width:5.2;stroke-linejoin:round;stroke-linecap:round}
+.returnMark .origin{fill:currentColor;stroke:none}
+.timing{border-top:1px solid var(--grid);background:var(--face);padding:6px 10px}
+.timing svg{display:block;width:100%;max-height:110px;color:var(--result);margin:auto}
+.timing .tick{stroke:var(--edge);stroke-width:1.2;stroke-dasharray:2 3}
+.timing .signal{fill:none;stroke:currentColor;stroke-width:2.7;stroke-linejoin:round;stroke-linecap:round}
+.timing .sample{fill:var(--face);stroke:currentColor;stroke-width:2}
+.timing .hit{fill:currentColor}
+.timing text{font:14px var(--type);fill:var(--quiet);text-anchor:middle}
+.timing text.high{fill:currentColor;font-weight:bold}
+.diamonds .pairDraw{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.diamonds .pairDraw+.pairDraw{border-top:1px solid var(--grid)}
+.diamonds .pairDraw b{font:600 12px var(--type);padding-inline:6px;color:var(--quiet);writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase;letter-spacing:.07em}
+.diamonds .detail{display:grid;grid-template-columns:1fr 1fr}
+.diamonds .detail .pairDraw{display:block;min-width:0;padding-block:6px;text-align:center}
+.diamonds .detail .pairDraw+.pairDraw{border-top:0;border-left:1px solid var(--grid)}
+.diamonds .plain .pairDraw b,.diamonds .detail b{writing-mode:horizontal-tb;transform:none}
+.diamonds .sentences .pairDraw b{width:24px}
+.diamonds .detail svg{max-width:200px;margin:auto}
+.diamonds .returnMark.inside{stroke-width:4.4}
+.diamonds .plain .drawing,.diamonds .named .drawing{padding-block:1px}

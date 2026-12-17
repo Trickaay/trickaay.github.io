@@ -1,0 +1,105 @@
+/* Cross Dynamics — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #edf0f3;
+  --surface-card: #fbfcfd;
+  --surface-sunken: #e4e9ee;
+  --hairline: #cfd6dd;
+  --ink: #151a20;
+  --ink-muted: #4c5661;
+  --ink-faint: #84909c;
+  --ember: #c96a15;
+  --ember-text: #9a4f0c;
+  --ember-tint: #f7e6d6;
+  --steel: #33556d;
+  --steel-tint: #e2eaf0;
+  --status-established: #2f8f57;
+  --status-established-text: #1f6b3f;
+  --status-established-tint: #e3f1e8;
+  --status-frontier: #b9770f;
+  --status-frontier-text: #855408;
+  --status-frontier-tint: #f6ead3;
+  --status-open: #3f5bd0;
+  --status-open-text: #3449a8;
+  --status-open-tint: #e4e8fa;
+  --status-context: #84909c;
+}
+[data-theme="warm"] {
+  --surface: #f3f1ec;
+  --surface-card: #fbfaf7;
+  --surface-sunken: #efece5;
+  --hairline: #ddd7cc;
+  --ink: #1c1814;
+  --ink-muted: #574f45;
+  --ink-faint: #8a8377;
+  --ember: #cf4d18;
+  --ember-text: #a33a10;
+  --ember-tint: #f8e3d8;
+  --steel: #3f5666;
+  --steel-tint: #e6eaec;
+  --status-established: #2f8f57;
+  --status-established-text: #1f6b3f;
+  --status-established-tint: #e3f1e8;
+  --status-frontier: #b9770f;
+  --status-frontier-text: #855408;
+  --status-frontier-tint: #f6ead3;
+  --status-open: #4a5bd0;
+  --status-open-text: #3a49a8;
+  --status-open-tint: #e6e8f8;
+  --status-context: #8a8377;
+}
+[data-theme="dark"] {
+  --surface: #12161b;
+  --surface-card: #1a1f26;
+  --surface-sunken: #232a33;
+  --hairline: #323a44;
+  --ink: #e8ecf0;
+  --ink-muted: #aab4be;
+  --ink-faint: #8a96a2;
+  --ember: #e8893a;
+  --ember-text: #f0a060;
+  --ember-tint: #3a2414;
+  --steel: #8fb0c8;
+  --steel-tint: #1c2833;
+  --status-established: #5cc48a;
+  --status-established-text: #5cc48a;
+  --status-established-tint: #16301f;
+  --status-frontier: #e0a640;
+  --status-frontier-text: #e0a640;
+  --status-frontier-tint: #33280f;
+  --status-open: #8d9ef5;
+  --status-open-text: #8d9ef5;
+  --status-open-tint: #1d2442;
+  --status-context: #8a96a2;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-none: none;
+  --border-hair: 1px;
+  --border-rule: 3px;
+  --border-boundary: 4px;
+  --font-serif: "Iowan Old Style", Georgia, Palatino, "Palatino Linotype", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Aptos, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+.display { font-family: var(--font-serif); font-size: 44px; line-height: 50px; font-weight: 400; letter-spacing: -0.01em; }
+.heading-1 { font-family: var(--font-serif); font-size: 30px; line-height: 36px; font-weight: 400; }
+.heading-2 { font-family: var(--font-serif); font-size: 22px; line-height: 28px; font-weight: 400; }
+.eyebrow { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 650; letter-spacing: 0.12em; }
+.subtitle { font-family: var(--font-sans); font-size: 19px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+.body-small { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; }
+.provenance-id { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; }

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two observers, one exchange · Domain Representation Algebra</title>
+<style>
+:root{color-scheme:inherit;--ink:var(--swatch-13393b);--sea:var(--swatch-00685c);--ochre:var(--swatch-984310);--paper:var(--swatch-faf9f4);--line:var(--swatch-bbcec6);--wash:var(--swatch-e3f0e9);--light:var(--swatch-fffef9)}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.58 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main{width:min(1060px,92vw);margin:auto;padding-bottom:3rem}
+a{color:var(--sea);text-underline-offset:4px;font-weight:600}
+nav,footer,.controls,.spread{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+nav,footer{padding:1rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+header{padding:clamp(28px,5vw,66px) 0 15px}h1,h2,h3,p{margin:0 0 1rem}
+h1,h2{font-family:Georgia,serif;line-height:1.07;letter-spacing:-.025em;font-weight:500;max-width:20em}
+h1{font-size:clamp(2.5rem,6vw,4.7rem)}h2{font-size:clamp(1.85rem,4vw,3rem)}
+p{max-width:74ch}.lead{font-size:1.2rem;max-width:65ch}
+small,nav b,label{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--sea);font-weight:700}
+small{display:block;margin-bottom:.7rem}section{border-top:1px solid var(--line);padding:2.3rem 0}
+.lab{padding:clamp(14px,3vw,32px);border-radius:16px;background:var(--wash);margin:1.25rem 0}
+.controls{align-items:end;justify-content:start;margin-bottom:1.2rem}
+select,button{display:block;padding:.62rem;border:1px solid var(--swatch-7e9c93);border-radius:6px;margin-top:.35rem;background:var(--light);color:var(--ink);font:500 1rem/1.3 system-ui;max-width:100%;cursor:pointer}
+button{background:var(--sea);color:var(--swatch-ffffff);padding-inline:1rem;border-color:var(--sea)}button:hover{background:var(--swatch-004f46)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}label{max-width:100%}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:var(--light);border-radius:10px;padding:clamp(14px,2vw,24px);border:1px solid var(--line);min-width:0}
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:clamp(1.1rem,2vw,1.55rem)/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.answer{color:var(--ochre)}.note{font-size:.91rem;color:var(--swatch-3d605d)}
+.mini{display:inline-grid;grid-template-columns:repeat(var(--n),minmax(1.6em,auto));gap:.18rem .5rem;text-align:right;padding:4px 12px;border-inline:2px solid var(--sea);font:1.1rem ui-monospace,monospace}
+#decision,#verdict{font-weight:650;margin-top:1.2rem}
+#extras{margin-top:1rem}#extras[hidden]{display:none}.eq{font:1.35rem/1.5 Georgia,serif}
+summary{cursor:pointer;font-weight:650;color:var(--sea)}details{margin-top:1rem}details p{margin-top:.8rem}
+@media(max-width:680px){.twins{grid-template-columns:1fr}body{font-size:16px}.lead{font-size:1.08rem}.controls{gap:.8rem}.flow{gap:8px}}
+</style>
+<style>:root{--swatch-13393b:#13393b;--swatch-00685c:#00685c;--swatch-984310:#984310;--swatch-faf9f4:#faf9f4;--swatch-bbcec6:#bbcec6;--swatch-e3f0e9:#e3f0e9;--swatch-fffef9:#fffef9;--swatch-7e9c93:#7e9c93;--swatch-ffffff:#fff;--swatch-004f46:#004f46;--swatch-3d605d:#3d605d}:root[data-scheme=dark]{color-scheme:dark;--swatch-13393b:#e8ecf0;--swatch-00685c:#e8ecf0;--swatch-984310:#f0a97f;--swatch-faf9f4:#1a1f26;--swatch-bbcec6:#46525f;--swatch-e3f0e9:#232e36;--swatch-fffef9:#1a1f26;--swatch-7e9c93:#b9c5ce;--swatch-ffffff:#1a1f26;--swatch-004f46:#e8ecf0;--swatch-3d605d:#a8c8c5}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script><style>
+.mathline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55em;margin:1em auto;font:normal clamp(18px,2vw,24px)/1.35 Cambria,'Times New Roman',serif;color:inherit;font-variant-numeric:lining-nums tabular-nums}
+.mathline>span{display:inline-flex;align-items:center;gap:.45em}
+.mathline sup{font-size:.66em}
+.dra-matrix{display:inline-grid!important;grid-template-columns:repeat(var(--cols),max-content);padding:.16em .58em;gap:.14em .65em!important;border-inline:1.6px solid currentColor;position:relative;text-align:right;line-height:1.12;vertical-align:middle;font-family:Cambria,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.dra-matrix::before,.dra-matrix::after{content:"";position:absolute;inset-block:0;width:.31em;border-block:1.6px solid currentColor}
+.dra-matrix::before{left:0}.dra-matrix::after{right:0}
+.dra-matrix>span{display:block;min-width:.6em}
+.dra-matrix[data-values="answer"]{color:var(--ember-text,var(--blue,inherit))}
+.mathbox{margin:1.2em 0;border-block:1px solid var(--hairline,var(--line,currentColor));padding:.9em 0;text-align:center}
+.mathbox p{margin:0 auto;max-width:66ch}
+.mathbox .mathline{margin:.7em auto}
+.mathbox h3{margin:.2em auto}
+.mathgraph{width:100%;max-width:490px;display:block;margin:10px auto}
+.mathgraph text{font:16px system-ui;fill:currentColor;text-anchor:middle}
+.mathgraph .edge{fill:var(--blue);font-weight:600}
+.mathenergy{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.32em;font:normal clamp(18px,2vw,23px)/1.5 Cambria,Georgia,serif;margin:1em 0}
+.mathenergy strong{font-size:1.25em;color:var(--blue)}
+.mathenergy span{white-space:nowrap}
+td .dra-matrix{font-size:1.14em;margin:3px 0}
+#maps.mathmaps{display:flex;flex-wrap:wrap;gap:1em;align-items:center}
+#maps.mathmaps .mathline{font-size:16px;margin:0}
+@media(max-width:540px){.mathline{font-size:17px;gap:.34em}.dra-matrix{padding:.19em .4em;column-gap:.5em!important}.mathline>span{gap:.3em}.mathgraph text{font-size:19px}.mathbox{padding-inline:0}.mathenergy{font-size:17px}}
+</style></head>
+<body><main>
+
+<header><small>Observer experiments &nbsp; / &nbsp; Exact synthetic data</small>
+<h1>Two observers, one exchange</h1>
+<p class="lead">Two different preparations look identical to you. Your partner sends back two different answers. What have your instruments missed?</p></header>
+<section>
+<small>01 &nbsp; / &nbsp; Detect missing information</small>
+<h2>Ask the same question twice</h2>
+<p>Each observer records two cyclic differences. The third is determined by the first two. Choose an interaction below. Teal shows the local record. Orange shows the partner’s reply.</p>
+<div class="lab">
+<div class="controls">
+<label>Interaction<select id="kind"><option value="changed">Mix the common level</option><option value="controls">Preserve the common level</option></select></label>
+<label>Case<select id="which"></select></label>
+<label>Direction<select id="way"><option value="0">A → B</option><option value="1">B → A</option></select></label>
+</div>
+<div aria-live="polite">
+<div class="twins">
+<article><small>Preparation I</small><div class="flow"><span id="x1"></span><span>→</span><span class="answer" id="r1"></span></div></article>
+<article><small>Preparation II</small><div class="flow"><span id="x2"></span><span>→</span><span class="answer" id="r2"></span></div></article>
+</div>
+<p id="decision"></p></div>
+<button type="button" id="reveal" aria-controls="extras" aria-expanded="false">Show the observer’s decision</button>
+<div id="extras" hidden>
+<div class="twins"><article><small>What to measure</small><p id="measurement"></p><p class="note" id="cost"></p></article>
+<article><small>Learned map · column convention</small><div id="matrix" class="mini"></div><p class="note" style="margin:12px 0 0" id="score"></p></article></div>
+</div></div>
+<p>In all 24 mixing cases, each observer needed one more scalar. In all 12 controls the original two differences sufficed. Across both directions, the learned maps made 7,056 correct predictions on new preparations.</p>
+<details><summary>Why can one extra reading be enough?</summary>
+<div class="mathline"><span><span class="dra-matrix" style="--cols:3" role="img" aria-label="row 1, 0, 1, −1; row 2, −1, 0, 1; row 3, 1, −1, 0"><span>0</span><span>1</span><span>−1</span><span>−1</span><span>0</span><span>1</span><span>1</span><span>−1</span><span>0</span></span><span class="dra-matrix" style="--cols:1" role="img" aria-label="row 1, a; row 2, b; row 3, c"><span>a</span><span>b</span><span>c</span></span></span><span>= <span class="dra-matrix" style="--cols:1" role="img" aria-label="row 1, b − c; row 2, c − a; row 3, a − b"><span>b − c</span><span>c − a</span><span>a − b</span></span></span></div><p>The cyclic matrix loses exactly one direction, a change shared by all three lanes. The new sensor must respond to this direction. A third sensor that only repeats another difference contributes no new information. In this test, when every available sensor had that defect, the observers declined to infer a complete map.</p>
+<p>Each observer can scan 27 local preparations, hold one steady, read candidate sensors and request paired responses from its partner. Only requests for a partner response are counted here. The simulator supplies a stable linear interaction and exact readings in common units.</p></details>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Detect a limited description</small>
+<h2>An equation changes its appearance</h2>
+<p>Here both observers can see all four components. Their local data fit different equations. In the first case the equations are</p>
+<div class="twins">
+<article><small>Observer A · Original coordinates</small><p class="eq">u₀u₁ + u₂u₃ = 0</p><p>A coefficient alphabet of −1, 0, +1 suffices.</p></article>
+<article><small>Observer B · Changed coordinates</small><p class="eq">y₀y₁ − 2y₁y₂ + y₂y₃ = 0</p><p>The extra coefficient cannot be written in that alphabet as a single collected term.</p></article>
+</div>
+<p style="margin-top:1rem">Four independent exchanges in each direction identify the map. A learns y₀ = u₀ + 2u₂. B independently learns u₀ = y₀ − 2y₂. The other components stay fixed. Substitution cancels the extra term. Each observer used 25 local samples for the quadratic fit and selected four for pairing.</p>
+<p>Across 24 synthetic coordinate pairs, a fifth challenge chosen before injecting a fault caught all 192 individual calibration errors tested. A disturbance applied consistently to every reply can still escape.</p>
+</section>
+<section id="sign">
+<small>03 &nbsp; / &nbsp; Challenge a shared mistake</small>
+<h2>Could both observers agree and be wrong?</h2>
+<p>Try reversing every paired reply. The two maps still undo each other, and both quadratic tests still pass. Introduce a separate sign reading to challenge that agreement.</p>
+<div class="lab">
+<div class="controls"><label>Paired replies<select id="polarity"><option value="-1">All reversed</option><option value="1">As sent</option></select></label>
+<label>Extra observation<select id="witness"><option value="none">No witness</option><option value="mag">Magnitude alone</option><option value="clean">Independent sign</option><option value="shared">Same polarity channel</option></select></label></div>
+<div class="twins"><article><small>Round trip on a fresh vector</small><p id="outgoing" class="flow"></p><p id="back" class="flow"></p><p class="note">Both directions compose to the identity.</p></article>
+<article><small>Witness on the first response</small><p id="bit" class="eq"></p><p id="verdict" aria-live="polite"></p></article></div>
+</div>
+<p>One independent sign can choose between two specified maps F and −F when the tested component is nonzero. It cannot establish an absolute orientation if its own polarity is unknown.</p>
+<p class="note">All examples use exact, dimensionless synthetic data. The quadratic form is inspired by the earlier Hodge investigation. No archived transport sign, geometric correspondence or physical mechanism is established here.</p>
+</section>
+
+<noscript>The conclusions are available above. Enable JavaScript for the trial selector and sign test.</noscript>
+</main>
+<script>
+const trials={"changed":[{"case":0,"directions":[{"decision":"expand","port":3,"extra":[0,-1],"contrasts":[0,0],"replies":[[0,0],[0,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","0","0"],["2","3","2"],["1","1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":2,"extra":[0,-1],"contrasts":[0,-1],"replies":[[0,-1],[0,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","0","0"],["0","1","-2"],["-1","-1","3"]],"unseen_errors":0,"matches_readout":true}]},{"case":1,"directions":[{"decision":"expand","port":1,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,-2],[0,2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","0"],["3","1","2"],["-2","-1","-1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,2],[0,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","0"],["1","-1","-2"],["1","1","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":2,"directions":[{"decision":"expand","port":0,"extra":[1,-2],"contrasts":[-1,1],"replies":[[-1,1],[1,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-4/3","-5/3","-2/3"],["-1","0","0"],["-1/3","1/3","1/3"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":3,"extra":[0,-1],"contrasts":[0,-1],"replies":[[1,-2],[1,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","-1","0"],["-1","2","-2"],["1","-3","5"]],"unseen_errors":0,"matches_readout":true}]},{"case":3,"directions":[{"decision":"expand","port":2,"extra":[-1,1],"contrasts":[0,0],"replies":[[-2,2],[2,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["2","3","2"],["-3","-3","-2"],["0","1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":1,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,2],[0,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","-1","0"],["3","2","-2"],["-3","-2","3"]],"unseen_errors":0,"matches_readout":true}]},{"case":4,"directions":[{"decision":"expand","port":0,"extra":[0,-1],"contrasts":[1,0],"replies":[[-3,1],[-1,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-3","-1","-2"],["1","0","0"],["-1","-1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[1,-2],"contrasts":[0,-1],"replies":[[-1,1],[-1,3]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","1","0"],["-1/3","-5/3","-2/3"],["-1/3","-2/3","1/3"]],"unseen_errors":0,"matches_readout":true}]},{"case":5,"directions":[{"decision":"expand","port":3,"extra":[-1,1],"contrasts":[0,0],"replies":[[-2,2],[2,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","1","2"],["0","-1","-2"],["-1","-1","-1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":2,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,2],[0,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","1","0"],["-2","-1","-2"],["1","0","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":6,"directions":[{"decision":"expand","port":1,"extra":[0,-1],"contrasts":[1,0],"replies":[[1,1],[1,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","0","0"],["1","2","1"],["1","1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[0,-1],"contrasts":[-1,0],"replies":[[-1,0],[-1,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","0","0"],["0","1","-1"],["-1","-1","2"]],"unseen_errors":0,"matches_readout":true}]},{"case":7,"directions":[{"decision":"expand","port":0,"extra":[-3,3],"contrasts":[0,0],"replies":[[0,-1],[0,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","0"],["5/3","4/3","1/3"],["-1","-1","0"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":3,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,1],[0,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","0"],["1","0","-1"],["1","3","4"]],"unseen_errors":0,"matches_readout":true}]},{"case":8,"directions":[{"decision":"expand","port":2,"extra":[1,0],"contrasts":[0,1],"replies":[[-2,0],[-1,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","-1","-1"],["-1","0","0"],["-1","0","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":1,"extra":[0,-1],"contrasts":[1,-1],"replies":[[1,-2],[1,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","-1","0"],["-1","1","-1"],["0","-1","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":9,"directions":[{"decision":"expand","port":0,"extra":[-1,1],"contrasts":[0,0],"replies":[[-1,1],[1,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","2","1"],["-2","-2","-1"],["0","1","2"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[-3,3],"contrasts":[0,0],"replies":[[0,1],[0,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","-1","0"],["4/3","2/3","-1/3"],["-2/3","-1/3","2/3"]],"unseen_errors":0,"matches_readout":true}]},{"case":10,"directions":[{"decision":"expand","port":3,"extra":[0,-1],"contrasts":[0,-1],"replies":[[1,0],[2,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-2","-1","-1"],["1","0","0"],["0","0","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":2,"extra":[1,0],"contrasts":[1,-1],"replies":[[-1,0],[-1,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","1","0"],["-1","-2","-1"],["0","0","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":11,"directions":[{"decision":"expand","port":1,"extra":[-1,1],"contrasts":[0,0],"replies":[[-1,1],[1,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","1","1"],["0","-1","-1"],["-1","-1","0"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,1],[0,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","1","0"],["-1","-1","-1"],["1","0","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":12,"directions":[{"decision":"expand","port":0,"extra":[1,-2],"contrasts":[0,-1],"replies":[[0,-1],[0,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","0","0"],["-2/3","2/3","-1/3"],["2/3","1/3","1/3"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":3,"extra":[1,0],"contrasts":[0,0],"replies":[[0,1],[0,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","0","0"],["0","1","1"],["-2","-1","2"]],"unseen_errors":0,"matches_readout":true}]},{"case":13,"directions":[{"decision":"expand","port":2,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,1],[0,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","0"],["0","1","-1"],["1","-1","2"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":1,"extra":[0,-1],"contrasts":[0,0],"replies":[[0,0],[0,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","0"],["1","2","1"],["1","1","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":14,"directions":[{"decision":"expand","port":0,"extra":[0,-1],"contrasts":[0,-1],"replies":[[1,0],[0,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","-1","1"],["-1","0","0"],["-2","-1","4"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[-3,3],"contrasts":[0,0],"replies":[[0,-1],[0,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","-1","0"],["-4/3","-2/3","1/3"],["-1/3","-2/3","1/3"]],"unseen_errors":0,"matches_readout":true}]},{"case":15,"directions":[{"decision":"expand","port":3,"extra":[-1,1],"contrasts":[0,0],"replies":[[1,-1],[-1,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","-1"],["0","0","1"],["0","1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":2,"extra":[0,-1],"contrasts":[-1,1],"replies":[[0,-1],[0,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","-1","0"],["0","-1","1"],["0","1","0"]],"unseen_errors":0,"matches_readout":true}]},{"case":16,"directions":[{"decision":"expand","port":1,"extra":[0,-1],"contrasts":[0,-1],"replies":[[1,0],[0,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","-1","1"],["1","0","0"],["0","0","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,-1],[0,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","1","0"],["-1","0","1"],["0","0","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":17,"directions":[{"decision":"expand","port":0,"extra":[-3,3],"contrasts":[0,0],"replies":[[1,-1],[-1,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1/3","2/3","-1/3"],["2/3","-2/3","1/3"],["1/3","-1/3","2/3"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":3,"extra":[0,-1],"contrasts":[1,0],"replies":[[1,1],[1,0]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","1","0"],["1","-1","1"],["0","-1","2"]],"unseen_errors":0,"matches_readout":true}]},{"case":18,"directions":[{"decision":"expand","port":2,"extra":[1,0],"contrasts":[0,-1],"replies":[[0,-1],[0,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","0","0"],["-2","-1","-2"],["1","1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":1,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,-2],[0,2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","0","0"],["0","1","2"],["-1","-1","-1"]],"unseen_errors":0,"matches_readout":true}]},{"case":19,"directions":[{"decision":"expand","port":0,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,2],[0,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","0"],["-1","1","-2"],["3","-1","5"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[1,-2],"contrasts":[1,0],"replies":[[-1,1],[-1,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","0","0"],["1/3","5/3","2/3"],["2/3","1/3","1/3"]],"unseen_errors":0,"matches_readout":true}]},{"case":20,"directions":[{"decision":"expand","port":3,"extra":[0,-1],"contrasts":[-1,0],"replies":[[0,1],[-2,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","-1","2"],["-1","0","0"],["-1","0","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":2,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,-2],[0,2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","-1","0"],["-1","-2","2"],["0","-1","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":21,"directions":[{"decision":"expand","port":1,"extra":[-1,1],"contrasts":[0,0],"replies":[[2,-2],[-2,2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-2","-1","-2"],["1","1","2"],["0","1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":0,"extra":[1,0],"contrasts":[0,1],"replies":[[-1,0],[-1,-2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["-1","-1","0"],["-1","-2","2"],["1","2","-1"]],"unseen_errors":0,"matches_readout":true}]},{"case":22,"directions":[{"decision":"expand","port":0,"extra":[2,-1],"contrasts":[1,-1],"replies":[[2,1],[0,1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1/3","-1/3","2/3"],["1","0","0"],["-1/3","1/3","1/3"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":3,"extra":[-1,1],"contrasts":[0,0],"replies":[[0,-2],[0,2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["0","1","0"],["-1","1","2"],["1","0","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":23,"directions":[{"decision":"expand","port":2,"extra":[-1,1],"contrasts":[0,0],"replies":[[2,-2],[-2,2]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","1","-2"],["0","-1","2"],["-1","-1","3"]],"unseen_errors":0,"matches_readout":true},{"decision":"expand","port":1,"extra":[0,-1],"contrasts":[0,-1],"replies":[[-1,1],[-1,-1]],"no_new_channel":"refuse","paired_requests":5,"dimension":3,"learned":[["1","1","0"],["2","-1","2"],["1","0","1"]],"unseen_errors":0,"matches_readout":true}]}],"controls":[{"case":0,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["1","0"],["0","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,-1],"replies":[[0,-1],[0,-1]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["1","0"],["0","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":1,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["-1","0"],["1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["-1","0"],["1","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":2,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[-1,1],"replies":[[-1,1],[-1,1]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["0","-1"],["-1","0"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,-1],"replies":[[1,0],[1,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["0","-1"],["-1","0"]],"unseen_errors":0,"matches_readout":true}]},{"case":3,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["0","1"],["-1","-1"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["-1","-1"],["1","0"]],"unseen_errors":0,"matches_readout":true}]},{"case":4,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[1,0],"replies":[[-1,1],[-1,1]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["-1","-1"],["1","0"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,-1],"replies":[[-1,1],[-1,1]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["0","1"],["-1","-1"]],"unseen_errors":0,"matches_readout":true}]},{"case":5,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["1","1"],["0","-1"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["1","1"],["0","-1"]],"unseen_errors":0,"matches_readout":true}]},{"case":6,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[1,0],"replies":[[-1,0],[-1,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["-1","0"],["0","-1"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[-1,0],"replies":[[1,0],[1,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["-1","0"],["0","-1"]],"unseen_errors":0,"matches_readout":true}]},{"case":7,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["1","0"],["-1","-1"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["1","0"],["-1","-1"]],"unseen_errors":0,"matches_readout":true}]},{"case":8,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,1],"replies":[[1,0],[1,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["0","1"],["1","0"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[1,-1],"replies":[[-1,1],[-1,1]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["0","1"],["1","0"]],"unseen_errors":0,"matches_readout":true}]},{"case":9,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["0","-1"],["1","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["1","1"],["-1","0"]],"unseen_errors":0,"matches_readout":true}]},{"case":10,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,-1],"replies":[[-1,0],[-1,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["1","1"],["-1","0"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[1,-1],"replies":[[1,0],[1,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["0","-1"],["1","1"]],"unseen_errors":0,"matches_readout":true}]},{"case":11,"directions":[{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["-1","-1"],["0","1"]],"unseen_errors":0,"matches_readout":true},{"decision":"retain","port":null,"extra":[],"contrasts":[0,0],"replies":[[0,0],[0,0]],"no_new_channel":"retain","paired_requests":4,"dimension":2,"learned":[["-1","-1"],["0","1"]],"unseen_errors":0,"matches_readout":true}]}]};
+const el=id=>document.getElementById(id), number=n=>String(n).replace('-','−'), tuple=a=>'('+a.map(number).join(', ')+')';
+function choose(){
+ const rows=trials[el('kind').value];
+ el('which').replaceChildren(...rows.map((_,i)=>new Option(String(i+1),i)));
+ display();
+}
+function display(){
+ const row=trials[el('kind').value][+el('which').value].directions[+el('way').value];
+ const change=row.decision==='expand';
+ for(let i=0;i<2;i++){
+  el('x'+(i+1)).textContent=tuple(row.contrasts);
+  el('r'+(i+1)).textContent=tuple(row.replies[i]);
+ }
+ el('decision').textContent=change?'The same local input has two replies. No single-valued rule on these readings can predict both.':'These two replies agree. Test whether the existing readings suffice on new preparations.';
+ el('measurement').textContent=change?'One extra sensor separates the preparations. It reads '+number(row.extra[0])+' and '+number(row.extra[1])+'. The observer keeps that channel.':'Both readings are sufficient for the requested output. The common level itself remains hidden.';
+ el('cost').textContent=row.paired_requests+' partner requests including the two preliminary probes.';
+ el('matrix').style.setProperty('--n',row.dimension);
+ el('matrix').replaceChildren(...row.learned.flat().map(v=>{const t=document.createElement('span');t.textContent=number(v);return t;}));
+ el('score').textContent=(98-row.unseen_errors)+' of 98 new returns predicted exactly.';
+ el('extras').hidden=true;el('reveal').setAttribute('aria-expanded','false');el('reveal').textContent='Show the observer’s decision';
+}
+function test(){
+ const p=+el('polarity').value,w=el('witness').value;
+ const x=[1,35,7,-5],y=[x[0]+2*x[2],...x.slice(1)].map(v=>p*v),z=[y[0]-2*y[2],...y.slice(1)].map(v=>p*v);
+ el('outgoing').textContent='B  '+tuple(y);el('back').textContent='A  '+tuple(z);
+ el('bit').textContent=({none:'Unmeasured',mag:'|y₀| = 15',clean:'Sign = +1',shared:'Sign = '+(p>0?'+1':'−1')})[w];
+ el('verdict').textContent=w==='clean'?(p>0?'The independent sign supports this map.':'The independent sign rejects this map.'):w==='shared'?'Agreement is automatic when the witness shares the same polarity.':'Both orientations remain possible.';
+}
+el('kind').onchange=choose;el('way').onchange=el('which').onchange=display;
+el('reveal').onclick=()=>{const e=el('extras');e.hidden=!e.hidden;el('reveal').setAttribute('aria-expanded',String(!e.hidden));el('reveal').textContent=e.hidden?'Show the observer’s decision':'Hide the observer’s decision';};
+el('polarity').onchange=el('witness').onchange=test;
+choose();test();
+</script></body></html>

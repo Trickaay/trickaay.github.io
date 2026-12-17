@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observing a hidden state · Domain Representation Algebra</title>
+<style>:root{--ink:var(--swatch-102e32);--teal:var(--swatch-006453);--orange:var(--swatch-a74319);--line:var(--swatch-cdd9d5);--paper:var(--swatch-faf9f4);--muted:var(--swatch-466366)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.62 system-ui,sans-serif}
+main{width:min(1110px,92vw);margin:auto;padding-bottom:70px}
+main.reader{max-width:800px}
+nav,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+nav b{letter-spacing:.2em}
+nav a{text-decoration:none}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button,input{accent-color:var(--swatch-006453);cursor:pointer}
+button{font:inherit;border:1px solid var(--teal);color:var(--teal);background:transparent;padding:6px 16px;border-radius:50px}
+button:hover{background:var(--swatch-dfeee8)}
+:focus-visible{outline:3px solid var(--swatch-c9521f);outline-offset:4px}
+header{padding:58px 0 24px}
+h1,h2,h3{font:normal 2.5rem/1.12 Georgia,serif;text-wrap:balance;margin:.4em 0;letter-spacing:-.03em}
+h1{font-size:clamp(2.6rem,6vw,5rem);margin:.28em 0}
+h2{font-size:clamp(1.95rem,4vw,3rem)}
+h3{font-size:1.6rem}
+.eyebrow,small,th{font:600 .79rem/1.45 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.lead{font:1.38rem/1.49 Georgia,serif;color:var(--swatch-325050);max-width:790px}
+section{border-top:1px solid var(--line);margin-top:28px;padding:35px 0 12px;scroll-margin-top:8px}
+p{max-width:79ch}
+.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(18px,4vw,64px);align-items:center}
+.demo{background:var(--swatch-e7f0ec);padding:clamp(15px,3vw,35px);border-radius:10px}
+.demo svg{display:block;width:100%;max-height:325px}
+.controls{font-weight:600}
+.controls input{width:100%;margin:10px 0 18px}
+.ledger{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:1rem}
+.ledger output,td{font-variant-numeric:tabular-nums}
+.ledger output{font-weight:700}
+.first{color:var(--teal)}
+.second{color:var(--orange)}
+.note{color:var(--muted);font-size:.92rem}
+.formula{font:1.09rem/1.6 ui-monospace,monospace;border-left:3px solid var(--teal);background:var(--swatch-e8f1ec);padding:15px 20px;overflow-wrap:anywhere}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+td,th{padding:12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.72rem;letter-spacing:.075em}
+td:first-child,th:first-child{text-align:left;padding-left:2px}
+td:last-child{font-weight:700;color:var(--teal)}
+details{margin:16px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:28px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}body{font-size:16px}header{padding:30px 0 10px}nav{font-size:.82rem}td,th{padding:10px 8px}h1{font-size:2.7rem}.lead{font-size:1.24rem}.demo svg{max-height:240px}.formula{font-size:.97rem;padding:12px}section{padding-top:26px}.ledger{font-size:.92rem}}
+</style><style>:root{--swatch-102e32:#102e32;--swatch-006453:#006453;--swatch-a74319:#a74319;--swatch-cdd9d5:#cdd9d5;--swatch-faf9f4:#faf9f4;--swatch-466366:#466366;--swatch-dfeee8:#dfeee8;--swatch-c9521f:#c9521f;--swatch-325050:#325050;--swatch-e7f0ec:#e7f0ec;--swatch-e8f1ec:#e8f1ec;--swatch-365959:#365959;--swatch-829c95:#829c95}:root[data-scheme=dark]{color-scheme:dark;--swatch-102e32:#e8ecf0;--swatch-006453:#e8ecf0;--swatch-a74319:#eca283;--swatch-cdd9d5:#46525f;--swatch-faf9f4:#1a1f26;--swatch-466366:#b9c5ce;--swatch-dfeee8:#232e36;--swatch-c9521f:#eca383;--swatch-325050:#a7c8c8;--swatch-e7f0ec:#232e36;--swatch-e8f1ec:#232e36;--swatch-365959:#a6c9c9;--swatch-829c95:#b9c5ce}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head><body><main>
+
+<header><div class="eyebrow">Domain Representation Algebra &nbsp; / &nbsp; Richard Cross &nbsp; / &nbsp; Research edition</div>
+<h1>What can a boundary see?</h1>
+<p class="lead">Two different interiors can give exactly the same reading. Change one measurement and the difference becomes visible. Change the arithmetic and it can disappear again.</p></header>
+<div class="grid demo" id="bridge">
+<div><svg viewBox="0 0 380 312" role="img" aria-labelledby="diagram">
+<title id="diagram">Six alternating face values with zero at every midpoint junction</title>
+<path d="M190 32 L298 94 L298 218 L190 280 L82 218 L82 94 Z" fill="none" stroke="var(--swatch-829c95)" stroke-width="2"/>
+<g id="nodes" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"></g>
+<text x="190" y="144" text-anchor="middle" font-size="13" fill="var(--swatch-365959)">Junction sums</text>
+<text x="190" y="179" text-anchor="middle" font-size="28" fill="var(--swatch-102e32)">all zero</text></svg>
+<p class="note">Large circles show face values. Small circles show adjacent sums. The display rounds the face values.</p></div>
+<div><small>Try the exact six-face example</small><h2>Reverse the interior</h2>
+<p>Slide the amplitude through zero. Each face cancels its neighbour. The energy detects activity. A signed edge reading tells the two directions apart.</p>
+<div class="controls"><label for="amplitude">Amplitude <output id="aval">1.00</output></label>
+<button id="reverse" type="button">Reverse sign</button>
+<input type="range" id="amplitude" min="-1" max="1" step=".01" value="1"></div>
+<div class="ledger"><span>Largest junction sum</span><output>0</output>
+<span>Extra edge energy</span><output id="energy">0.3333</output>
+<span>Signed channel</span><output class="first" id="signed">+1.00</output></div>
+<noscript>The opposite amplitude has the same energy and signed reading −1.</noscript></div></div>
+<section id="memory"><small>01 &nbsp; / &nbsp; Synthetic substrate</small>
+<h2>Can the observer build a better receiver?</h2>
+<p>Six temporary edge sensors give the observer a choice. It learns one combination from the part of their response the old receivers miss. On fresh histories, the first eight readings must predict the next 24 ticks of an independent face measurement.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Temporal receiver results"><table><thead><tr>
+<th>Trial</th><th>Selected</th><th>Slow clock</th><th>Old error</th><th>One edge</th><th>Learned error</th></tr></thead><tbody><tr><td>Hidden state · σ 0.001</td><td>12/12</td><td>37.94</td><td>66.648%</td><td>0.292%</td><td>0.230%</td></tr>
+<tr><td>Hidden state · σ 0.01</td><td>12/12</td><td>36.55</td><td>66.674%</td><td>2.906%</td><td>2.304%</td></tr>
+<tr><td>No hidden state · σ 0.001</td><td>0/12</td><td>—</td><td>0.241%</td><td>0.239%</td><td>0.241%</td></tr>
+<tr><td>Same clock · σ 0.001</td><td>0/12</td><td>—</td><td>57.021%</td><td>0.282%</td><td>57.021%</td></tr>
+<tr><td>Sensor memory · σ 0.001</td><td>12/12</td><td>37.97</td><td>0.235%</td><td>0.295%</td><td>0.295%</td></tr></tbody></table></div>
+<p class="note">Medians across 12 seeds per row. Error is relative RMS over 96 unseen releases per seed. The clock column appears only when three decay times were resolved. “Selected” counts installations, including false alarms.</p>
+<p>At low noise the observer passed all primary criteria on <b>12 of 12</b> seeds. One ordinary local edge already reveals much of the state. The learned combination mainly improves noise performance. The six temporary pickups cost more than that simple alternative.</p>
+<h3>Two ways the clock test failed</h3>
+<p>A hidden state with the same decay time as a visible one added no clock. A slow sensor added a clock of its own. We then reversed the pickup polarity and compared spatial relationships across histories on fresh seeds.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Polarity follow-up results"><table><thead><tr>
+<th>Follow-up</th><th>Selected</th><th>Clocks</th><th>Old error</th><th>New error</th><th>Improved</th></tr></thead><tbody><tr><td>Hidden state</td><td>12/12</td><td>3</td><td>69.585%</td><td>0.223%</td><td>12/12</td></tr>
+<tr><td>No hidden state</td><td>0/12</td><td>2</td><td>0.258%</td><td>0.258%</td><td>0/12</td></tr>
+<tr><td>Same clock</td><td>12/12</td><td>2</td><td>61.014%</td><td>0.231%</td><td>12/12</td></tr>
+<tr><td>Even sensor</td><td>0/12</td><td>2</td><td>0.227%</td><td>0.227%</td><td>0/12</td></tr>
+<tr><td>Odd sensor</td><td>12/12</td><td>3</td><td>0.227%</td><td>0.288%</td><td>0/12</td></tr>
+<tr><td>Locked histories</td><td>0/12</td><td>2</td><td>0.188%</td><td>0.188%</td><td>0/12</td></tr></tbody></table></div>
+<p class="note">Improved means below 10% error and less than half the old error. This descriptive check uses a separate witness. Reversal requires the same state on both readings.</p>
+<p>When the two clocks coincide, independent preparations can still reveal a third state. Lock those preparations together and it disappears from this test. An upstream disturbance that reverses with the signal still fools selection. Its predictions fail the independent check.</p></section>
+<section><small>02 &nbsp; / &nbsp; Exact six-cycle</small><h2>Which relationships survive a change of representation?</h2>
+<p>Assume a single signed channel transforms by a fixed real multiplier under a step around the ring. Two readings, +1 then −1, fix the alternating row. It obeys the shift law, the corresponding polynomial laws and later iterates. In ordinary real arithmetic it raises the rank from five to six.</p>
+<div class="formula">ΦS = diag(S, −1)Φ<br>h = (1, −1, 1, −1, 1, −1)</div>
+<p>In integer units, that row reads six on its own alternating pattern. Six vanishes modulo 2 and 3. A single marked face still distinguishes the missing direction there.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Ranks by arithmetic"><table><thead><tr><th>Arithmetic</th><th>Pair sums</th><th>+ Signed row</th><th>+ One face</th></tr></thead><tbody><tr><td>Real</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><td>Mod 2</td><td>5</td><td>5</td><td>6</td></tr>
+<tr><td>Mod 3</td><td>5</td><td>5</td><td>6</td></tr>
+<tr><td>Mod 5</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><td>Mod 7</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><td>Mod 11</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><td>Mod 13</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><td>Mod 17</td><td>5</td><td>6</td><td>6</td></tr></tbody></table></div>
+<p class="note">The last two columns are alternatives. The real-valued display above uses unit normalization. The finite-field calculation uses integers without division. These primes come from six faces.</p></section>
+<section id="transport"><small>03 &nbsp; / &nbsp; TVA v0.20 · Conditional arithmetic test</small>
+<h2>Can the auxiliary Prym pair carry the surface?</h2>
+<p class="formula">Scope correction · This calculation tests the v0.20 pair alone. The later C1–C15 Jacobian work gives a different marked candidate with a conditional matrix ±M.</p>
+<p>The earlier comparison counted broad types of eigenvalues. Here we ask whether even one source and target eigenvalue could become equal after raising both to a common power. The source has four dimensions. The full target has six.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Local transport bounds"><table><thead><tr>
+<th>Prime</th><th>Ratio orders</th><th>Map space dimension</th><th>Maximum rank</th></tr></thead><tbody><tr><td>7</td><td>None</td><td>0</td><td>0 / 4</td></tr>
+<tr><td>11</td><td>None</td><td>0</td><td>0 / 4</td></tr>
+<tr><td>13</td><td>1, 2</td><td>4</td><td>2 / 4</td></tr>
+<tr><td>17</td><td>None</td><td>0</td><td>0 / 4</td></tr></tbody></table></div>
+<p>At 13 the two possible directions land entirely in the two scalar classes. None reaches the tensor block. At the other three primes even a rank-one map fails. These are exact statements about the tested matrices. The geometric conclusion depends on identifying those matrices with the intended cohomology.</p>
+<details><summary>What did a successful recovery look like?</summary>
+<p>On a deliberately conjugate example the unmarked map space had dimension 4. Identifying the image of a single vector whose orbit spans the source fixed one rank-four map. It passed iterations 4 through 12. This test reuses the known actions. It gives no geometric correspondence for the proposed pair.</p></details>
+</section>
+<section id="replay"><small>04 &nbsp; / &nbsp; Independent review</small></section>
+</main>
+<script>
+const byId=id=>document.getElementById(id), input=byId('amplitude');
+function draw(){
+ const a=Number(input.value);
+ byId('aval').textContent=a.toFixed(2);
+ byId('signed').textContent=(a>0?'+':'')+a.toFixed(2);
+ byId('energy').textContent=(a*a/3).toFixed(4);
+ const points=[[190,32],[298,94],[298,218],[190,280],[82,218],[82,94]];
+ let s='';
+ points.forEach(([x,y],i)=>{
+  const v=(i%2?-1:1)*a/Math.sqrt(6),[xx,yy]=points[(i+1)%6],X=(x+xx)/2,Y=(y+yy)/2;
+  const color=v>0?'#006453':v<0?'#a74319':'#476367';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="28" fill="'+color+'"/><text x="'+x+'" y="'+(y+5)+'" fill="white">'+(v>0?'+':'')+v.toFixed(3)+'</text>';
+  s+='<circle cx="'+X+'" cy="'+Y+'" r="12" fill="#fff" stroke="var(--swatch-829c95)"/><text x="'+X+'" y="'+(Y+5)+'" fill="var(--swatch-102e32)">0</text>';
+ });
+ byId('nodes').innerHTML=s;
+}
+byId('reverse').onclick=()=>{input.value=-Number(input.value);draw()};
+input.oninput=draw;draw();
+</script></body></html>

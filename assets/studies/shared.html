@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VisiLang · One checked order</title>
+<style>
+:root{--paper:var(--swatch-f5f3ed);--card:var(--swatch-fffef9);--ink:var(--swatch-1c2a26);--body:var(--swatch-122f2c);--quiet:var(--swatch-55615d);--teal:var(--swatch-11685e);--rust:var(--swatch-b34826);--edge:var(--swatch-d7d9ce);
+  --tint:var(--swatch-e7f3ed);--grid:var(--swatch-e4e6dc);--line:1px solid var(--edge);--serif:Georgia,serif;--type:Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);font:15px/1.5 "Segoe UI",sans-serif;color:var(--ink)}
+.wrap{width:min(94%,1660px);margin:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2,.brand{font:normal 27px/1.13 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(36px,3.65vw,56px);letter-spacing:-.05em}
+h1 em{color:var(--rust)}
+p,small,nav,footer{color:var(--quiet)}
+code{font:13px var(--type);overflow-wrap:anywhere}
+button,textarea{color:inherit;background:var(--card);border:var(--line);border-radius:7px;font:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;gap:7px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled),button[aria-pressed=true]{color:var(--teal);background:var(--tint);border-color:var(--teal)}
+button:disabled{color:var(--swatch-737974);background:transparent;cursor:default}
+button.primary,.segment button[aria-pressed=true]{background:var(--teal);color:var(--swatch-ffffff)}
+button.dark{background:var(--swatch-183934);color:var(--swatch-ffffff)}
+button.primary:hover:not(:disabled),button.dark:hover:not(:disabled){background:var(--swatch-204f47);color:var(--swatch-ffffff)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px;z-index:1}
+a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bar,.brand,nav,.intro,.toolbar,.tools,.segment,.key,.key span,.line,footer{display:flex;align-items:center;gap:12px}
+header{border-top:4px solid var(--rust);border-bottom:var(--line)}
+.bar{height:66px;gap:clamp(22px,4vw,58px)}
+.brand{font-weight:bold;letter-spacing:-.055em;font-size:29px;gap:6px}
+nav{gap:28px;font-weight:550;font-size:14px}
+nav strong{color:var(--teal)}
+#review,.hint,footer span{margin-left:auto}
+#counter:empty{display:none}
+.intro{gap:18px;flex-wrap:wrap;padding:22px 0 5px}
+.stamp,.kicker{font:600 12px/1.3 var(--type);text-transform:uppercase;letter-spacing:.09em;color:var(--rust)}
+.stamp{border:var(--line);color:var(--quiet);padding:6px 10px;border-radius:4px;margin-top:6px}
+.lead{font-size:clamp(15px,1.25vw,18px)}
+
+
+button[aria-pressed=true]:hover,.segment button[aria-pressed=true]{color:var(--swatch-ffffff);background:var(--teal)}
+.toolbar,.line,footer{justify-content:space-between;flex-wrap:wrap}
+.toolbar{margin:20px 0 18px}
+.segment{gap:2px;padding:3px;background:var(--card);border:var(--line);border-radius:9px}
+.segment button{padding:6px 12px;border:0;border-radius:5px}
+.tools{gap:7px;flex-wrap:wrap}
+.tools i{width:14px;height:14px;display:inline-block;border:2px solid;border-radius:50%}
+#mono i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+#sheet{--col:2;--face:var(--card);--wire:var(--teal);--int:var(--rust);--action:var(--body);--label:var(--ink)}
+#sheet.mono{--wire:var(--ink);--int:var(--ink);--action:var(--ink)}
+.pair{display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));gap:16px}
+.pair+.pair{margin-top:16px}
+@media(min-width:1111px){
+  body.triple .wrap{width:min(96%,2100px)}
+  .triple #sheet:not(.stacked){--col:3}
+  /* Keep the three SVG viewports equal even when a grid track would round up. */
+  .triple #sheet:not(.stacked) .pair{gap:12px;width:round(down,100%,3px);margin-inline:auto}
+  .triple #sheet:not(.stacked) .drawing{padding-inline:3px}
+  .triple .explanation{grid-template-columns:repeat(3,1fr)}
+}
+figure{margin:0;min-width:0;background:var(--face);border-radius:12px;border:var(--line);box-shadow:0 2px 4px #34230506;overflow:hidden}
+figcaption{display:flex;padding:13px 18px;gap:11px;align-items:center;border-bottom:var(--line);font-size:15px;font-weight:600}
+figcaption b{font:600 16px var(--type);color:var(--teal)}
+figcaption small{margin-left:auto;font:12px var(--type);letter-spacing:.065em;text-transform:uppercase}
+.plain{--face:var(--swatch-fcfcf7)}
+.plain .drawing{background:radial-gradient(var(--grid) .8px,transparent .95px) center/16px 16px}
+.plate{display:block;width:100%;height:auto}
+.drawing{padding:8px 10px}
+.operation,.input,.tag,.wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.operation{color:var(--action);stroke:currentColor;stroke-width:8}
+.wire{color:var(--wire);stroke:currentColor;stroke-width:2.8}
+.wire .integer{color:var(--int);stroke:currentColor}
+.wire .dash{stroke-dasharray:6 7;stroke-linecap:butt}
+.tap{fill:var(--face)}
+.break{stroke:var(--quiet);stroke-width:2.5}
+.input,.tag{stroke:var(--wire);stroke-width:6}
+.input rect,.tag rect{stroke:var(--int);fill:var(--int)}
+.input circle,.tag circle{fill:var(--wire)}
+.hollow :is(.input,.tag) :is(circle,rect){fill:none}
+.input path{stroke:var(--action)}
+.tag path{stroke-width:4.5}
+.plate text{font:600 18px "Segoe UI",sans-serif;fill:var(--label);stroke:none;text-anchor:middle}
+.plate .roles text{font:600 20px var(--type);fill:var(--int)}
+.plate .roles text.order{fill:var(--wire)}
+.plate .tag .roles text{font-size:26px}
+@media(min-width:1111px) and (max-width:1740px){
+  .triple #sheet:not(.stacked) .name{font-size:19px;letter-spacing:-.35px}
+  .triple #sheet:not(.stacked) .roles text{font-size:23px}
+  .triple #sheet:not(.stacked) .tag .roles text{font-size:29px}
+}
+.trace .dim,.trace .leadWire,.trace .integer,.trace .break{opacity:.22}
+.trace .tap{fill:var(--wire);stroke-width:4}
+.trace .lineage{stroke-width:4}
+#sheet.stacked{--col:1;max-width:1140px;margin:auto}
+#sheet.stacked .pair{gap:16px}
+.explanation{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.explanation p{padding:0 14px;max-width:80ch}
+.explanation b{color:var(--ink);font-weight:600}
+#context{font:14px var(--type);color:var(--quiet);margin-left:auto;align-self:center}
+details{margin:22px 0 0;border-top:var(--line);padding:16px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:600;width:fit-content}
+details p{margin-top:8px;max-width:92ch}
+footer{border-top:var(--line);margin:8px 0 22px;padding-top:16px;font-size:14px}
+dialog{width:min(94vw,515px);background:var(--card);color:var(--ink);padding:24px;border:var(--line);border-radius:12px}
+dialog::backdrop{background:#132e2a80}
+dialog .line{margin-bottom:16px}
+dialog p{margin-top:12px;font-size:14px}
+dialog .tools{margin-top:18px}
+textarea{display:block;width:100%;margin-top:12px;padding:10px;resize:vertical}
+@media(max-width:1200px){
+  .toolbar{gap:8px}.tools button,.segment button{padding-inline:9px}
+  .drawing{padding-inline:4px}.pair{gap:10px}
+}
+@media(max-width:1110px){
+  #sheet{--col:1;max-width:900px;margin:auto}
+  #layout{display:none}
+  nav{gap:16px} .controls{gap:8px}
+  .explanation{grid-template-columns:1fr;gap:6px}
+  .explanation p{padding:0}
+  figcaption{padding:10px 15px}
+}
+@media(max-width:840px){
+  nav,.stamp{display:none}.bar{height:58px}.brand{font-size:25px}
+  .intro{padding-top:16px;gap:6px}#context{font-size:13px}
+  .tools button,.segment button{font-size:12px;padding-inline:8px}
+  .toolbar{margin:14px 0}.tools button{padding-block:7px}
+  figcaption{font-size:14px}figcaption small{font-size:11px}
+}
+@media(max-width:610px){
+  .wrap{width:94%}#context{margin-left:0}
+  .controls{gap:6px}
+  .drawing{padding:4px}
+  .toolbar{gap:6px}
+  .lead,.explanation,details{font-size:14px}
+  .pair,.pair+.pair{gap:10px}
+  .pair+.pair{margin-top:10px}
+  figcaption{padding:10px;gap:6px;font-size:13px}
+  #review{padding:7px 9px}
+  .bar{gap:4px}.brand svg{width:28px}
+}
+@media(max-width:370px){
+  .tools i,.tools svg,#review svg{display:none}
+  figcaption small{font-size:10px;letter-spacing:0}
+  figcaption{font-size:12px}
+}
+.switch{font:600 14px "Segoe UI",sans-serif;color:var(--teal);padding:4px 0}
+#branches{gap:2px}
+#branches button{min-width:32px;padding-inline:9px}
+#sheet .muted{opacity:.19}
+#sheet .trunk{fill:var(--wire);stroke:none}
+@media(max-width:610px){
+  .switch{font-size:13px}.intro{column-gap:14px}
+  .intro #context{flex-basis:100%}
+  #branches button{min-width:25px;padding-inline:6px}
+}
+/* Study 09 keeps the seven actions fixed as the verified input changes. */
+.checking #sheet{--idle:var(--swatch-848f89);--stop:var(--swatch-a83a25)}
+.checking #sheet.mono{--idle:var(--swatch-888888);--stop:var(--ink)}
+.checking .drawing{padding-block:12px}
+.checking .plain .drawing{padding-block:5px}
+.checking .segment button{min-height:31px}
+.checking .named figcaption{min-height:61px;flex-wrap:wrap;gap:7px 13px;padding:10px 16px}
+.checking .trial b{white-space:nowrap}
+.checking .named .blocked figcaption strong{color:var(--stop)}
+.checking .named .ready figcaption strong{color:var(--wire)}
+.checking .named figcaption strong{font-weight:650;font-size:16px}
+.proposals{display:flex;gap:10px;align-items:center;margin-left:auto;font:600 15px var(--type)}
+.proposals .segment{border-radius:7px;padding:2px}
+.proposals button{padding:4px 11px;font:600 14px var(--type);min-width:34px}
+.checking .verdict{stroke-width:5}
+.blocked .verdict{stroke:var(--stop)}
+.blocked .consumer .operation,.idle{color:var(--idle);stroke:currentColor}
+.blocked .consumer .name{fill:var(--swatch-58605c)}
+.idle .outline{opacity:.57;stroke-width:2.3}
+.idle .absent{fill:var(--face);stroke-width:3.25}
+.idle .cut{stroke:var(--action);stroke-width:3.6}
+.reading{border-top:var(--line);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;font-size:14px}
+.reading .count{font-weight:600;color:var(--wire)}
+.blocked .count{color:var(--stop)}
+.reading .formula{font:600 15px var(--type);color:var(--ink)}
+.trial output{display:block;padding:11px 16px;border-top:var(--line);background:var(--tint);color:var(--body);font-size:14px}
+.ready .consumer[role=button]{cursor:pointer;outline:none}
+.ready .consumer:is(:hover,:focus-visible,[aria-pressed=true]) .operation{color:var(--wire)}
+.ready .consumer:is(:hover,:focus-visible,[aria-pressed=true]) .name{fill:var(--wire);text-decoration:underline}
+.ready .consumer:focus-visible .action{outline:3px solid var(--wire);outline-offset:6px}
+#trialNotes p{max-width:96ch}
+@media(max-width:610px){
+  .checking .named figcaption{padding:8px 10px;gap:4px 7px}
+  .checking .named figcaption strong{font-size:14px}
+  .proposals{gap:5px}.proposals button{padding:3px;min-width:26px}
+  .reading{padding:10px;font-size:13px}.reading .formula{font-size:13px}
+  .checking .intro{padding-top:12px}
+}
+/* Study 10. The return mark stays next to Verify, off the transport wire. */
+.returns .named figcaption{min-height:47px}
+.returns .proposal{margin-left:auto;font:600 16px var(--type)}
+.returns .lead{max-width:92ch}
+.returns .reading{font-size:14px}
+.returns .count{white-space:nowrap}
+.returns .trial .drawing{padding-block:8px}
+.returns .plain .drawing{padding-block:4px}
+.returns .trial{--result:var(--wire)}
+.returns .trial.blocked{--result:var(--stop)}
+.returnMark{color:var(--result);stroke:currentColor;fill:none;stroke-width:5.2;stroke-linejoin:round;stroke-linecap:round}
+.returnMark .origin{fill:currentColor;stroke:none}
+.timing{border-top:1px solid var(--grid);background:var(--face);padding:6px 10px}
+.timing svg{display:block;width:100%;max-height:110px;color:var(--result);margin:auto}
+.timing .tick{stroke:var(--edge);stroke-width:1.2;stroke-dasharray:2 3}
+.timing .signal{fill:none;stroke:currentColor;stroke-width:2.7;stroke-linejoin:round;stroke-linecap:round}
+.timing .sample{fill:var(--face);stroke:currentColor;stroke-width:2}
+.timing .hit{fill:currentColor}
+.timing text{font:14px var(--type);fill:var(--quiet);text-anchor:middle}
+.timing text.high{fill:currentColor;font-weight:bold}
+.returns #returnNotes b{display:block;margin-bottom:3px}
+.returns #returnNotes details p{max-width:94ch}
+@media(min-width:1111px) and (max-width:1400px){
+  .returns .reading{padding-inline:10px;font-size:13px}
+  .returns .reading .formula{font-size:13px}
+  .returns .named figcaption{padding-inline:11px;gap:8px}
+  .returns .named figcaption strong{font-size:15px}
+}
+@media(max-width:610px){
+  .returns .proposal{font-size:14px}
+  .returns .timing{padding:4px}
+  .returns .named figcaption{min-height:42px}
+  .returns .controls{flex-wrap:wrap}
+}
+.diamonds .pairDraw{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.diamonds .pairDraw+.pairDraw{border-top:1px solid var(--grid)}
+.diamonds .pairDraw b{font:600 12px var(--type);padding-inline:6px;color:var(--quiet);writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase;letter-spacing:.07em}
+.diamonds .detail{display:grid;grid-template-columns:1fr 1fr}
+.diamonds .detail .pairDraw{display:block;min-width:0;padding-block:6px;text-align:center}
+.diamonds .detail .pairDraw+.pairDraw{border-top:0;border-left:1px solid var(--grid)}
+.diamonds .plain .pairDraw b,.diamonds .detail b{writing-mode:horizontal-tb;transform:none}
+.diamonds .sentences .pairDraw b{width:24px}
+.diamonds .detail svg{max-width:200px;margin:auto}
+.diamonds .returnMark.inside{stroke-width:4.4}
+.diamonds .plain .drawing,.diamonds .named .drawing{padding-block:1px}
+</style>
+<style>:root{--swatch-f5f3ed:#f5f3ed;--swatch-fffef9:#fffef9;--swatch-1c2a26:#1c2a26;--swatch-122f2c:#122f2c;--swatch-55615d:#55615d;--swatch-11685e:#11685e;--swatch-b34826:#b34826;--swatch-d7d9ce:#d7d9ce;--swatch-e7f3ed:#e7f3ed;--swatch-e4e6dc:#e4e6dc;--swatch-737974:#737974;--swatch-ffffff:#fff;--swatch-183934:#183934;--swatch-204f47:#204f47;--swatch-fcfcf7:#fcfcf7;--swatch-848f89:#848f89;--swatch-a83a25:#a83a25;--swatch-888888:#888;--swatch-58605c:#58605c}:root[data-scheme=dark]{color-scheme:dark;--swatch-f5f3ed:#232e36;--swatch-fffef9:#1a1f26;--swatch-1c2a26:#e8ecf0;--swatch-122f2c:#e8ecf0;--swatch-55615d:#b9c5ce;--swatch-11685e:#84ebdf;--swatch-b34826:#e6a089;--swatch-d7d9ce:#46525f;--swatch-e7f3ed:#232e36;--swatch-e4e6dc:#232e36;--swatch-737974:#b9c5ce;--swatch-ffffff:#1a1f26;--swatch-183934:#e8ecf0;--swatch-204f47:#e8ecf0;--swatch-fcfcf7:#1a1f26;--swatch-848f89:#b9c5ce;--swatch-a83a25:#e5998a;--swatch-888888:#b9c5ce;--swatch-58605c:#b9c5ce}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script></head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="lab-name">VisiLang · Visual grammar</span>
+    
+    <button id="review" class="dark">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1Zm10-10 4 4M14 20h7"/></svg>
+      Reading notes<span id="counter"></span>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="intro">
+    <h1>Sharing <em>the wire</em></h1><span class="stamp">Study 06 &nbsp;·&nbsp; Draft</span>
+    <a class="switch" id="switchStudy" href="#parallel">07 · Compare C and D →</a>
+    <a class="switch" id="doubleStudy" href="#double">08 · Compare C, D and E →</a>
+    <a class="switch" id="verifyStudy" href="#verify" hidden>09 · Check E →</a>
+    <a class="switch" id="returnStudy" href="#returns" hidden>10 · Compare three orders →</a>
+    <a class="switch" id="diamondStudy" href="#diamonds" hidden>11 · Inside or beside →</a>
+    <span id="context">N = 15 &nbsp; a = 2 &nbsp; r = 4 &nbsp; n = 4</span>
+  </div>
+  <p class="lead">Compare the same seven operations. Move the tag above or below the wire in C.</p>
+  <div class="toolbar">
+    <div class="controls">
+      <div class="segment" id="views" role="group" aria-label="Captions">
+        <button id="both">Both</button><button id="plain">Glyphs only</button><button id="named">Labelled</button>
+      </div>
+      <div class="segment" id="marks" role="group" aria-label="Mark beside the diamond" hidden>
+        <button id="loops">Loops</button><button id="pulses">Pulses</button><button id="none">No mark</button>
+      </div>
+      <div class="segment" id="branches" role="group" aria-label="Trace a branch" hidden>
+        <button data-pick="0">All</button>
+        <button data-pick="1">1</button><button data-pick="2">2</button>
+        <button data-pick="3">3</button><button data-pick="4">4</button>
+      </div>
+      <div class="segment" id="placement" role="group" aria-label="Wire tag position in C">
+        <button id="lower"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20m-10 0v6"/><rect x="8" y="12" width="8" height="8"/></svg>Subscript</button>
+        <button id="upper"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20m-10 0v-6"/><rect x="8" y="4" width="8" height="8"/></svg>Superscript</button>
+      </div>
+    </div>
+    <div class="tools">
+      <button id="zoomCheck" hidden>Close-up</button>
+      <button id="timing" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h4V7h5v10h5V7h5"/></svg>Timing</button>
+      <button id="shuffle" hidden>Shuffle</button>
+      <button id="resetOrder" hidden>Reset order</button>
+      <button id="swap" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>Swap sides</button>
+      <button id="outline" hidden>Wire outline</button>
+      <button id="resetPair" hidden>Reset pair</button>
+      <button id="trace"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4m6 0h4m6 0h2"/><circle cx="8" cy="12" r="3"/><circle cx="18" cy="12" r="3"/></svg>Trace</button>
+      <button id="hollow"><i></i>Hollow</button>
+      <button id="mono"><i></i>Mono</button>
+      <button id="layout"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 3 21m0-6v6h6m5-11 7-7m-6 0h6v6"/></svg>Enlarge</button>
+    </div>
+  </div>
+  <div id="sheet" role="group" aria-label="Wire comparisons">
+    <div class="pair plain" id="unlabelled"></div>
+    <div class="pair named" id="labelled"></div>
+  </div>
+  <div id="meaning" class="explanation">
+    <p><b>B · Repeated arguments.</b> The marks above Verify show the proposed order with its modulus and base. The next four glyphs repeat those inputs after the check.</p>
+    <p><b>C · One shared tag.</b> After Verify, the tag supplies N, a and r to all four taps. The integer fork starts a separate solid wire.</p>
+  </div>
+  <details id="key">
+    <summary>Where do state, routes and parallel work fit?</summary>
+    <p>The Semantica proposal uses a subscript for a state or index and a superscript for a logical route. Here, <i>r</i> means the order. Moving the tag tests legibility. It leaves the typed arguments unchanged.</p>
+    <p>Study 02 tried doubled strands for parallel work and a braid for coupled channels. Four operations can share one checked order without implying a schedule. The two short bars separate the integer example.</p>
+    <p>Choose <strong>Trace</strong> to isolate the four uses. Their inputs come from a successful check. The last fork takes a separate integer even when its value equals the order.</p>
+  </details>
+  <div id="parallelMeaning" hidden>
+    <div class="explanation">
+      <p><b>C · One shared wire.</b> The four taps read the same checked order. Their positions leave the timing open.</p>
+      <p><b>D · Four parallel branches.</b> After Verify, each branch can use N, a and r independently. Each produces its own result.</p>
+      <p id="doubleMeaning" hidden><b>E · One parallel group.</b> The second strand marks the group. Count the four taps to see how many operations share the inputs.</p>
+    </div>
+    <details>
+      <summary>How to follow one branch</summary>
+      <p>Turn on <strong>Trace</strong> and select a number. Read the taps from left to right after the tag. Match them to D from top to bottom. The other operations fade in every view.</p>
+      <p>The tag belongs to the outgoing wire after a successful check. The fork on the separate solid wire takes a plain integer. It stays outside the split.</p>
+      <p>The parallel readings propose independent work. The compiler checks dependencies and the runtime decides when operations run.</p>
+    </details>
+  </div>
+  <div id="trialNotes" hidden>
+    <div class="explanation">
+      <p><b>Read the wire.</b> A tick releases the checked N, a and r to four taps. A cross ends the wire. Slashes mark the four inputs that are missing.</p>
+      <p><b>Try another order.</b> Find order gives 4. Change <i>r</i> in either panel to test a different proposal. Select any available operation to inspect its inputs.</p>
+    </div>
+    <details>
+      <summary>Why can a return to 1 still fail?</summary>
+      <p>For N = 15 and a = 2, the first four powers leave remainders 2, 4, 8 and 1. The eighth power also returns to 1, but 4 got there first. Only the first return certifies the order.</p>
+      <p>The four readers share a successful check. A failed recheck removes the tag and all four inputs. The optional outline shows where the group sits. The separate solid wire always carries n = 4 to Factor integer.</p>
+      <p>This study checks three proposed orders locally. Selecting a glyph shows its inputs. No compiler or parallel execution is involved.</p>
+    </details>
+  </div>
+  <div id="returnNotes" hidden>
+    <div class="explanation" id="reasons"></div>
+    <details>
+      <summary>How to read the return marks</summary>
+      <p id="placementNote" hidden>Compare the loop beside the original bar with the loop replacing that bar inside the same diamond. Choose Close-up for a larger pair. The timing trace applies to both.</p>
+      <p id="markNote">Look just to the right of Verify order. A gap in the loop means the cycle is incomplete. Closed loops count returns to 1. Switch to <strong>Pulses</strong> to count them as rising edges, or <strong>No mark</strong> to see the original check alone.</p>
+      <p><strong>Timing</strong> shows one sample per power of 2. A high sample means the remainder is 1 modulo 15. Each trace ends at the proposed step. Only a first return at that step releases the shared input.</p>
+      <p>The four slashed taps lack a checked input. Factor integer still has its own wire. Select an available operation in the labelled row to inspect its inputs.</p>
+    </details>
+  </div>
+  
+</main>
+<dialog id="notes" aria-labelledby="notesTitle">
+  <div class="line"><h2 id="notesTitle">Reading notes</h2><button id="close">Close</button></div>
+  <label for="note">Where did you pause or read a connection differently?</label>
+  <textarea id="note" rows="5" placeholder="My first reading…"></textarea>
+  <p id="settings"></p>
+  <div class="tools"><button id="record">Add observation</button><button class="primary" id="save">Save local Markdown</button></div>
+  <p id="summary" role="status"></p>
+</dialog>
+<noscript>Enable local JavaScript to see the wire studies.</noscript>
+<script>
+'use strict';
+
+// The artwork uses the 128-unit Study 05 grid. Stems belong to the input row.
+const $=id=>document.getElementById(id);
+const narrow=matchMedia('(max-width:600px)');
+const stacked=matchMedia('(max-width:1110px)');
+const state={
+  view:'both',placement:'lower',parallel:false,double:false,pick:0,
+  mono:false,hollow:false,trace:false,layout:false,
+  verify:false,orders:[4,3],outline:false,
+  returns:false,sequence:[3,4,8],mark:'loops',timing:true,
+  diamonds:false,closeup:false,compareTiming:false
+};
+const fork='<path d="M25 105C25 43 103 43 103 105"/><circle cx="25" cy="105" r="11" fill="currentColor" stroke="none"/><circle cx="103" cy="105" r="11" fill="currentColor" stroke="none"/>';
+const diamond='<path d="M64 45V53M64 53 100 85 64 117 28 85Z M49 85H79"/>';
+const triple=['N','a','r'];
+const words=[
+  {id:'arith.order.mod',name:'Find order',roles:['N','a'],body:'<path d="M64 44v11M81 98l21 20"/><circle cx="64" cy="79" r="24"/><path d="M55 88 72 71m-13 0h13v13" stroke-width="5"/>'},
+  {id:'arith.order.certificate',name:'Verify order',roles:triple,body:diamond},
+  {id:'arith.factor.order',name:'Factor order',roles:triple,uses:true,stem:15,body:fork},
+  {id:'poly.cyclotomic.product',name:'Cyclotomic product',roles:triple,uses:true,stem:16,
+    body:'<path d="M17 60h94M36 60v50H24M92 60v50h12"/>'},
+  {id:'geom.root.unity',name:'Roots of unity',roles:triple,uses:true,stem:13,
+    body:'<circle cx="64" cy="85" r="29" stroke-width="6"/>'+
+      '<path d="M64 56 93 85 64 114 35 85Z" stroke-width="5"/>'+
+      '<g stroke="none" fill="currentColor"><circle cx="64" cy="56" r="8"/><circle cx="93" cy="85" r="8"/><circle cx="64" cy="114" r="8"/><circle cx="35" cy="85" r="8"/></g>'},
+  {id:'time.modular.cycle',name:'Modular cycle',roles:triple,uses:true,stem:11,
+    body:'<path d="M94 77a31 31 0 1 0-4 25M76 71l18 7 7-18M64 71v15l13 8" stroke-width="7"/>'},
+  {id:'arith.factor.integer',name:'Factor integer',roles:['n'],stem:15,body:fork}
+];
+const consumers=words.map((word,i)=>word.uses?i:null).filter(i=>i!==null);
+const wide={top:0,width:880,height:248,wireY:158,x:[60,166,334,440,546,652,808],tagX:250};
+const phone={top:-12,width:558,height:474,wireY:147,x:[146,258,62,168,274,380,510],tagX:354};
+// For the comparison, all panels use the same scale and the same input positions.
+// On a phone the wire wraps once before reaching the branch point.
+const fanWide={...wide,height:462,wireY:270,split:311,level:270,fanEnd:420,actionX:514};
+const fanPhone={...phone,height:706,split:56,level:502,fanEnd:161,actionX:238};
+const branchY=(layout,index)=>layout.level+(index-(consumers.length-1)/2)*108;
+function dimmed(index){
+  return state.parallel&&state.trace&&state.pick&&index+1!==state.pick?' muted':'';
+}
+function roles(letters,y,spacing){
+  return '<g class="roles">'+letters.map((letter,j)=>{
+    const x=spacing*(j-(letters.length-1)/2);
+    return '<text class="'+(letter==='r'?'order':'integerRole')+'" x="'+x+'" y="'+y+'">'+letter+'</text>';
+  }).join('')+'</g>';
+}
+function inputs(letters){
+  return letters.map((letter,j)=>{
+    const x=30*(j-(letters.length-1)/2);
+    return letter==='r'?'<circle cx="'+(x+1)+'" cy="0" r="10"/>':
+      '<rect x="'+(x-9)+'" y="-10" width="18" height="19"/>';
+  }).join('');
+}
+function wordAt(word,x,base,shared,named,reader,branch){
+  const inherited=shared&&word.uses;
+  // Put each parallel action closer to its own tap than to the previous line.
+  const start=base-134+(branch?7:0);
+  let input='',stem='',caption='';
+  if(!inherited){
+    const n=word.roles.length;
+    const d=n===1?'M0 12V20':n===2?'M-15 14v6h30v-6':'M-30 14v6h61v-6';
+    input='<g class="input" transform="translate(64 25)">'+inputs(word.roles)+'<path d="'+d+'"/></g>';
+    if(word.stem)stem='<path d="M64 44v'+word.stem+'"'+(word.stem===11?' stroke-width="7"':'')+'/>';
+    if(named)input+='<g transform="translate(64 0)">'+roles(word.roles,0,30)+'</g>';
+  }
+  if(named){
+    const split=word.name.lastIndexOf(' ');
+    const dx=branch?121:0,dy=branch?-54:38;
+    caption='<text class="name" x="'+dx+'" y="'+(base+dy)+'">'+word.name.slice(0,split)+
+      '<tspan x="'+dx+'" dy="22">'+word.name.slice(split+1)+'</tspan></text>';
+  }
+  return '<g class="word '+(word.uses?'consumer':'dim')+(inherited?' inherited':'')+(reader>=0?dimmed(reader):'')+'" transform="translate('+x+' 0)">'+
+    '<g transform="translate(-54 '+start+') scale(.84375)">'+
+    '<g class="operation">'+stem+'<g class="action">'+word.body+'</g></g>'+input+'</g>'+caption+'</g>';
+}
+// The tag belongs to the outgoing edge. Flipping it preserves the role order.
+function wireTag(x,y,named){
+  const sign=state.placement==='upper'?-1:1;
+  const brace='<path transform="scale(1 '+sign+')" d="M0 0V18M-30 25v-7h60v7"/>';
+  const names=named?roles(triple,sign*75+8,30):'';
+  return '<g class="tag" transform="translate('+x+' '+y+') scale(.68)">'+brace+
+    '<g class="payload" transform="translate(0 '+sign*44+')">'+inputs(triple)+'</g>'+names+'</g>';
+}
+// Two strands mark the scope, one tap per reader. The ends stay apart.
+function doubleWire(start,end,first,second){
+  // Eight dashes per interval. Centre one dash behind each ring so its edges stay clear.
+  const period=(second-first)/8;
+  const phase=period*.25-(first-start-17)%period;
+  return [-6,6].map(offset=>
+    '<path class="lineage" d="M'+start+' 0c7 0 9 '+offset+' 17 '+offset+'"/>'+
+    '<path class="rail dash lineage" style="stroke-dasharray:'+period/2+' '+period/2+'" stroke-dashoffset="'+phase+'" d="M'+(start+17)+' '+offset+'H'+end+'"/>'+
+    '<circle cx="'+end+'" cy="'+offset+'" r="4.5" fill="currentColor" stroke="none"/>'
+  ).join('');
+}
+// Only the three illustrated witnesses for the unit 2 modulo 15 are selectable.
+// Recompute from the proposed input. A rejected check has no prior value to reuse.
+const proposals=[3,4,8];
+function checkOrder(r){
+  if(!proposals.includes(r))throw new RangeError('Unexpected proposed order');
+  const N=15,a=2;
+  let residue=1;
+  const residues=[],returns=[];
+  for(let step=1;step<=r;step++){
+    residue=residue*a%N;
+    residues.push(residue);
+    if(residue===1)returns.push(step);
+  }
+  const first=returns[0]??null;
+  const checked=first===r?{N,a,r}:null;
+  return {r,residue,residues,returns,first,checked,inputs:consumers.map(()=>checked)};
+}
+function checkMark(x,y,ok){
+  const mark=ok?'M-10 0l7 7 14-16':'M-8-8l16 16M-8 8l16-16';
+  return '<path class="verdict" transform="translate('+x+' '+y+')" d="'+mark+'"/>';
+}
+// An optional outline preserves the grouping. It has no source, taps or terminals.
+function absentWire(start,end,y,x){
+  const outline=state.outline&&!state.returns?'<path class="outline dash" d="M'+start+' -6H'+end+'M'+start+' 6H'+end+'"/>':'';
+  return '<g class="idle" transform="translate(0 '+y+')">'+outline+
+    consumers.map(i=>'<g class="socket" transform="translate('+x[i]+' 0)">'+
+      '<circle class="absent" r="9"/><path class="cut" d="M-10 10L10-10"/></g>').join('')+'</g>';
+}
+// The marker counts observed returns. The separate wire check still requires minimality.
+function loopShape(count,inside){
+  const r=inside?(count===2?8.4:13):15;
+  const dot=inside?(count===2?3.1:4.3):5.5;
+  const origin='<circle class="origin" cy="-'+r+'" r="'+dot+'"/>';
+  if(!count)return '<path class="partial" d="M0 -'+r+'A'+r+' '+r+' 0 1 1 -'+r+' 0"/>'+origin;
+  return Array.from({length:count},(_,i)=>{
+    const cx=(i-(count-1)/2)*(inside?23:40);
+    return '<g transform="translate('+cx+' 0)"><circle class="lap" r="'+r+'"/>'+origin+'</g>';
+  }).join('');
+}
+function returnMark(layout,trial,mark=state.mark){
+  if(mark==='none')return '';
+  const count=trial.returns.length;
+  // Anchor at the upper right of Verify. Keep the flat signal off the glyph baseline.
+  const dx=mark==='loops'?(count===2?79:59):(count===2?82:72);
+  const x=layout.x[1]+dx,y=layout.wireY-94;
+  let shape='';
+  if(mark==='loops'){
+    shape=loopShape(count,false);
+  }else{
+    // A compact pulse count, with full step timing available below the sentence.
+    const tops=trial.returns.map((_,i)=>(i-(count-1)/2)*32);
+    const half=count===2?34:24;
+    const d='M-'+half+' 11'+tops.map(cx=>'H'+(cx-8)+'V-12h16V11').join('')+'H'+half;
+    shape='<path class="pulses" d="'+d+'"/>';
+  }
+  return '<g class="returnMark" transform="translate('+x+' '+y+')" aria-hidden="true">'+shape+'</g>';
+}
+function timingStrip(trial,named){
+  const width=56,centre=i=>44+i*width;
+  const height=named?74:49;
+  const columns=Array.from({length:Math.max(...proposals)},(_,i)=>{
+    const x=centre(i);
+    const label=named?'<text class="'+(trial.residues[i]===1?'high':'')+'" x="'+x+'" y="66">'+(i+1)+'</text>':'';
+    return '<path class="tick" d="M'+x+' 4V45"/>'+label;
+  }).join('');
+  let signal='M16 37',dots='';
+  for(const [i,v] of trial.residues.entries()){
+    const x=centre(i),high=v===1,y=high?10:37;
+    signal+='V'+y+'H'+(x+width/2);
+    dots+='<circle class="sample'+(high?' hit':'')+'" cx="'+x+'" cy="'+y+'" r="'+(high?5:3.8)+'"/>';
+  }
+  const desc=named?'Steps 1 to '+trial.r+'. '+(trial.returns.length?'Returns to 1 at '+trial.returns.join(' and ')+'.':'No return to 1.'):'Unlabelled trace';
+  return '<div class="timing"><svg viewBox="0 0 480 '+height+'" role="img" aria-label="'+desc+'">'+columns+
+    '<path class="signal" d="'+signal+'"/>'+dots+'</svg></div>';
+}
+function returnTitle(trial){
+  if(trial.checked)return 'First return';
+  return trial.returns.length?'Second return':'No return yet';
+}
+function visibleOrders(){
+  return state.returns?state.sequence:state.orders;
+}
+function trialCaption(trial,side){
+  if(state.returns)return '<strong>'+returnTitle(trial)+'</strong><span class="proposal">r = '+trial.r+'</span>';
+  const choices=proposals.map(r=>'<button data-side="'+side+'" data-r="'+r+'" aria-pressed="'+(r===trial.r)+'">'+r+'</button>').join('');
+  return '<strong>'+(trial.checked?'Verify passes':'Verify fails')+'</strong>'+
+    '<span class="proposals">r <span class="segment" role="group" aria-label="Proposed order in example '+(side+1)+'">'+choices+'</span></span>';
+}
+function reading(trial){
+  const why=state.returns?(trial.checked?'Pass':'Fail'):
+    trial.checked?'First return':trial.first?'First return at '+trial.first:'No return at '+trial.r;
+  const count=trial.inputs.filter(Boolean).length;
+  return '<div class="reading" aria-live="polite"><span><span class="formula">2<sup>'+trial.r+'</sup> ≡ '+trial.residue+' (mod 15)</span> · '+why+'</span>'+
+    '<span class="count">'+(count?count+' available':consumers.length+' unavailable')+'</span></div>'+
+    '<output hidden></output>';
+}
+function bindTrial(panel,trial){
+  const out=panel.querySelector('output');
+  const actions=[...panel.querySelectorAll('.consumer')];
+  actions.forEach((action,j)=>{
+    const reader=j%consumers.length;
+    const input=trial.inputs[reader],name=words[consumers[reader]].name;
+    action.setAttribute('role','button');
+    action.setAttribute('aria-label',input?'Inspect inputs for '+name:name+' unavailable');
+    action.setAttribute('aria-disabled',String(!input));
+    if(!input)return;
+    // Make the space between thin strokes usable as part of the same button.
+    const hit=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    const bounds=action.getBBox();
+    for(const [attr,value] of Object.entries({x:-52,y:bounds.y-3,width:104,height:bounds.height+6,fill:'transparent'}))
+      hit.setAttribute(attr,value);
+    action.prepend(hit);
+    action.setAttribute('tabindex','0');
+    action.setAttribute('aria-pressed','false');
+    action.onclick=()=>{
+      const close=action.getAttribute('aria-pressed')==='true';
+      for(const other of actions)other.setAttribute('aria-pressed',String(other===action&&!close));
+      out.hidden=close;
+      out.textContent=close?'':name+' reads N = '+input.N+', a = '+input.a+', r = '+input.r+' from Verify order.';
+    };
+    action.onkeydown=e=>{
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        if(!e.repeat)action.onclick();
+      }
+    };
+  });
+}
+// Each branch starts at one shared node and has its own terminal. No implicit join.
+function wireAt(layout,shared,named,parallel,double,trial){
+  const {wireY:y,tagX,x}=layout;
+  const mobile=layout===phone||layout===fanPhone;
+  const start=mobile?82:17, end=mobile?426:708;
+  const last=parallel?layout.level:(mobile?384:y);
+  const [left,right]=mobile?[466,548]:[756,863];
+  const arrow=at=>'<path d="M'+(at-5)+' -9l10 9-10 9" stroke-width="4"/>';
+  const dot=at=>'<circle cx="'+at+'" cy="0" r="6" fill="currentColor" stroke="none"/>';
+  const radius=double?8:6;
+  const tap=(at,j)=>'<g class="port'+(parallel?'':dimmed(j))+'" transform="translate('+at+' 0)"><path d="M0 -19V-'+radius+'"/><circle class="tap" r="'+radius+'"/></g>';
+  const gate=tagX-37;
+  const leadEnd=trial?gate-16:tagX-27;
+  const lead='<g class="leadWire" transform="translate(0 '+y+')"><path class="dash" d="M'+start+' 0H'+leadEnd+'"/>'+
+      dot(start)+arrow((x[0]+x[1])/2)+'</g>';
+  const turn=mobile?'H450q13 0 13 13V213q0 13-13 13H25q-13 0-13 13V'+(last-13)+'q0 13 13 13':'';
+  // In the wrapped layout the double line starts on the continuation row.
+  const splitAt=double?(mobile?27:tagX+32):parallel?layout.split:end;
+  const mark=trial?checkMark(gate,y,!!trial.checked):
+    '<g transform="translate(0 '+y+')">'+arrow(tagX-27)+'</g>';
+  const linkStart=trial?gate+16:tagX-27;
+  const link='<path class="dash lineage" d="M'+linkStart+' '+y+turn+'H'+splitAt+'"/>'+mark;
+  const independent='<g transform="translate(0 '+last+')">'+
+    '<path class="break" d="M'+((end+left)/2-4)+' -14v28m8-28v28"/>'+
+    '<g class="integer"><path d="M'+left+' 0H'+right+'"/>'+dot(left)+dot(right)+'</g></g>';
+  if(trial&&!trial.checked){
+    return '<g class="wire">'+lead+mark+absentWire(splitAt,end,last,x)+independent+'</g>';
+  }
+  let uses;
+  if(parallel){
+    const {split,level,fanEnd,actionX}=layout;
+    uses='<circle class="trunk" cx="'+split+'" cy="'+level+'" r="6"/>'+
+      consumers.map((_,j)=>{
+        const lane=branchY(layout,j);
+        const curve='M'+split+' '+level+'C'+(split+42)+' '+level+' '+(fanEnd-58)+' '+lane+' '+fanEnd+' '+lane;
+        return '<g class="lane'+dimmed(j)+'"><path class="dash lineage" d="'+curve+'H'+end+'"/>'+
+          '<g transform="translate(0 '+lane+')">'+arrow(fanEnd+14)+tap(actionX,j)+dot(end)+'</g></g>';
+      }).join('');
+  }else{
+    uses='<g transform="translate(0 '+last+')">'+(double?doubleWire(splitAt,end,x[consumers[0]],x[consumers[1]]):mobile?arrow(31):'')+
+      consumers.map((i,j)=>tap(x[i],j)).join('')+(double?'':dot(end))+'</g>';
+  }
+  return '<g class="wire">'+lead+link+uses+independent+'</g>'+(shared?wireTag(tagX,y,named):'');
+}
+function showTiming(){return state.diamonds?state.compareTiming:state.timing;}
+function compareChecks(layout,trial,named,phase,title,desc,side){
+  const {top,width,height,x,wireY}=layout;
+  const focus=state.closeup;
+  const windowBox=focus?'106 3 181 222':'0 '+top+' '+width+' '+height;
+  const wire=wireAt(layout,true,named,false,true,trial);
+  const draw=inside=>{
+    const name=inside?'Inside':'Beside';
+    const checkBody=diamond.replace(' M49 85H79','')+
+      '<g class="returnMark inside" transform="translate(64 85)" aria-hidden="true">'+loopShape(trial.returns.length,true)+'</g>';
+    const ink=words.map((word,i)=>{
+      if(focus&&i!==1)return '';
+      const base=layout===phone&&i>=2?384:wireY;
+      const entry=i===1&&inside?{...word,body:checkBody}:word;
+      return wordAt(entry,x[i],base,true,named,consumers.indexOf(i),false);
+    }).join('');
+    const label=named?name:(inside?'B':'A');
+    return '<div class="pairDraw '+(inside?'inner':'outer')+'"><b>'+label+'</b><div class="drawing">'+
+      '<svg class="plate" viewBox="'+windowBox+'" role="'+(named&&!focus?'group':'img')+'" aria-label="'+
+      (named?name+'. '+desc:'Unlabelled example '+label)+'">'+wire+ink+(inside?'':returnMark(layout,trial,'loops'))+'</svg></div></div>';
+  };
+  return '<figure class="double trial '+phase+'"><figcaption><b>E · '+(side+1)+'</b>'+title+'</figcaption>'+
+    '<div class="'+(focus?'detail':'sentences')+'">'+draw(false)+draw(true)+'</div>'+
+    (showTiming()?timingStrip(trial,named):'')+(named?reading(trial):'')+'</figure>';
+}
+function diagram(variant,named,trial=null,side=0){
+  const parallel=variant==='D',double=variant==='E',shared=variant!=='B';
+  const aligned=state.parallel&&!state.layout&&!stacked.matches;
+  const layout=state.diamonds&&state.closeup?wide:narrow.matches?(parallel?fanPhone:phone):((parallel||aligned)?fanWide:wide);
+  const {width,height,x,wireY}=layout;
+  const glyphs=state.diamonds?'':words.map((word,i)=>{
+    const reader=consumers.indexOf(i);
+    const branch=parallel&&reader>=0;
+    let base=wireY;
+    if(branch)base=branchY(layout,reader);
+    else if(parallel&&i===words.length-1)base=layout.level;
+    else if(layout===phone&&i>=2)base=384;
+    return wordAt(word,branch?layout.actionX:x[i],base,shared,named,reader,branch);
+  }).join('');
+  const titles={B:'Arguments on every glyph',C:state.parallel?'Shared wire':'One tag on the wire',D:'Four parallel branches',E:'Double wire'};
+  if(trial){
+    const phase=trial.checked?'ready':'blocked';
+    const title=named?trialCaption(trial,side):'<small>Glyphs only</small>';
+    const mark=state.returns&&!state.diamonds?returnMark(layout,trial):'';
+    const timing=state.returns&&!state.diamonds&&state.timing?timingStrip(trial,named):'';
+    const desc=named?'Proposed order '+trial.r+'. '+(state.returns?returnTitle(trial)+'. ':'')+(trial.checked?'Four available operations.':'Four unavailable operations.')+
+      ' Factor integer is independent.':'Seven unlabelled glyphs';
+    if(state.diamonds)return compareChecks(layout,trial,named,phase,title,desc,side);
+    return '<figure class="double trial '+phase+'"><figcaption><b>E · '+(side+1)+'</b>'+title+'</figcaption>'+
+      '<div class="drawing"><svg class="plate" viewBox="0 '+layout.top+' '+width+' '+height+'" role="'+(named?'group':'img')+'" aria-label="'+desc+'">'+
+      wireAt(layout,shared,named,parallel,double,trial)+glyphs+mark+'</svg></div>'+timing+(named?reading(trial):'')+'</figure>';
+  }
+  const title=named?titles[variant]:'';
+  const tag=shared?'Tag '+(state.placement==='upper'?'above':'below')+' the wire after Verify carries N, a, r. ':'';
+  const desc=named?tag+(double?'Four parallel readers on one double wire. ':'')+words.map(w=>w.name+' '+(shared&&w.uses?(parallel?'on its own branch':'from the wire'):w.roles.join(', '))).join('. '):'Seven unlabelled glyphs';
+  const kind=double?'double':parallel?'parallel':shared?'shared':'explicit';
+  return '<figure class="'+kind+'"><figcaption><b>'+variant+'</b>'+title+
+    '<small>'+(named?'Labelled':'Glyphs only')+'</small></figcaption>'+
+    '<div class="drawing"><svg class="plate" viewBox="0 '+layout.top+' '+width+' '+height+'" role="img" aria-label="'+desc+'">'+
+    wireAt(layout,shared,named,parallel,double)+glyphs+'</svg></div></figure>';
+}
+function setStudy(){
+  state.diamonds=location.hash.startsWith('#diamonds');
+  state.returns=state.diamonds||location.hash.startsWith('#returns');
+  document.body.classList.toggle('diamonds',state.diamonds);
+  state.verify=state.returns||location.hash.startsWith('#verify');
+  document.body.classList.toggle('returns',state.returns);
+  document.body.classList.toggle('checking',state.verify);
+  state.double=location.hash.startsWith('#double');
+  state.parallel=state.double||location.hash.startsWith('#parallel');
+  document.body.classList.toggle('triple',state.double||state.returns);
+  state.placement=!state.verify&&!state.parallel&&location.hash.includes('upper')?'upper':'lower';
+  state.view=location.hash.includes('plain')?'plain':'both';
+  state.pick=0;
+  const pair=state.parallel;
+  document.title=state.double?'VisiLang · Double wire':pair?'VisiLang · Four branches':'VisiLang · One checked order';
+  document.querySelector('h1').innerHTML=state.double?'One tag, <em>three readings</em>':pair?'One tag, <em>two readings</em>':'Sharing <em>the wire</em>';
+  document.querySelector('.stamp').textContent=state.double?'Study 08 · Draft':pair?'Study 07 · Draft':'Study 06 · Draft';
+  document.querySelector('.lead').textContent=state.double?
+    'Follow the same seven glyphs in each drawing. What changes after the tag?':pair?
+    'Follow the dashed wire in C and D. Both carry the same tag below the line.':
+    'Compare the same seven operations. Move the tag above or below the wire in C.';
+  $('switchStudy').textContent=pair?'← 06 · Compare B and C':'07 · Compare C and D →';
+  $('doubleStudy').textContent=state.double?'← 07 · Compare C and D':'08 · Compare C, D and E →';
+  if(state.verify){
+    document.title='VisiLang · Reading E';
+    document.querySelector('h1').innerHTML='One check, <em>two readings</em>';
+    document.querySelector('.stamp').textContent='Study 09 · Draft';
+    document.querySelector('.lead').textContent='Follow the wire past the diamond. Which glyphs still have an input?';
+    $('doubleStudy').textContent='← 08 · Compare C, D and E';
+  }
+  if(state.returns){
+    document.title='VisiLang · Three proposed orders';
+    document.querySelector('h1').innerHTML='One check, <em>three readings</em>';
+    document.querySelector('.stamp').textContent='Study 10 · Draft';
+    document.querySelector('.lead').textContent='Compare the diamonds. Can you tell why the wire stops in two of these drawings?';
+  }
+  if(state.diamonds){
+    document.title='VisiLang · Inside or beside';
+    document.querySelector('h1').innerHTML='Inside <em>or beside?</em>';
+    document.querySelector('.stamp').textContent='Study 11 · Draft';
+    document.querySelector('.lead').textContent='Follow the diamond in each pair. Which placement keeps the two failed checks easiest to tell apart?';
+  }
+  $('diamondStudy').hidden=!state.returns||state.diamonds;
+  $('zoomCheck').hidden=!state.diamonds;
+  $('markNote').hidden=state.diamonds;
+  $('placementNote').hidden=!state.diamonds;
+  $('switchStudy').hidden=state.verify;
+  $('doubleStudy').hidden=state.returns;
+  $('returnStudy').hidden=(!state.verify||state.returns)&&!state.diamonds;
+  $('returnStudy').textContent=state.diamonds?'← 10 · Three orders':'10 · Compare three orders →';
+  $('verifyStudy').textContent=state.returns?'← 09 · Check E':'09 · Check E →';
+  $('verifyStudy').hidden=state.diamonds||(!state.double&&!state.returns);
+  $('placement').hidden=pair||state.verify;
+  for(const id of ['trace','hollow'])$(id).hidden=state.verify;
+  for(const id of ['swap','outline','resetPair'])$(id).hidden=!state.verify||state.returns;
+  $('marks').hidden=!state.returns||state.diamonds;
+  for(const id of ['timing','shuffle','resetOrder'])$(id).hidden=!state.returns;
+  update();
+}
+function update(){
+  const suffix=state.view==='plain'?'-plain':'';
+  $('switchStudy').href=(state.parallel?'#shared':'#parallel')+suffix;
+  $('doubleStudy').href=(state.double?'#parallel':'#double')+suffix;
+  $('verifyStudy').href='#verify'+suffix;
+  $('returnStudy').href='#returns'+suffix;
+  $('diamondStudy').href='#diamonds'+suffix;
+  $('zoomCheck').setAttribute('aria-pressed',String(state.closeup));
+  $('timing').setAttribute('aria-pressed',String(showTiming()));
+  $('resetOrder').disabled=state.sequence.every((r,i)=>r===proposals[i]);
+  for(const el of $('marks').children)el.setAttribute('aria-pressed',String(el.id===state.mark));
+  $('branches').hidden=!state.parallel||!state.trace;
+  $('outline').setAttribute('aria-pressed',String(state.outline));
+  $('resetPair').disabled=state.orders[0]===4&&state.orders[1]===3&&!state.outline;
+  for(const button of $('branches').children)button.setAttribute('aria-pressed',String(+button.dataset.pick===state.pick));
+  for(const group of ['views','placement']){
+    const selected=state[group==='views'?'view':'placement'];
+    for(const el of $(group).children)el.setAttribute('aria-pressed',String(el.id===selected));
+  }
+  for(const id of ['trace','mono','hollow','layout']){
+    $(id).setAttribute('aria-pressed',String(state[id]));
+    const suppressed=state.verify&&(id==='trace'||id==='hollow');
+    $('sheet').classList.toggle(id==='layout'?'stacked':id,state[id]&&!suppressed);
+  }
+  const blind=state.view==='plain';
+  $('context').hidden=blind;
+  $('meaning').hidden=$('key').hidden=blind||state.parallel||state.verify;
+  $('trialNotes').hidden=blind||!state.verify||state.returns;
+  $('returnNotes').hidden=blind||!state.returns;
+  $('parallelMeaning').hidden=blind||!state.parallel;
+  $('doubleMeaning').hidden=blind||!state.double;
+  $('context').textContent=state.hollow?'Type study':'N = 15  ·  a = 2  ·  r = 4  ·  n = 4';
+  if(state.verify)$('context').textContent='N = 15  ·  a = 2  ·  n = 4';
+  const trials=state.verify?visibleOrders().map(checkOrder):null;
+  $('reasons').innerHTML=$('returnNotes').hidden?'':trials.map(t=>{
+    const reason=t.checked?'The first three remainders are 2, 4 and 8. Step 4 reaches 1 for the first time.':
+      t.first?'Step '+t.r+' reaches 1 again. The first return was at step '+t.first+', so '+t.r+' is too late.':
+      'Step '+t.r+' leaves a remainder of '+t.residue+'. The cycle has yet to reach 1 again.';
+    return '<p><b>r = '+t.r+' · '+returnTitle(t)+'</b>'+reason+'</p>';
+  }).join('');
+  for(const named of [false,true]){
+    const row=$(named?'labelled':'unlabelled');
+    row.hidden=state.view===(named?'plain':'named');
+    if(trials){
+      row.innerHTML=row.hidden?'':trials.map((trial,side)=>diagram('E',named,trial,side)).join('');
+      if(named&&!row.hidden)trials.forEach((trial,side)=>bindTrial(row.children[side],trial));
+      continue;
+    }
+    const variants=state.double?['C','D','E']:state.parallel?['C','D']:['B','C'];
+    row.innerHTML=row.hidden?'':variants.map(variant=>diagram(variant,named)).join('');
+  }
+}
+for(const button of $('marks').children)button.onclick=()=>{state.mark=button.id;update();};
+$('zoomCheck').onclick=()=>{state.closeup=!state.closeup;update();};
+$('timing').onclick=()=>{
+  if(state.diamonds)state.compareTiming=!state.compareTiming;
+  else state.timing=!state.timing;
+  update();
+};
+$('shuffle').onclick=()=>{
+  // Choose any of the other five permutations so a blind reading always moves.
+  const [a,b,c]=state.sequence;
+  const others=[[a,c,b],[b,c,a],[b,a,c],[c,a,b],[c,b,a]];
+  state.sequence=others[Math.floor(Math.random()*others.length)];
+  update();
+};
+$('resetOrder').onclick=()=>{state.sequence=[...proposals];update();};
+$('swap').onclick=()=>{state.orders.reverse();update();};
+$('outline').onclick=()=>{state.outline=!state.outline;update();};
+$('resetPair').onclick=()=>{state.orders=[4,3];state.outline=false;update();};
+$('labelled').addEventListener('click',e=>{
+  const button=e.target.closest('button[data-r]');
+  if(!state.verify||!button)return;
+  const {side,r}=button.dataset;
+  state.orders[+side]=+r;
+  update();
+  $('labelled').querySelector('button[data-side="'+side+'"][data-r="'+r+'"]').focus({preventScroll:true});
+});
+for(const button of $('views').children)button.onclick=()=>{state.view=button.id;update();};
+for(const button of $('placement').children)button.onclick=()=>{state.placement=button.id;update();};
+for(const id of ['trace','mono','hollow','layout'])$(id).onclick=()=>{state[id]=!state[id];update();};
+for(const button of $('branches').children)button.onclick=()=>{state.pick=Number(button.dataset.pick);update();};
+narrow.addEventListener('change',update);
+stacked.addEventListener('change',update);
+window.addEventListener('hashchange',setStudy);
+
+const saved=[];
+let draft;
+function snapshot(){
+  if(state.verify){
+    const mark=state.diamonds?'Beside and inside · '+(state.closeup?'close-up':'sentences'):state.mark;
+    const style=state.returns?mark+' · '+(showTiming()?'timing shown':'timing hidden'):
+      state.outline?'wire outline':'sockets only';
+    const settings=[state.view,'E',state.mono?'monochrome':'colour',style,
+      stacked.matches||state.layout?'rows':'columns'].join(' · ');
+    const lines=visibleOrders().map(checkOrder).map((trial,i)=>
+      'E · '+(i+1)+' (N = 15, a = 2, r = '+trial.r+') '+(trial.checked?'pass':trial.first?'nonminimal':'no return')+
+      ', '+trial.inputs.filter(Boolean).length+' available. Independent n = 4.').join('\n');
+    return {settings,lines,verify:true,returns:state.returns,diamonds:state.diamonds};
+  }
+  const trace=state.trace?(state.pick?'traced branch '+state.pick:'traced'):'untraced';
+  const settings=[state.view,state.placement==='upper'?'superscript':'subscript',state.hollow?'hollow':'filled',
+    state.mono?'monochrome':'colour',trace,stacked.matches||state.layout?'rows':'columns',state.double?'C, D and E':state.parallel?'C and D':'B and C'].join(' · ');
+  const context=state.parallel?'One subscript after Verify. C shares the wire. D splits into four branches.'+
+    (state.double?' E marks the same four readers with one double wire.':''):
+    'B repeats the inputs. C carries the checked triple once after Verify order.';
+  const lines=context+'\n'+words.map((word,i)=>word.id+' ('+word.roles.join(', ')+')'+
+    (word.uses?' — from the wire in C'+(state.parallel?', branch '+(consumers.indexOf(i)+1)+' in D':'')+
+      (state.double?', tap '+(consumers.indexOf(i)+1)+' in E':''):'')).join('\n');
+  return {settings,lines,parallel:state.parallel,double:state.double};
+}
+function status(){
+  $('summary').textContent=saved.length+' observations added. Save a copy before closing or reloading.';
+  $('counter').textContent=saved.length||'';
+  $('record').disabled=!$('note').value.trim();
+  $('save').disabled=!saved.length&&$('record').disabled;
+}
+function addNote(){
+  if(!$('note').value.trim())return;
+  saved.push({...draft,text:$('note').value});
+  $('note').value='';
+  status();
+}
+$('review').onclick=()=>{
+  if(!$('note').value.trim())draft=snapshot();
+  $('settings').textContent=draft.settings;
+  status();
+  $('notes').showModal();
+};
+$('note').oninput=status;
+$('record').onclick=()=>{
+  addNote();
+  draft=snapshot();
+  $('settings').textContent=draft.settings;
+};
+$('close').onclick=()=>$('notes').close();
+$('save').onclick=()=>{
+  addNote();
+  const records=saved.map(entry=>[entry.settings,entry.lines,entry.text].join('\n\n'));
+  const text='# VisiLang · Sharing the wire\n\n'+records.join('\n\n---\n\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
+  a.download=saved.some(entry=>entry.diamonds)?'visilang-diamonds-11.md':
+    saved.some(entry=>entry.returns)?'visilang-returns-10.md':
+    saved.some(entry=>entry.verify)?'visilang-verify-09.md':
+    saved.some(entry=>entry.double)?'visilang-double-08.md':
+    saved.some(entry=>entry.parallel)?'visilang-branches-07.md':'visilang-sharing-06.md';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('notes').close();
+};
+setStudy();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you tell which surface is curved? · DRA</title>
+<style>
+:root{--ink:var(--swatch-153638);--teal:var(--swatch-006257);--line:var(--swatch-bad0c7);--pale:var(--swatch-e3efe9);--rust:var(--swatch-9a431a);--paper:var(--swatch-faf9f4)}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 4vw 40px;max-width:1100px;background:var(--paper);color:var(--ink);font:17px/1.56 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+nav,footer,.controls,.buttons,.between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+nav,footer{padding:20px 0;border-bottom:1px solid var(--line);font-size:.93rem}footer{margin-top:40px;border-top:1px solid var(--line)}
+a,summary{color:var(--teal);font-weight:650;text-underline-offset:4px}summary,button,select,label{cursor:pointer}
+header{padding:42px 0 16px}h1,h2{font:normal clamp(2.5rem,5.8vw,4.2rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:.25em 0}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:1.35em 0 .5em}h3{font-size:1rem;margin:.2em 0 .6em}
+p{max-width:75ch}header p{font-size:1.15rem;max-width:63ch}small,.cap{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.lab{background:var(--pale);padding:clamp(12px,3vw,28px);border-radius:15px}
+button,select{border-radius:7px;padding:10px 13px;color:var(--ink);font:inherit;font-weight:600;background:var(--swatch-fffefa);border:1px solid var(--swatch-66958c)}
+button.primary{background:var(--teal);color:var(--swatch-ffffff)}button:disabled{opacity:.65;cursor:default}select{max-width:100%}
+.controls,.buttons{justify-content:flex-start}.controls label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+:focus-visible{outline:3px solid var(--swatch-bc6419);outline-offset:3px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.card{background:var(--swatch-fffefa);border-radius:11px;padding:clamp(12px,2.4vw,23px)}
+.big,.formula{font:normal 2rem Georgia,serif;letter-spacing:-.01em}
+.formula{display:inline-block;color:var(--teal);font-size:clamp(1.6rem,3.9vw,2.2rem);margin:.25em 0}
+.note,details,.card p{font-size:.92rem}.note{color:var(--swatch-345851)}.card p{margin:.5em 0}
+.between{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:.86rem}
+.track{position:relative;height:24px;margin:10px 5px 0}
+.track:before{content:"";position:absolute;width:100%;left:0;top:11px;height:2px;background:var(--swatch-a3bab0)}
+.track em,.track b,.track i{position:absolute;transform:translateX(-50%)}
+.track em{top:2px;height:20px;background:var(--swatch-c7e3d8)}
+.track b{background:var(--teal);height:24px;top:0;width:3px}
+.track i{background:var(--rust);height:13px;width:13px;top:5px;border-radius:50%;outline:2px solid var(--swatch-ffffff)}
+.ends{display:flex;justify-content:space-between;font-size:.8rem}.ok{color:var(--teal)}.bad{color:var(--rust)}
+#verdict{font-weight:550}input{accent-color:var(--teal);width:19px;height:19px;vertical-align:middle}
+.diagram{display:grid;grid-template-columns: minmax(0,38%) minmax(0,1fr);gap:18px;align-items:center}
+svg{width:100%;height:auto;max-width:380px;display:block;margin:0 auto}svg text{font:14px system-ui;fill:var(--ink)}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.94rem}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead{background:var(--pale)}
+details{padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:690px){.pair,.diagram{grid-template-columns:1fr}.card{padding:14px}body{font-size:16px}.big{font-size:1.6rem}td,th{padding:8px 5px}.controls{gap:10px}.controls label{justify-content:space-between;width:100%}.buttons button{width:100%}}
+</style>
+<style>:root{--swatch-153638:#153638;--swatch-006257:#006257;--swatch-bad0c7:#bad0c7;--swatch-e3efe9:#e3efe9;--swatch-9a431a:#9a431a;--swatch-faf9f4:#faf9f4;--swatch-fffefa:#fffefa;--swatch-66958c:#66958c;--swatch-ffffff:#fff;--swatch-bc6419:#bc6419;--swatch-345851:#345851;--swatch-a3bab0:#a3bab0;--swatch-c7e3d8:#c7e3d8;--swatch-537e76:#537e76}:root[data-scheme=dark]{color-scheme:dark;--swatch-153638:#e8ecf0;--swatch-006257:#e8ecf0;--swatch-bad0c7:#46525f;--swatch-e3efe9:#232e36;--swatch-9a431a:#eaa585;--swatch-faf9f4:#1a1f26;--swatch-fffefa:#1a1f26;--swatch-66958c:#b9c5ce;--swatch-ffffff:#1a1f26;--swatch-bc6419:#eeb381;--swatch-345851:#a5cac3;--swatch-a3bab0:#b9c5ce;--swatch-c7e3d8:#46525f;--swatch-537e76:#a9c6c1}</style><style>
+    :root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#1c1814}
+    :root[data-scheme=dark]{--paper:#12161b;--card:#1a1f26;--mint:#a7dfcf;--bg:#12161b;--ink:#e8ecf0;--muted:#adb9c1;--body:#e8ecf0;--quiet:#adb9c1;--teal:#81d6c2;--sea:#81d6c2;--rust:#f0a060;--orange:#f0a060;--black:#e8ecf0}
+    html{background:var(--paper);scrollbar-gutter:stable}
+    body{background:var(--paper);overflow-wrap:anywhere}
+    .lab-name{font:600 13px system-ui;color:var(--ink)}
+    header #theme,body .switch{display:none!important}
+    [data-scheme=dark] button[aria-pressed=true]:not(.word-button,.sample,.tile,.cell,#strips button),[data-scheme=dark] button.primary,[data-scheme=dark] button.dark{background:#b3d8cd;color:#12161b}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix){background:#1a1f26!important;color:#99d3ee!important}
+    [data-scheme=dark] button:is([data-p],[data-f],#btn-graph,#btn-matrix)[aria-pressed=true]{background:#99d3ee!important;color:#12161b!important}
+    [data-scheme=dark] :is(.sample,.cell,.tile,#strips button)[aria-pressed=true]{background-color:#213b3a;color:var(--ink)}
+    [data-scheme=dark] select,[data-scheme=dark] textarea{background:#232a33;color:#e8ecf0}
+    [data-scheme=dark] :is(code,pre){color:#ecedea;background:#252e36}
+    [data-scheme=dark] .status{color:#e8ecf0;background:#354452}
+    @media(max-width:600px){.lab-name{font-size:11px;max-width:14ch}body{min-width:0}h1{overflow-wrap:anywhere}.bar{gap:7px}}
+    </style><script>
+    function applyStudyTheme(value){
+      const dark=value==='dark';
+      document.documentElement.dataset.scheme=dark?'dark':'warm';
+      // The host controls the palette, including the atlas.
+    }
+    applyStudyTheme(new URLSearchParams(location.search).get('theme'));
+    window.addEventListener('message',e=>{if(e.source===parent&&['dark','warm'].includes(e.data))applyStudyTheme(e.data)});
+    </script><style>
+.mathline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55em;margin:1em auto;font:normal clamp(18px,2vw,24px)/1.35 Cambria,'Times New Roman',serif;color:inherit;font-variant-numeric:lining-nums tabular-nums}
+.mathline>span{display:inline-flex;align-items:center;gap:.45em}
+.mathline sup{font-size:.66em}
+.dra-matrix{display:inline-grid!important;grid-template-columns:repeat(var(--cols),max-content);padding:.16em .58em;gap:.14em .65em!important;border-inline:1.6px solid currentColor;position:relative;text-align:right;line-height:1.12;vertical-align:middle;font-family:Cambria,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.dra-matrix::before,.dra-matrix::after{content:"";position:absolute;inset-block:0;width:.31em;border-block:1.6px solid currentColor}
+.dra-matrix::before{left:0}.dra-matrix::after{right:0}
+.dra-matrix>span{display:block;min-width:.6em}
+.dra-matrix[data-values="answer"]{color:var(--ember-text,var(--blue,inherit))}
+.mathbox{margin:1.2em 0;border-block:1px solid var(--hairline,var(--line,currentColor));padding:.9em 0;text-align:center}
+.mathbox p{margin:0 auto;max-width:66ch}
+.mathbox .mathline{margin:.7em auto}
+.mathbox h3{margin:.2em auto}
+.mathgraph{width:100%;max-width:490px;display:block;margin:10px auto}
+.mathgraph text{font:16px system-ui;fill:currentColor;text-anchor:middle}
+.mathgraph .edge{fill:var(--blue);font-weight:600}
+.mathenergy{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.32em;font:normal clamp(18px,2vw,23px)/1.5 Cambria,Georgia,serif;margin:1em 0}
+.mathenergy strong{font-size:1.25em;color:var(--blue)}
+.mathenergy span{white-space:nowrap}
+td .dra-matrix{font-size:1.14em;margin:3px 0}
+#maps.mathmaps{display:flex;flex-wrap:wrap;gap:1em;align-items:center}
+#maps.mathmaps .mathline{font-size:16px;margin:0}
+@media(max-width:540px){.mathline{font-size:17px;gap:.34em}.dra-matrix{padding:.19em .4em;column-gap:.5em!important}.mathline>span{gap:.3em}.mathgraph text{font-size:19px}.mathbox{padding-inline:0}.mathenergy{font-size:17px}}
+</style></head>
+<body>
+
+<header><small>Observer experiments / synthetic geometry</small>
+<h1>Can you tell which surface is curved?</h1>
+<p>Two observers walk around a small circle, then one twice as large. They agree on the distances around both circles and the turn of a transported arrow. One observer is on a plane.</p></header>
+<main>
+<section class="lab" aria-label="Compare two recorded apparatuses">
+<div class="controls">
+<label>Curved case <select id="kind"><option value="negative">Hyperbolic</option><option value="positive">Spherical</option></select></label>
+<label>Shots per channel <select id="n"><option value="128">128</option><option value="16">16</option></select></label>
+</div>
+<div id="pair" class="pair"></div>
+<div class="buttons"><button class="primary" id="reveal">Measure across the circle</button><button id="reset">Start again</button></div>
+<p id="challenge" hidden><label><input id="copy" type="checkbox"> Make the flat instrument copy the distance reading too</label></p>
+<p id="verdict" aria-live="polite"></p>
+<noscript>Use JavaScript to reveal the paired observations. The method and tables below also work offline.</noscript>
+</section>
+<p class="note">These are saved, matched trials. The pale bar shows the predicted distance ±3 propagated standard errors of the prediction. The green line marks its centre and the orange dot marks the separate reading when revealed. The decision also allows for error in that reading.</p>
+
+<h2>The measurement that breaks the tie</h2>
+<div class="diagram">
+<svg viewBox="0 0 340 270" role="img" aria-label="Two circles of radii r and twice r share a centre. The independent test measures the surface path between two points a quarter turn apart on the outer ring.">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--swatch-006257)"/></marker></defs>
+<circle cx="155" cy="137" r="107" stroke="var(--swatch-006257)" fill="var(--swatch-e3efe9)" stroke-width="2"/>
+<circle cx="155" cy="137" r="53.5" stroke="var(--swatch-006257)" fill="var(--swatch-faf9f4)" stroke-width="2"/>
+<path d="M155 30V137H262M155 124H168V137" stroke="var(--swatch-537e76)" fill="none" stroke-dasharray="4 3" stroke-width="1.6"/>
+<path d="M155 137H48" stroke="var(--swatch-537e76)"/><path d="M155 30L262 137" stroke="var(--swatch-9a431a)" stroke-width="3.4"/>
+<path d="M61 86A107 107 0 0 1 112 39M113 170A53.5 53.5 0 0 0 150 190" stroke="var(--swatch-006257)" stroke-width="3.5" fill="none" marker-end="url(#arr)"/>
+<circle cx="155" cy="30" r="5" fill="var(--swatch-9a431a)"/><circle cx="262" cy="137" r="5" fill="var(--swatch-9a431a)"/><circle cx="155" cy="137" r="4" fill="var(--swatch-153638)"/>
+<text x="121" y="128">r</text><text x="201" y="155">2r</text><text x="167" y="24">P</text><text x="273" y="142">Q</text><text x="217" y="75" style="fill:#9a431a;font-weight:600">test</text>
+</svg>
+<div><p>Choose points P and Q one quarter turn apart on the larger circle. Predict their shortest distance along the surface using the smaller circle. Now measure it with a separate instrument.</p>
+<p>At 128 shots, all 120 flat imitations passed the two circle checks. The distance instrument exposed all 120. When its readings were copied too, every imitation passed.</p>
+<p class="note">The diagram shows the measurement layout. A path on a curved surface can have a different length from the straight segment drawn here.</p></div>
+</div>
+<h2>What the observer found</h2>
+<p>Let <b>S</b> be the circumference divided by 2π. Let <b>H</b> be half the difference in turns between the forward and reverse walks. Reversing the path removes a rotation that affected both walks equally.</p>
+<div class="formula">K = (2H − H²) / S²</div>
+<p>The first test supplied this identity and withheld the curvature. A second test hid the identity too. Given 120 possible expressions, the observer searched for one that varied least across three circles after accounting for measured noise.</p>
+<div class="scroll" tabindex="0" aria-label="Search scores"><table>
+<thead><tr><th>Test</th><th>Drift score ↓</th></tr></thead><tbody><tr><th scope="row">Selected expression</th><td>1.078</td></tr><tr><th scope="row">Next best expression</th><td>5.341</td></tr><tr><th scope="row">Selected, new systems</th><td>1.028</td></tr><tr><th scope="row">Best after mismatching instruments</th><td>38.811</td></tr></tbody></table></div>
+<p class="note">The search used 60 unlabelled systems and another 60 for validation. The simulator supplies the units and orientation. The candidate library sets the allowed expressions. Scrambling the pairing between lengths and turns caused the search to refuse them all.</p>
+<details><summary>Where the cyclic matrix enters</summary>
+<div class="mathline"><span><span class="dra-matrix" style="--cols:3" role="img" aria-label="row 1, 0, 1, −1; row 2, −1, 0, 1; row 3, 1, −1, 0"><span>0</span><span>1</span><span>−1</span><span>−1</span><span>0</span><span>1</span><span>1</span><span>−1</span><span>0</span></span><span class="dra-matrix" style="--cols:1" role="img" aria-label="row 1, F; row 2, R; row 3, Z"><span>F</span><span>R</span><span>Z</span></span></span><span>= <span class="dra-matrix" style="--cols:1" role="img" aria-label="row 1, R − Z; row 2, Z − F; row 3, F − R"><span>R − Z</span><span>Z − F</span><span>F − R</span></span></span></div><p>For forward, reverse and stationary turns F, R, Z the matrix gives (R − Z, Z − F, F − R). Half the third component gives H. Half the difference of the first two detects motion shared by both walks relative to rest. The observer detected that extra rotation in all 120 spin controls.</p>
+<p>Negative K supports a hyperbolic patch, positive K a spherical patch. The observer reports flat compatibility only when its band includes zero and fits inside a declared tolerance. A narrow band can still miss a shared bias.</p></details>
+<details><summary>What does the gyrovector calculation add?</summary>
+<p>Using the inferred negative curvature and Möbius addition gave a mean distance error of 0.00224 length units, compared with 0.06245 for the planar right-triangle rule. Other coordinates for the same hyperbolic metric can make the same prediction.</p></details>
+
+<h2>What did extra readings buy?</h2>
+<p>The first 128-shot test got the sign right on all 240 clearly curved cases. Only 100 of 120 planes qualified as flat-compatible. The other 20 remained unresolved. This missed the planned 90% target.</p>
+<p>On fresh systems the observer could choose where and how long to measure. Here the tolerance for flat compatibility was tightened from ±0.035 to ±0.005. Each column counts correct classifications out of 120.</p>
+<div class="scroll" tabindex="0" aria-label="Measurement cost comparison"><table>
+<thead><tr><th>System</th><th>Small ring<br>128</th><th>Large ring<br>128</th><th>Chosen<br>budget</th><th>Large ring<br>760</th></tr></thead>
+<tbody><tr><th scope="row">Positive</th><td>120</td><td>120</td><td>120</td><td>120</td></tr><tr><th scope="row">Negative</th><td>120</td><td>120</td><td>120</td><td>120</td></tr><tr><th scope="row">Plane</th><td>0</td><td>53</td><td>118</td><td>120</td></tr><tr><th scope="row">Weak curvature</th><td>4</td><td>83</td><td>118</td><td>120</td></tr></tbody></table></div>
+<p>The observer averaged 48 pilot shots plus 712 new shots per channel. A fixed large-ring test at the same average cost got four more decisions right. This comparison was added after seeing the costs.</p>
+<p><b>What remains open?</b> A change shared by every instrument can look just like a change of geometry. Swapping the instruments between two locations could reveal whether an error follows the reader.</p>
+</main>
+
+<script>
+"use strict";
+const examples={"16":{"negative_target":{"truth":-0.20715011,"k":-0.19520087,"se":0.02836127,"band":[-0.28028467,-0.11011706],"estimate":"hyperbolic","s":0.57423538,"h":-0.03168152,"ds":0.00148224,"dh":0.00452956,"even":-0.0003684,"even_z":-0.05476205,"local_z":-1.03298214,"outer_size":[1.18485606,0.00603451],"outer_turn":[-0.12873352,0.01869223],"quarter":[1.64480625,0.00452703],"size_z":0.97862988,"turn_z":-0.70239451,"distance_z":0.01778532,"large_s":1.19092446,"large_h":-0.14242088,"measured_distance":1.64492858,"even_flag":false,"rings":"hyperbolic","decision":"hyperbolic"},"negative_imitation":{"truth":0.0,"k":-0.19520087,"se":0.02836127,"band":[-0.28028467,-0.11011706],"estimate":"hyperbolic","s":0.57423538,"h":-0.03168152,"ds":0.00148224,"dh":0.00452956,"even":-0.0003684,"even_z":-0.05476205,"local_z":-1.03298214,"outer_size":[1.18485606,0.00603451],"outer_turn":[-0.12873352,0.01869223],"quarter":[1.64480625,0.00452703],"size_z":0.97862988,"turn_z":-0.70239451,"distance_z":-4.9987993,"large_s":1.19092446,"large_h":-0.14242088,"measured_distance":1.61042372,"even_flag":false,"rings":"hyperbolic","decision":"conflict"},"spherical":{"truth":0.38631275,"k":0.38023604,"se":0.01098217,"band":[0.34728952,0.41318257],"estimate":"spherical","s":0.56032835,"h":0.06158746,"ds":0.00379843,"dh":0.00162218,"even":-0.00177432,"even_z":-0.51646974,"local_z":0.5453366,"outer_size":[1.05163831,0.00735712],"outer_turn":[0.2387638,0.00608911],"quarter":[1.539866,0.00226599],"size_z":-0.6551364,"turn_z":-0.62619992,"distance_z":-0.62427263,"large_s":1.04678497,"large_h":0.23462001,"measured_distance":1.5367727,"even_flag":false,"rings":"spherical","decision":"spherical"},"both":{"truth":0.0,"k":0.38023604,"se":0.01098217,"band":[0.34728952,0.41318257],"estimate":"spherical","s":0.56032835,"h":0.06158746,"ds":0.00379843,"dh":0.00162218,"even":-0.00177432,"even_z":-0.51646974,"local_z":0.5453366,"outer_size":[1.05163831,0.00735712],"outer_turn":[0.2387638,0.00608911],"quarter":[1.539866,0.00226599],"size_z":-0.6551364,"turn_z":-0.62619992,"distance_z":14.22780774,"large_s":1.04678497,"large_h":0.23462001,"measured_distance":1.61036558,"even_flag":false,"rings":"spherical","decision":"conflict"}},"128":{"negative_target":{"truth":-0.20715011,"k":-0.21812831,"se":0.00920963,"band":[-0.2457572,-0.19049941],"estimate":"hyperbolic","s":0.57655755,"h":-0.03562054,"ds":0.00061091,"dh":0.00147621,"even":0.00283234,"even_z":1.09319884,"local_z":-0.28942036,"outer_size":[1.19418968,0.00212102],"outer_turn":[-0.14501981,0.00611519],"quarter":[1.64844655,0.0014545],"size_z":-0.98346975,"turn_z":1.24907922,"distance_z":-0.07885114,"large_s":1.1920288,"large_h":-0.13718595,"measured_distance":1.64824769,"even_flag":false,"rings":"hyperbolic","decision":"hyperbolic"},"negative_imitation":{"truth":0.0,"k":-0.21812831,"se":0.00920963,"band":[-0.2457572,-0.19049941],"estimate":"hyperbolic","s":0.57655755,"h":-0.03562054,"ds":0.00061091,"dh":0.00147621,"even":0.00283234,"even_z":1.09319884,"local_z":-0.28942036,"outer_size":[1.19418968,0.00212102],"outer_turn":[-0.14501981,0.00611519],"quarter":[1.64844655,0.0014545],"size_z":-0.98346975,"turn_z":1.24907922,"distance_z":-13.76042859,"large_s":1.1920288,"large_h":-0.13718595,"measured_distance":1.61374283,"even_flag":false,"rings":"hyperbolic","decision":"conflict"},"spherical":{"truth":0.38631275,"k":0.38453476,"se":0.00387583,"band":[0.37290726,0.39616226],"estimate":"spherical","s":0.55933004,"h":0.06207769,"ds":0.00120863,"dh":0.00058397,"even":-0.00052641,"even_z":-0.43657338,"local_z":0.96739808,"outer_size":[1.04921624,0.00235944],"outer_turn":[0.24060347,0.00219088],"quarter":[1.53897823,0.00080115],"size_z":-0.93386937,"turn_z":-1.18767677,"distance_z":0.79438753,"large_s":1.04698228,"large_h":0.23767715,"measured_distance":1.54031507,"even_flag":false,"rings":"spherical","decision":"spherical"},"both":{"truth":0.0,"k":0.38453476,"se":0.00387583,"band":[0.37290726,0.39616226],"estimate":"spherical","s":0.55933004,"h":0.06207769,"ds":0.00120863,"dh":0.00058397,"even":-0.00052641,"even_z":-0.43657338,"local_z":0.96739808,"outer_size":[1.04921624,0.00235944],"outer_turn":[0.24060347,0.00219088],"quarter":[1.53897823,0.00080115],"size_z":-0.93386937,"turn_z":-1.18767677,"distance_z":44.52553835,"large_s":1.04698228,"large_h":0.23767715,"measured_distance":1.61390795,"even_flag":false,"rings":"spherical","decision":"conflict"}}};
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toFixed(4).replace("-","−");
+let shown=false;
+function card(label,row){
+ const [estimate,se]=row.quarter;
+ const pos=v=>100*(v-1.47)/.24;
+ const dot=shown?'<i style="left:'+pos(row.measured_distance)+'%"></i>':"";
+ const flat=label==="B";
+ const result=row.decision==="conflict"?"Conflict":row.decision;
+ const reading=shown?'<p>Measured <b>'+fmt(row.measured_distance)+'</b> · '+fmt(row.distance_z)+' SE</p>':'<p>Independent reading hidden</p>';
+ return '<article class="card"><small>Observer '+label+(shown?(flat?" / flat surface":" / curved surface"):"")+'</small>'+
+ '<p class="big" style="font-size:1.7rem">K = '+fmt(row.k)+'</p>'+
+ '<p>Band ['+row.band.map(fmt).join(", ")+']</p>'+
+ '<p>S = '+fmt(row.s)+' &nbsp; H = '+fmt(row.h)+'</p>'+
+ '<div class="between"><span>Two circles</span><b>'+row.rings+'</b></div>'+
+ '<p>Predicted distance <b>'+fmt(estimate)+'</b></p>'+
+ '<div class="track" aria-hidden="true"><em style="left:'+pos(estimate)+'%;width:'+100*6*se/.24+'%"></em><b style="left:'+pos(estimate)+'%"></b>'+dot+'</div>'+
+ '<div class="ends"><span>1.47</span><span>1.71</span></div>'+reading+
+ (shown?'<div class="between"><span>After distance test</span><b class="'+(result==="Conflict"||flat?"bad":"ok")+'">'+result+'</b></div>':'')+'</article>';
+}
+function refresh(){
+ const rec=examples[el("n").value],negative=el("kind").value==="negative";
+ const a=negative?rec.negative_target:rec.spherical;
+ const b=el("copy").checked?a:(negative?rec.negative_imitation:rec.both);
+ el("pair").innerHTML=card("A",a)+card("B",b);
+ el("challenge").hidden=!shown;
+ el("reveal").disabled=shown;
+ el("verdict").textContent=!shown?"Both observers infer the same curvature. Can a different measurement distinguish the surfaces?":
+ el("copy").checked?"Every recorded number agrees. Even a narrow error band can support the wrong geometry when every channel shares the distortion.":
+ "B is on a plane. Its separate reading disagrees with the curved prediction. That conflict alone cannot identify which instrument is unreliable.";
+}
+function reset(){shown=false;el("copy").checked=false;refresh()}
+el("reset").addEventListener("click",reset);
+el("reveal").addEventListener("click",()=>{shown=true;refresh()});
+el("n").addEventListener("change",refresh);
+el("kind").addEventListener("change",refresh);
+el("copy").addEventListener("change",refresh);
+reset();
+</script>
+</body>
+</html>
