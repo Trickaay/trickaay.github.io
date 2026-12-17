@@ -39,7 +39,7 @@
 <a href="#library">Library</a>
 <a href="#results">Results</a>
 <a href="#method">Method</a>
-<a href="#evidence">Evidence</a><a href="visilang/index.html">Next · VisiLang →</a></div></details></div>
+<a href="#evidence">Evidence</a><a href="#algebra">Algebra</a><a href="#laws">Status</a><a href="visilang/index.html">Next · VisiLang →</a></div></details></div>
 </header>
 <main>
  <div class="hero">
@@ -55,7 +55,7 @@
 <a href="#library"><span>02</span>Library</a>
 <a href="#results"><span>03</span>Results</a>
 <a href="#method"><span>04</span>Method</a>
-<a href="#evidence"><span>05</span>Evidence</a><small>27 inputs · 5 measurements</small></nav>
+<a href="#evidence"><span>05</span>Evidence</a><a href="#algebra"><span>06</span>Algebra</a><a href="#laws"><span>07</span>Status</a><small>27 inputs · 5 measurements</small></nav>
  <section class="section" id="experiment" aria-labelledby="experiment-title">
   <div class="lead"><div><span class="cd-eyebrow">01 &nbsp; Experiment</span><h2 id="experiment-title">Find the hidden shift.</h2></div><p>Start with the three values below. Shift all three up by one, then check whether the probe readings change. Try adding a total to the measurement.</p></div>
   <div class="lab">
@@ -105,6 +105,20 @@
    <div class="wrap" id="readerLinks"></div>
   </div>
   <details class="disclose"><summary>Sources &amp; reproducibility</summary><p>Adapted from Richard Cross / Cross Dynamics, Domain Representation Algebra, research edition 0.1.0, commit <code>7e6c0fdc4189</code>, the three-probe explorer and triples table. This page reuses the measurement functions with new controls. To repeat the count, group the 27 inputs by their ordered reading tuples for each measurement. Sign mode replaces each component by −1, 0 or 1.</p><p><a href="assets/dra-NOTICE.txt">Attribution</a> · <a href="assets/dra-LICENSE.txt">Software licence</a> · <a href="assets/dra-LICENSE-RESEARCH.txt">Research licence</a></p></details>
+ </section>
+ <section class="section" id="algebra" aria-labelledby="algebra-title">
+  <div class="lead"><div><span class="cd-eyebrow">06 &nbsp; The algebra</span><h2 id="algebra-title">What the operators actually are.</h2></div><p>A diagram, a formula and a program can describe related objects without carrying the same information. DRA asks every representation to state what it preserves, what it discards, and which checks support the connection.</p></div>
+  <div class="columns"><div class="prose"><h3>Objects &amp; maps</h3><p>Name the source object, its type and its assumptions — a modular orbit, a polynomial and a formal phase coordinate mean different things. A map then declares its target, the witness it needs, the information it loses, and the conditions under which it reverses. Equal projections need not identify equal source objects.</p></div>
+<div class="prose"><h3>Evidence</h3><p>Keep every claim checkable by separating proved identities, finite computational checks and conjectured extensions. A visual connection becomes a mathematical claim only once its conditions are stated.</p></div></div>
+  <div class="columns"><div class="prose"><span class="micro">Semantic contract · typed ternary fields</span><div class="equation">τ_f ∈ {−1, 0, +1}</div><p class="small mono">field_id · mapping_version · scope · meaning map · provenance</p><p>One shared carrier, many field meanings. The same value can live in several fields without making their meanings interchangeable — <em>temporal</em> (−1 past, 0 present, +1 future), <em>polarity</em> (−1 / 0 / +1), or a <em>curvature regime</em> (−1 hyperbolic, 0 flat, +1 spherical) are distinct fields on one carrier. Temporal state is just one field among many.</p></div>
+<div class="prose"><span class="micro">Numerical representation · TVT-Core</span><div class="equation">X ∈ 𝔽<sup>N×d</sup></div><div class="equation">Y<sub>jα</sub> = Σ<sub>i,β</sub> T<sub>jαiβ</sub> X<sub>iβ</sub></div><p>Tensor-valued state and declared operators carry the numerical calculation. Typed fields bind by reference, so the full payload need not have only three values. The field bindings constrain interpretation; the selected operator determines the calculation.</p></div></div>
+ </section>
+ <section class="section" id="laws" aria-labelledby="laws-title">
+  <div class="lead"><div><span class="cd-eyebrow">07 &nbsp; Status</span><h2 id="laws-title">An algebra needs stated laws.</h2></div><p>The work so far supplies a frozen semantic carrier contract, a corrected TVT-Core specification and particular checked examples. The general operator system still needs explicit domains, closure conditions and composition laws — so DRA is a <strong>proposed framing</strong>, not a claim that these laws are already established.</p></div>
+  <div class="columns"><div class="prose"><h3>A representation contract</h3><div class="equation">ρ : D → R</div><p>A starting specification for a map between declared objects and representations: its domain and codomain, the structure it must preserve, the witness and labels it retains, what it loses, when it can be reversed, and the exact check — a proof or a bounded numerical certificate — that supports the claim.</p></div>
+<div class="prose"><h3>The laws still open</h3><p>These obligations stay explicit; the worked examples do not settle them.</p><ul><li><strong>Closure</strong> — does an operator stay inside its declared domain?</li><li><strong>Composition</strong> — when do transformations compose, and with what retained information?</li><li><strong>Identity &amp; invertibility</strong> — what acts as the identity, and which maps truly invert?</li><li><strong>Equivalence</strong> — what counts as the same object, or the same representation?</li></ul></div></div>
+  <div class="evidence"><article><span class="cd-chip cd-chip--established">Reported</span><p>Finite computational results exist — eight certificate bounds across two auxiliary curves, and a numerical replay with step evidence — reported from the research record, not re-proved here.</p></article>
+<article><span class="cd-chip cd-chip--open">Open</span><p>Whether the proposed correspondence can be realised by explicit algebraic cycles, with the required rational descent, remains open. The finite bounds do not supply those steps; the Hodge conjecture remains open.</p></article></div>
  </section>
  <div class="action" id="releases" hidden><span class="micro">Explore DRA</span></div>
  <a class="next" href="visilang/index.html"><span class="micro">Next project &nbsp; / &nbsp; 02</span><span>VisiLang ↗</span></a>

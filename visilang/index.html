@@ -40,7 +40,7 @@
 <a href="#library">Library</a>
 <a href="#glyphs">Glyphs</a>
 <a href="#method">Method</a>
-<a href="#evidence">Evidence</a><a href="../relativity/index.html">Next · Relativity →</a></div></details></div>
+<a href="#evidence">Evidence</a><a href="#stack">Stack</a><a href="#qual">What runs</a><a href="../relativity/index.html">Next · Relativity →</a></div></details></div>
 </header>
 <main>
  <div class="hero">
@@ -56,7 +56,7 @@
 <a href="#library"><span>02</span>Library</a>
 <a href="#glyphs"><span>03</span>Glyphs</a>
 <a href="#method"><span>04</span>Method</a>
-<a href="#evidence"><span>05</span>Evidence</a><small>Study 11 · Open design</small></nav>
+<a href="#evidence"><span>05</span>Evidence</a><a href="#stack"><span>06</span>Stack</a><a href="#qual"><span>07</span>Runs now</a><small>Study 11 · Open design</small></nav>
  <section class="section" id="experiment" aria-labelledby="experiment-title">
   <div class="lead"><div><span class="cd-eyebrow">01 &nbsp; Experiment</span><h2 id="experiment-title">Where does the loop belong?</h2></div><p>Compare A and B in each case. Look for an incomplete turn, a full turn and a double turn. Which one should let the calculation continue?</p></div>
   <div class="lab">
@@ -104,6 +104,26 @@
    <div class="wrap" id="pipelineLinks"><a class="pill" href="../relativity/index.html#simulator">Explore Relativity →</a></div>
   </div>
   <details class="disclose"><summary>Sources &amp; reproducibility</summary><p>This experiment adapts the VisiLang visual grammar atlas and shared-wire study 11. All three trials count returns from repeated modular multiplication in the browser. The example requests come from the atlas model. The page runs independently of the compiler.</p></details>
+ </section>
+ <section class="section" id="stack" aria-labelledby="stack-title">
+  <div class="lead"><div><span class="cd-eyebrow">06 &nbsp; Under the glyphs</span><h2 id="stack-title">From glyphs to the GPU.</h2></div><p>The glyphs are the surface. Underneath, VisiLang compiles a typed programme through a layered IR to a qualified backend. The public <code>0.1.0-rc1</code> mathematical reference is a bounded, sealed subset; the Relativity runtime adds the compiler, the IR stack and reference runtimes — with no trained weights.</p></div>
+  <div class="evidence"><article><span class="cd-chip cd-chip--established">Implemented</span><p><strong>Stream IR</strong> — glyphs and text become typed operations: ports, channels, junctions and coupling rules, with source maps retained.</p></article>
+<article><span class="cd-chip cd-chip--established">Implemented</span><p><strong>DRA / algebraic-graph IR</strong> — domain-typed values and operations, lawful rewrites, invariants and hazards.</p></article>
+<article><span class="cd-chip cd-chip--context">Prototype · design</span><p><strong>State IR (VSIR)</strong> — explicit recurrence, state admission, ordered effects and publication, grounded in an ASM model.</p></article>
+<article><span class="cd-chip cd-chip--established">Implemented</span><p><strong>TensorIR</strong> — typed tensor bodies with a reference evaluator and resource bindings.</p></article>
+<article><span class="cd-chip cd-chip--established">Implemented</span><p><strong>TileIR</strong> — numerical tiles, coverage and masks, reduction order and layout, lowered to the backend.</p></article>
+<article><span class="cd-chip cd-chip--context">Reference · design</span><p><strong>TokenIR</strong> — model input/output units, encoding profile and continuation identity.</p></article>
+<article><span class="cd-chip cd-chip--established">CUDA / Vulkan qualified</span><p><strong>Backend adapters</strong> — GLSL→SPIR-V (glslang), SPIRV-Cross→MSL, MLX source/native, SDL3 GPU.</p></article></div>
+  <p class="cd-caption"><span class="micro">Compilation path · source → typed IR → tiling → backend. 160 runtime modules, 215 test modules, 16 golden suites.</span></p>
+ </section>
+ <section class="section" id="qual" aria-labelledby="qual-title">
+  <div class="lead"><div><span class="cd-eyebrow">07 &nbsp; Qualification</span><h2 id="qual-title">What runs now.</h2></div><p>Honest capability boundaries. A historical pass is never fresh evidence; fresh checks run in the release environment. Green is qualified, amber is design or reference, open is not yet started.</p></div>
+  <div class="evidence"><article><span class="cd-chip cd-chip--established">Qualified</span><p><strong>Mathematical reference (rc1)</strong> — seven bounded ops with a deterministic evaluator, on Linux and Windows, standard-library only.</p></article>
+<article><span class="cd-chip cd-chip--established">Qualified</span><p><strong>Windows CUDA</strong> — the existing numerical path, preserved.</p></article>
+<article><span class="cd-chip cd-chip--established">Qualified</span><p><strong>Vulkan / GLSL→SPIR-V</strong> — glslang and SPIRV-Cross; golden SPIR-V and MSL present.</p></article>
+<article><span class="cd-chip cd-chip--context">Reference only</span><p><strong>Full inference engine</strong> — no trained weights (<code>real_gpt2:false</code>, <code>native_execution:false</code>).</p></article>
+<article><span class="cd-chip cd-chip--open">Not started</span><p><strong>Mac Metal / MLX</strong> — to be qualified from a frozen Windows checkpoint, as a separate claim.</p></article>
+<article><span class="cd-chip cd-chip--open">Not claimed</span><p><strong>CUDA → Metal compatibility</strong> — not a capability.</p></article></div>
  </section>
  <div class="action" id="releases" hidden><span class="micro">Explore VisiLang</span></div>
  <a class="next" href="../relativity/index.html"><span class="micro">Next project &nbsp; / &nbsp; 03</span><span>Relativity ↗</span></a>
