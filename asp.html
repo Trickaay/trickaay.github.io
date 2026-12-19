@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASP · Agent State Protocol · Cross Dynamics</title>
+<meta name="description" content="The Agent State Protocol: a small, provider-neutral control layer for AI agents. MCP carries it; a state machine decides what the agent may do next. Install it in any MCP-speaking agent in one config block.">
+<link rel="icon" href="assets/cross.svg">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/bundle.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/site.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cross Dynamics">
+<meta property="og:url" content="https://trickaay.github.io/asp.html">
+<meta property="og:title" content="Agent State Protocol · Cross Dynamics">
+<meta property="og:description" content="A provider-neutral control layer for AI agents. MCP is the transport; a state machine is the control. Install it in any MCP agent in one config block.">
+<meta property="og:image" content="https://trickaay.github.io/assets/og-dra.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent State Protocol · Cross Dynamics">
+<meta name="twitter:description" content="A provider-neutral control layer for AI agents — MCP is the transport, a state machine is the control.">
+<meta name="twitter:image" content="https://trickaay.github.io/assets/og-dra.jpg">
+<style>
+/* ASP page — scoped components, built on tokens.css variables */
+.asp-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;font-weight:650;font-size:14px}
+.asp-flow .node{padding:8px 14px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--surface-sunken)}
+.asp-flow .node.lit{border-color:var(--ember);color:var(--ember-text)}
+.asp-flow .arr{color:var(--ember);font-weight:800}
+.asp-verbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.asp-verb{border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:16px 18px;background:var(--surface-card)}
+.asp-verb h3{margin:.1em 0 .3em}
+.asp-verb code{font-family:var(--font-mono);font-size:13px;color:var(--ember-text)}
+
+/* installer */
+.inst{border:1px solid var(--hairline);border-radius:var(--radius-lg);overflow:hidden;margin:18px 0;background:var(--surface-card)}
+.inst-tabs{display:flex;flex-wrap:wrap;gap:2px;background:var(--surface-sunken);padding:6px;border-bottom:1px solid var(--hairline)}
+.inst-tabs button{appearance:none;border:1px solid transparent;background:transparent;color:var(--ink-muted);font:inherit;font-weight:600;font-size:13px;padding:8px 14px;border-radius:var(--radius-md);cursor:pointer}
+.inst-tabs button:hover{color:var(--ink)}
+.inst-tabs button[aria-selected="true"]{background:var(--surface-card);color:var(--ink);border-color:var(--hairline)}
+.inst-body{padding:18px 20px}
+.inst-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.inst-file{font-family:var(--font-mono);font-size:13px;color:var(--ink-muted)}
+.inst-file b{color:var(--ink)}
+.inst-copy{appearance:none;border:1px solid var(--hairline);background:var(--surface-sunken);color:var(--ink-muted);font:inherit;font-weight:600;font-size:12px;padding:5px 12px;border-radius:var(--radius-md);cursor:pointer}
+.inst-copy:hover{color:var(--ink);border-color:var(--ink-faint)}
+.inst-pre{background:#192e37;color:#eef4ef;border-radius:var(--radius-md);padding:14px 16px;font:13px/1.65 var(--font-mono);overflow:auto;margin:0;white-space:pre}
+.inst-note{font-size:13px;color:var(--ink-muted);margin:12px 0 0}
+.inst-note code{font-family:var(--font-mono);font-size:12px;background:var(--surface-sunken);padding:1px 5px;border-radius:4px}
+[data-theme="dark"] .inst-pre{background:#0d1620}
+
+/* steps */
+.asp-steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.asp-steps li{list-style:none;counter-increment:step;border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:16px 18px;background:var(--surface-card);position:relative}
+.asp-steps li::before{content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:var(--radius-pill);background:var(--ember);color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
+.asp-steps b{display:block;margin-bottom:4px}
+.asp-steps p{margin:0;font-size:14px;color:var(--ink-muted)}
+.asp-steps code{font-family:var(--font-mono);font-size:12px}
+
+/* guard table */
+.asp-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+.asp-table th,.asp-table td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--hairline);vertical-align:top}
+.asp-table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:650}
+.asp-table code{font-family:var(--font-mono);font-size:12.5px;color:var(--ember-text)}
+.asp-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.asp-levels div{border:1px solid var(--hairline);border-radius:var(--radius-md);padding:12px 14px;background:var(--surface-card)}
+.asp-levels code{font-family:var(--font-mono);font-weight:700;color:var(--ink)}
+.asp-levels p{margin:.3em 0 0;font-size:13px;color:var(--ink-muted)}
+.tri{font-family:var(--font-mono);font-weight:700}
+.tri .s{color:#c0392b}.tri .c{color:#c99400}.tri .g{color:#2f8f57}
+</style>
+</head>
+<body class="cd-page" id="top" data-project="asp">
+<a class="skip" href="#install">Skip to the installer</a>
+<header class="bound bar">
+ <a class="brand" href="index.html" aria-label="Cross Dynamics home"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="2.8"><ellipse cx="17.5" cy="20" rx="11.6" ry="18.2" transform="rotate(-29 17.5 20)"/><ellipse cx="26.5" cy="20" rx="11.6" ry="18.2" transform="rotate(29 26.5 20)"/></svg>Cross<br>Dynamics</a>
+ <nav class="links" aria-label="Research projects"><a href="dra.html">DRA</a><a href="visilang/index.html">VisiLang</a><a href="relativity/index.html">Relativity</a><a href="asp.html" aria-current="page">ASP</a></nav>
+ <div class="wrap"><a class="repo" href="https://github.com/Trickaay/Agent-state-protocol" target="_blank" rel="noopener" aria-label="View the Agent State Protocol repository on GitHub" title="View source on GitHub" style="display:inline-flex;align-items:center;color:var(--ink-faint)"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 00-2.53 15.6c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 008 .2z"/></svg></a><button id="theme" type="button">◐ &nbsp;Dark</button><details id="menu"><summary>Menu</summary><div><a href="#what">What it is</a>
+<a href="#install">Install</a>
+<a href="#loop">The loop</a>
+<a href="#runtimes">Runtimes</a>
+<a href="#conformance">Conformance</a>
+<a href="#status">Status</a><a href="index.html">← Cross Dynamics</a></div></details></div>
+</header>
+<main>
+ <div class="hero">
+  <div>
+   <span class="cd-eyebrow">Cross Dynamics · Agent tooling</span>
+   <h1>What should an<br>agent do <em>next?</em></h1>
+   <p class="intro"><strong>The Agent State Protocol is a small control layer for AI agents. It turns "here is every tool, good luck" into "here is the one state you are in, and the few moves that are legal from it."</strong> MCP carries it; a state machine decides. It installs into any MCP-speaking agent in a single config block — the same one, whatever the provider.</p>
+   <div class="action"><a class="pill primary" href="#install">Install it &nbsp;↓</a><a href="#loop">See the loop &nbsp;↓</a></div>
+  </div>
+  <svg class="art" aria-hidden="true" viewBox="0 0 500 390" fill="none" stroke="currentColor" stroke-width="1.6">
+   <!-- state machine: start -> working -> done, with a step loop -->
+   <g>
+    <circle cx="95" cy="110" r="42"/><text class="arttext" x="95" y="116" text-anchor="middle" fill="currentColor" stroke="none" style="font-size:15px">start</text>
+    <circle cx="250" cy="195" r="48"/><text class="arttext" x="250" y="201" text-anchor="middle" fill="currentColor" stroke="none" style="font-size:15px">working</text>
+    <circle cx="405" cy="285" r="42" stroke-width="3.4"/><text class="arttext" x="405" y="291" text-anchor="middle" fill="currentColor" stroke="none" style="font-size:15px">done</text>
+   </g>
+   <g stroke-dasharray="0">
+    <path d="M133 135 L205 178" marker-end="url(#ah)"/>
+    <path d="M292 225 L365 266" marker-end="url(#ah)"/>
+    <path d="M250 147 C150 60 70 150 90 68" opacity="0"/>
+   </g>
+   <!-- step self-loop on working -->
+   <path d="M232 150 C205 110 300 105 272 152" marker-end="url(#ah)"/>
+   <text class="arttext" x="250" y="96" text-anchor="middle" fill="currentColor" stroke="none" style="font-size:12px" opacity=".7">step</text>
+   <!-- ternary traffic-light (DRA echo) -->
+   <g transform="translate(60 250)">
+    <rect x="0" y="0" width="34" height="86" rx="10" fill="var(--surface-sunken)"/>
+    <circle cx="17" cy="20" r="9" fill="#c0392b" stroke="none"/>
+    <circle cx="17" cy="43" r="9" fill="#c99400" stroke="none"/>
+    <circle cx="17" cy="66" r="9" fill="#2f8f57" stroke="none"/>
+   </g>
+   <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="currentColor" stroke="none"/></marker></defs>
+  </svg>
+ </div>
+
+ <nav class="indexnav" aria-label="On this page"><a href="#what"><span>01</span>What it is</a>
+<a href="#install"><span>02</span>Install</a>
+<a href="#loop"><span>03</span>The loop</a>
+<a href="#runtimes"><span>04</span>Runtimes</a>
+<a href="#conformance"><span>05</span>Conformance</a>
+<a href="#status"><span>06</span>Status</a><small>v0.1 · MIT</small></nav>
+
+ <section class="section" id="what" aria-labelledby="what-title">
+  <div class="lead"><div><span class="cd-eyebrow">01 &nbsp; What it is</span><h2 id="what-title">MCP carries it. A state machine steers it.</h2></div><p>Two layers, cleanly split: one moves bytes, the other decides what is allowed.</p></div>
+  <div class="columns"><div class="prose"><p>Model Context Protocol (MCP) is now the common way an agent reaches its tools. It is a fine <em>transport</em> — but it says nothing about <em>sequence</em>. Every tool is visible at once, in every situation. The agent holds the whole map and has to remember where it is on it.</p>
+<p>ASP adds the missing layer. It is an ordinary MCP server, so any MCP-speaking agent already knows how to talk to it — but the only thing it serves is a <strong>frame</strong>: the current state, its goal, and the handful of tools and transitions that are legal right now.</p></div>
+<div class="prose"><p>The state machine is doing two jobs at once. It is the <strong>capability boundary</strong> — a tool the current state does not list simply cannot be called. And it is the <strong>attention budget</strong> — the agent reads a short frame instead of a long catalogue, so its context stays about the task, not about the toolbox.</p>
+<p>Everything travels as plain JSON documents, validated by JSON Schema. Nothing about ASP is specific to one model or one vendor.</p></div></div>
+  <div class="asp-verbs">
+   <div class="asp-verb"><h3>Two verbs</h3><p><code>asp_get_frame</code> — host → agent: the current state slice.<br><code>asp_step</code> — agent → host: one move (a tool call plus the transition it takes).</p></div>
+   <div class="asp-verb"><h3>Five documents</h3><p>A <b>manifest</b> (the machine), a <b>frame</b> (what you see now), a <b>step</b> (one move), a <b>step-result</b> (what happened), and a <b>hypergraph</b> for the deterministic variant.</p></div>
+   <div class="asp-verb"><h3>One wire shape</h3><p>LLM-driven or algebra-driven, the packets on the wire are identical — so a conformance test can't tell which kind of runtime it is talking to.</p></div>
+  </div>
+ </section>
+
+ <section class="section" id="install" aria-labelledby="install-title">
+  <div class="lead"><div><span class="cd-eyebrow">02 &nbsp; Install</span><h2 id="install-title">The same block, whatever you run.</h2></div><p>Pick your agent. The config file and its path change; the server you register does not. That sameness <em>is</em> the point.</p></div>
+
+  <div class="asp-flow" aria-hidden="true"><span class="node lit" id="flow-agent">your agent</span><span class="arr">→</span><span class="node">MCP · stdio</span><span class="arr">→</span><span class="node">asp_mcp.py</span><span class="arr">→</span><span class="node">your tools</span><span class="arr" style="color:var(--ink-faint)">↺</span><span class="node">state machine</span></div>
+
+  <p class="small">First, get the server (one small Python file plus a manifest):</p>
+  <pre class="inst-pre" style="margin:10px 0 0">git clone https://github.com/Trickaay/Agent-state-protocol.git
+cd Agent-state-protocol</pre>
+
+  <div class="inst" id="installer">
+   <div class="inst-tabs" role="tablist" aria-label="Choose your agent">
+    <button role="tab" data-k="claude" aria-selected="true">Claude Code</button>
+    <button role="tab" data-k="codex" aria-selected="false">OpenAI Codex</button>
+    <button role="tab" data-k="gemini" aria-selected="false">Gemini CLI</button>
+    <button role="tab" data-k="opencode" aria-selected="false">OpenCode</button>
+    <button role="tab" data-k="generic" aria-selected="false">Any MCP client</button>
+   </div>
+   <div class="inst-body">
+    <div class="inst-meta"><span class="inst-file">Add to <b id="inst-file">.mcp.json</b></span><button class="inst-copy" id="inst-copy" type="button">Copy</button></div>
+    <pre class="inst-pre" id="inst-pre"></pre>
+    <p class="inst-note" id="inst-note"></p>
+   </div>
+  </div>
+
+  <ol class="asp-steps">
+   <li><b>Register the server</b><p>Drop the block above into your agent's MCP config, from the cloned folder.</p></li>
+   <li><b>Restart the agent</b><p>It launches <code>asp_mcp.py</code> over stdio and lists the ASP tools.</p></li>
+   <li><b>Get your first frame</b><p>Call <code>asp_get_frame</code>. You get the start state and only its legal moves.</p></li>
+   <li><b>Step through</b><p>Each <code>asp_step</code> returns the next frame. The machine, not the prompt, bounds what's reachable.</p></li>
+  </ol>
+ </section>
+
+ <section class="section" id="loop" aria-labelledby="loop-title">
+  <div class="lead"><div><span class="cd-eyebrow">03 &nbsp; The loop</span><h2 id="loop-title">Frame, step, result — repeat.</h2></div><p>One turn of ASP is three documents. The host stays in control the whole way round.</p></div>
+  <div class="asp-flow"><span class="node">host builds a <b>frame</b></span><span class="arr">→</span><span class="node">agent returns a <b>step</b></span><span class="arr">→</span><span class="node">host validates &amp; replies with a <b>step-result</b> + the next frame</span></div>
+  <p>A step is accepted only if it obeys the machine. The host checks every move against a small table of guards, and answers with a typed status rather than a free-text apology:</p>
+  <table class="asp-table">
+   <thead><tr><th>Guard</th><th>Rejects a step when…</th></tr></thead>
+   <tbody>
+    <tr><td><code>ASP_GUARD_TOOL</code></td><td>it calls a tool the current state does not allow.</td></tr>
+    <tr><td><code>ASP_GUARD_TRANSITION</code></td><td>it takes a transition that is not offered from here.</td></tr>
+    <tr><td><code>ASP_CONTEXT_KEY</code></td><td>it writes a context key the manifest never declared.</td></tr>
+    <tr><td><code>ASP_TERMINAL</code></td><td>it tries to move on from a state marked terminal.</td></tr>
+    <tr><td><code>ASP_ROLE_TOOL</code> / <code>ASP_ROLE_TRANSITION</code></td><td>the acting role is not permitted that tool or transition.</td></tr>
+   </tbody>
+  </table>
+  <p class="small">Statuses come back as <code>ok</code>, <code>rejected</code>, <code>missing_witness</code> or <code>open_witness_gap</code> — machine-readable, so the agent can correct itself without guessing.</p>
+ </section>
+
+ <section class="section" id="runtimes" aria-labelledby="runtimes-title">
+  <div class="lead"><div><span class="cd-eyebrow">04 &nbsp; Runtimes</span><h2 id="runtimes-title">Two engines, one protocol.</h2></div><p>The same wire shape is driven two very different ways — your choice per machine.</p></div>
+  <div class="columns"><div class="prose"><h3>LLM-driven</h3><p>Transitions carry a <em>soft</em> condition in natural language, and the model judges when it holds. The runtime still enforces the hard part — only legal tools, only offered transitions, only declared context. Good for open-ended work where the next move is a matter of judgement.</p></div>
+<div class="prose"><h3>Algebra-driven (DRA)</h3><p>The deterministic variant. State is a ternary field <span class="tri"><span class="s">−1</span> / <span class="c">0</span> / <span class="g">+1</span></span> — the traffic-light grid from <a href="dra.html">Domain Representation Algebra</a>. A typed operator contracts the input into an output, a guard checks the required sign, and the transition fires with a witness-reconstructed tool call. No model in the loop; same packets on the wire.</p></div></div>
+ </section>
+
+ <section class="section" id="conformance" aria-labelledby="conformance-title">
+  <div class="lead"><div><span class="cd-eyebrow">05 &nbsp; Conformance</span><h2 id="conformance-title">Prove your server speaks it.</h2></div><p>A black-box harness launches any ASP server and talks to it only over the wire — it imports nothing from the reference code, so a server in any language passes the same way.</p></div>
+  <div class="asp-levels">
+   <div><code>core</code><p>Frames, steps, guards, the terminal rule.</p></div>
+   <div><code>roles</code><p>Role-scoped tools and transitions.</p></div>
+   <div><code>dra</code><p>The deterministic engine, witnesses and signs.</p></div>
+   <div><code>http</code><p>The optional HTTP binding alongside stdio.</p></div>
+  </div>
+  <p>Run it against your own implementation:</p>
+  <pre class="inst-pre">python conformance/run_conformance.py --level all -- python asp_mcp.py manifest.json</pre>
+  <p class="small">Each check is tagged to a clause of the spec, and a deliberately broken manifest makes it fail — so a pass means something.</p>
+ </section>
+
+ <section class="section" id="status" aria-labelledby="status-title">
+  <div class="lead"><div><span class="cd-eyebrow">06 &nbsp; Status</span><h2 id="status-title">Honest about what v0.1 is.</h2></div><p>A small, working base — not a finished standard.</p></div>
+  <div class="ov-chiprow" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0"><span class="cd-chip cd-chip--established">Runs today</span><span class="cd-chip cd-chip--open">v0.1 · evolving</span><span class="cd-chip cd-chip--context">MIT licensed</span></div>
+  <div class="columns"><div class="prose"><h3>Solid</h3><p>Both runtimes run from a source checkout; the MCP stdio server is hardened to the JSON-RPC it needs; the four JSON Schemas validate every example; and the conformance harness passes at all four levels.</p></div>
+<div class="prose"><h3>Still early</h3><p>Roles are self-asserted — a policy layer, not a security boundary. The spec is version 0.1 and will move. There is no package on an index yet; you run it from the repository. Treat it as a credible base to build on, not a frozen standard.</p></div></div>
+  <div class="action" style="margin-top:18px"><a class="pill primary" href="https://github.com/Trickaay/Agent-state-protocol" target="_blank" rel="noopener">The repository &nbsp;↗</a><a href="index.html">← Back to Cross Dynamics</a></div>
+ </section>
+
+ <a class="next" href="index.html"><span class="micro">Part of &nbsp; / &nbsp; Cross Dynamics</span><span>One idea, from maths to machine ↗</span></a>
+</main>
+<footer><div class="bound row"><strong>Cross Dynamics &nbsp; / &nbsp; Research</strong><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+(function(){
+  var DATA = {
+    claude: {
+      file: ".mcp.json",
+      code: '{\n  "mcpServers": {\n    "asp": {\n      "command": "python",\n      "args": ["asp_mcp.py", "manifest.json"]\n    }\n  }\n}',
+      note: 'Or run <code>claude mcp add asp -- python asp_mcp.py manifest.json</code> from the repo folder.'
+    },
+    codex: {
+      file: "~/.codex/config.toml",
+      code: '[mcp_servers.asp]\ncommand = "python"\nargs = ["asp_mcp.py", "manifest.json"]',
+      note: 'Codex reads MCP servers from <code>config.toml</code> under a <code>[mcp_servers.&lt;name&gt;]</code> table.'
+    },
+    gemini: {
+      file: "~/.gemini/settings.json",
+      code: '{\n  "mcpServers": {\n    "asp": {\n      "command": "python",\n      "args": ["asp_mcp.py", "manifest.json"]\n    }\n  }\n}',
+      note: 'Same shape as Claude Code — Gemini CLI keeps its servers in <code>settings.json</code>.'
+    },
+    opencode: {
+      file: "opencode.json",
+      code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "mcp": {\n    "asp": {\n      "type": "local",\n      "command": ["python", "asp_mcp.py", "manifest.json"],\n      "enabled": true\n    }\n  }\n}',
+      note: 'OpenCode takes the command as an array under a <code>local</code> MCP entry.'
+    },
+    generic: {
+      file: "your MCP client config",
+      code: 'command: python\nargs:    ["asp_mcp.py", "manifest.json"]\ntransport: stdio',
+      note: 'Any MCP client works — register a local stdio server that launches the two-argument command. Swap <code>manifest.json</code> for <code>dra_hypergraph.json</code> to run the deterministic engine.'
+    }
+  };
+  var pre  = document.getElementById('inst-pre');
+  var file = document.getElementById('inst-file');
+  var note = document.getElementById('inst-note');
+  var copy = document.getElementById('inst-copy');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.inst-tabs button'));
+  var current = 'claude';
+  function show(k){
+    current = k;
+    var d = DATA[k];
+    pre.textContent = d.code;
+    file.textContent = d.file;
+    note.innerHTML = d.note;
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.k === k ? 'true' : 'false'); });
+    copy.textContent = 'Copy';
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.k); }); });
+  copy.addEventListener('click', function(){
+    var text = DATA[current].code;
+    navigator.clipboard && navigator.clipboard.writeText(text).then(
+      function(){ copy.textContent = 'Copied ✓'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1600); },
+      function(){ copy.textContent = 'Copy failed'; }
+    );
+  });
+  show('claude');
+})();
+</script>
+</body>
+</html>

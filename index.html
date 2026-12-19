@@ -24,19 +24,21 @@
 .ov-flow span.arr{color:var(--ember,#cf4d18);font-weight:800}
 .ov-pre{background:#192e37;color:#eef4ef;border-radius:9px;padding:14px 16px;font:13px/1.6 ui-monospace,Consolas,monospace;overflow:auto;margin:10px 0}
 .ov-chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ov-also{border:1px solid var(--hairline,#ddd7cc);border-radius:14px;padding:18px 22px;margin-top:22px;background:var(--surface-card,#fbfaf7)}
+.ov-also h3{margin:.2em 0 .4em}
 </style>
 </head>
 <body class="cd-page" id="top" data-project="overview">
 <a class="skip" href="#why">Skip to the overview</a>
 <header class="bound bar">
  <a class="brand" href="index.html" aria-label="Cross Dynamics home"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="2.8"><ellipse cx="17.5" cy="20" rx="11.6" ry="18.2" transform="rotate(-29 17.5 20)"/><ellipse cx="26.5" cy="20" rx="11.6" ry="18.2" transform="rotate(29 26.5 20)"/></svg>Cross<br>Dynamics</a>
- <nav class="links" aria-label="Research projects"><a href="dra.html">DRA</a><a href="visilang/index.html">VisiLang</a><a href="relativity/index.html">Relativity</a></nav>
+ <nav class="links" aria-label="Research projects"><a href="dra.html">DRA</a><a href="visilang/index.html">VisiLang</a><a href="relativity/index.html">Relativity</a><a href="asp.html">ASP</a></nav>
  <div class="wrap"><a class="repo" href="https://github.com/Trickaay" target="_blank" rel="noopener" aria-label="Cross Dynamics on GitHub" title="GitHub" style="display:inline-flex;align-items:center;color:var(--ink-faint)"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 00-2.53 15.6c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 008 .2z"/></svg></a><button id="theme" type="button">◐ &nbsp;Dark</button><details id="menu"><summary>Menu</summary><div><a href="#why">Why</a>
 <a href="#model">The idea</a>
 <a href="#projects">Projects</a>
 <a href="#run">See it run</a>
 <a href="#try">Try it</a>
-<a href="#status">Status</a><a href="#about">About</a></div></details></div>
+<a href="#status">Status</a><a href="#about">About</a><a href="asp.html">Agent State Protocol →</a></div></details></div>
 </header>
 <main>
  <div class="hero">
@@ -72,6 +74,12 @@
    <div class="prose"><span class="cd-eyebrow">The showcase</span><h3>Relativity</h3><p>A live Solar System gravity simulation driven by VisiLang's kernel DSL — the maths and the language, running on real hardware.</p><p><a href="relativity/index.html">Explore Relativity →</a></p></div>
   </div>
   <p class="small">DRA gives VisiLang its meaning; Relativity is VisiLang running.</p>
+  <div class="ov-also">
+   <span class="cd-eyebrow">Also from Cross Dynamics · Agent tooling</span>
+   <h3>Agent State Protocol</h3>
+   <p>A separate strand, built on the same instinct: keep the meaning explicit. ASP is a small, provider-neutral control layer for AI agents — MCP carries it, and a state machine decides what the agent may do next, instead of exposing every tool at once. It installs into any MCP-speaking agent in a single config block.</p>
+   <p><a href="asp.html">Explore ASP →</a></p>
+  </div>
  </section>
 
  <section class="section" id="run" aria-labelledby="run-title">
