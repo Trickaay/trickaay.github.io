@@ -3,125 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRA · What do three probes miss? · Cross Dynamics</title>
-<meta name="description" content="Three probes measure the differences between three numbers. Can you recover the original numbers from their readings?">
+<title>Cross Dynamics · One idea, from maths to machine</title>
+<meta name="description" content="Cross Dynamics is one researcher's work on keeping a computation's meaning intact — from the mathematics that defines it (DRA), to the language that expresses it (VisiLang), to the hardware that runs it (Relativity).">
 <link rel="icon" href="assets/cross.svg">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/bundle.css">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/dra.css">
-<script defer src="assets/releases.js"></script>
 <script defer src="assets/site.js"></script>
-<script defer src="assets/probes.js"></script>
-<script defer src="assets/dra.js"></script>
-<link rel="stylesheet" href="assets/library.css">
-<script defer src="assets/library.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cross Dynamics">
 <meta property="og:url" content="https://trickaay.github.io/">
-<meta property="og:title" content="Domain Representation Algebra · Cross Dynamics">
-<meta property="og:description" content="The maths under VisiLang: which relationships survive a change of representation. Explore the interactive edition.">
+<meta property="og:title" content="Cross Dynamics · One idea, from maths to machine">
+<meta property="og:description" content="Keep a computation's meaning intact — from the maths (DRA), to the language (VisiLang), to the hardware (Relativity).">
 <meta property="og:image" content="https://trickaay.github.io/assets/og-dra.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cross Dynamics — Domain Representation Algebra">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Domain Representation Algebra · Cross Dynamics">
-<meta name="twitter:description" content="The maths under VisiLang: which relationships survive a change of representation.">
-<meta name="twitter:image" content="https://trickaay.github.io/assets/og-dra.jpg">
+<style>
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.ov-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;font-weight:650}
+.ov-flow span.step{padding:8px 14px;border:1px solid var(--line,#dcd7cc);border-radius:10px;background:var(--surface-sunken,#eae7df)}
+.ov-flow span.arr{color:var(--ember,#cf4d18);font-weight:800}
+.ov-pre{background:#192e37;color:#eef4ef;border-radius:9px;padding:14px 16px;font:13px/1.6 ui-monospace,Consolas,monospace;overflow:auto;margin:10px 0}
+.ov-chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+</style>
 </head>
-<body class="cd-page" id="top" data-project="dra">
-<a class="skip" href="#experiment">Skip to experiment</a>
+<body class="cd-page" id="top" data-project="overview">
+<a class="skip" href="#why">Skip to the overview</a>
 <header class="bound bar">
  <a class="brand" href="index.html" aria-label="Cross Dynamics home"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="2.8"><ellipse cx="17.5" cy="20" rx="11.6" ry="18.2" transform="rotate(-29 17.5 20)"/><ellipse cx="26.5" cy="20" rx="11.6" ry="18.2" transform="rotate(29 26.5 20)"/></svg>Cross<br>Dynamics</a>
- <nav class="links" aria-label="Research projects"><a href="index.html" aria-current="page">DRA</a><a href="visilang/index.html">VisiLang</a><a href="relativity/index.html">Relativity</a></nav>
- <div class="wrap"><a class="repo" href="https://github.com/Trickaay/Domain-Representation-Algebra" target="_blank" rel="noopener" aria-label="View the Domain Representation Algebra repository on GitHub" title="View source on GitHub" style="display:inline-flex;align-items:center;color:var(--ink-faint)"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 00-2.53 15.6c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 008 .2z"/></svg></a><button id="theme" type="button">◐ &nbsp;Dark</button><details id="menu"><summary>Menu</summary><div><a href="#experiment">Experiment</a>
-<a href="#library">Library</a>
-<a href="#results">Results</a>
-<a href="#method">Method</a>
-<a href="#evidence">Evidence</a><a href="#algebra">Algebra</a><a href="#laws">Status</a><a href="visilang/index.html">Next · VisiLang →</a></div></details></div>
+ <nav class="links" aria-label="Research projects"><a href="dra.html">DRA</a><a href="visilang/index.html">VisiLang</a><a href="relativity/index.html">Relativity</a></nav>
+ <div class="wrap"><a class="repo" href="https://github.com/Trickaay" target="_blank" rel="noopener" aria-label="Cross Dynamics on GitHub" title="GitHub" style="display:inline-flex;align-items:center;color:var(--ink-faint)"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 00-2.53 15.6c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 008 .2z"/></svg></a><button id="theme" type="button">◐ &nbsp;Dark</button><details id="menu"><summary>Menu</summary><div><a href="#why">Why</a>
+<a href="#model">The idea</a>
+<a href="#projects">Projects</a>
+<a href="#run">See it run</a>
+<a href="#try">Try it</a>
+<a href="#status">Status</a><a href="#about">About</a></div></details></div>
 </header>
 <main>
  <div class="hero">
   <div>
-   <span class="cd-eyebrow">01 / 03 &nbsp; Domain Representation Algebra</span>
-   <h1>What do three<br>probes <em>miss?</em></h1>
-   <p class="intro"><strong>Domain Representation Algebra is a way of working out which facts about a system survive when you change how it’s represented — and which quietly disappear.</strong> Here, three probes measure only the differences between three numbers. Can you recover the originals from their readings?</p>
-   <div class="action"><a class="pill primary" href="#experiment">Try the probes &nbsp;↓</a><a href="#library">Browse 11 experiments &nbsp;↓</a></div>
+   <span class="cd-eyebrow">Cross Dynamics · Research</span>
+   <h1>One idea, from<br>maths to <em>machine.</em></h1>
+   <p class="intro"><strong>When you change how a computation is represented — from the mathematics that defines it, to the language that writes it, to the hardware that runs it — how do you keep its meaning intact?</strong> Cross Dynamics is one researcher's attempt to answer that, in three connected pieces.</p>
+   <div class="action"><a class="pill primary" href="#why">Read why &nbsp;↓</a><a href="relativity/index.html">See it run &nbsp;↗</a></div>
   </div>
-  <svg class="art" aria-hidden="true" viewBox="0 0 500 390" fill="none" stroke="currentColor" stroke-width="1.45"><g opacity=".48" stroke-width=".85"><path d="M250 23v10" transform="rotate(0 250 195)"/><path d="M250 23v4" transform="rotate(6 250 195)"/><path d="M250 23v4" transform="rotate(12 250 195)"/><path d="M250 23v4" transform="rotate(18 250 195)"/><path d="M250 23v4" transform="rotate(24 250 195)"/><path d="M250 23v10" transform="rotate(30 250 195)"/><path d="M250 23v4" transform="rotate(36 250 195)"/><path d="M250 23v4" transform="rotate(42 250 195)"/><path d="M250 23v4" transform="rotate(48 250 195)"/><path d="M250 23v4" transform="rotate(54 250 195)"/><path d="M250 23v10" transform="rotate(60 250 195)"/><path d="M250 23v4" transform="rotate(66 250 195)"/><path d="M250 23v4" transform="rotate(72 250 195)"/><path d="M250 23v4" transform="rotate(78 250 195)"/><path d="M250 23v4" transform="rotate(84 250 195)"/><path d="M250 23v10" transform="rotate(90 250 195)"/><path d="M250 23v4" transform="rotate(96 250 195)"/><path d="M250 23v4" transform="rotate(102 250 195)"/><path d="M250 23v4" transform="rotate(108 250 195)"/><path d="M250 23v4" transform="rotate(114 250 195)"/><path d="M250 23v10" transform="rotate(120 250 195)"/><path d="M250 23v4" transform="rotate(126 250 195)"/><path d="M250 23v4" transform="rotate(132 250 195)"/><path d="M250 23v4" transform="rotate(138 250 195)"/><path d="M250 23v4" transform="rotate(144 250 195)"/><path d="M250 23v10" transform="rotate(150 250 195)"/><path d="M250 23v4" transform="rotate(156 250 195)"/><path d="M250 23v4" transform="rotate(162 250 195)"/><path d="M250 23v4" transform="rotate(168 250 195)"/><path d="M250 23v4" transform="rotate(174 250 195)"/><path d="M250 23v10" transform="rotate(180 250 195)"/><path d="M250 23v4" transform="rotate(186 250 195)"/><path d="M250 23v4" transform="rotate(192 250 195)"/><path d="M250 23v4" transform="rotate(198 250 195)"/><path d="M250 23v4" transform="rotate(204 250 195)"/><path d="M250 23v10" transform="rotate(210 250 195)"/><path d="M250 23v4" transform="rotate(216 250 195)"/><path d="M250 23v4" transform="rotate(222 250 195)"/><path d="M250 23v4" transform="rotate(228 250 195)"/><path d="M250 23v4" transform="rotate(234 250 195)"/><path d="M250 23v10" transform="rotate(240 250 195)"/><path d="M250 23v4" transform="rotate(246 250 195)"/><path d="M250 23v4" transform="rotate(252 250 195)"/><path d="M250 23v4" transform="rotate(258 250 195)"/><path d="M250 23v4" transform="rotate(264 250 195)"/><path d="M250 23v10" transform="rotate(270 250 195)"/><path d="M250 23v4" transform="rotate(276 250 195)"/><path d="M250 23v4" transform="rotate(282 250 195)"/><path d="M250 23v4" transform="rotate(288 250 195)"/><path d="M250 23v4" transform="rotate(294 250 195)"/><path d="M250 23v10" transform="rotate(300 250 195)"/><path d="M250 23v4" transform="rotate(306 250 195)"/><path d="M250 23v4" transform="rotate(312 250 195)"/><path d="M250 23v4" transform="rotate(318 250 195)"/><path d="M250 23v4" transform="rotate(324 250 195)"/><path d="M250 23v10" transform="rotate(330 250 195)"/><path d="M250 23v4" transform="rotate(336 250 195)"/><path d="M250 23v4" transform="rotate(342 250 195)"/><path d="M250 23v4" transform="rotate(348 250 195)"/><path d="M250 23v4" transform="rotate(354 250 195)"/><path d="M35 195h430M250 0v390" stroke-dasharray="3 5"/></g><g class="overlap"><circle cx="250" cy="132" r="119" fill="#df6136"/><circle cx="194" cy="229" r="119" fill="#d0e769"/><circle cx="306" cy="229" r="119" fill="#a1bdca"/></g><path d="M85 54l330 282M415 54L85 336M250 29v333" stroke-width="1" stroke-dasharray="2 6"/><circle cx="250" cy="132" r="119"/><circle cx="250" cy="132" r="5" fill="currentColor"/><circle cx="194" cy="229" r="119"/><circle cx="194" cy="229" r="5" fill="currentColor"/><circle cx="306" cy="229" r="119"/><circle cx="306" cy="229" r="5" fill="currentColor"/><path d="M194 229l56-97 56 97zM250 132l112-91h51M194 229L85 283H42M306 229l110 54h43"/><text class="arttext" x="415" y="45" fill="currentColor" stroke="none">A</text><text class="arttext" x="22" y="288" fill="currentColor" stroke="none">B</text><text class="arttext" x="463" y="288" fill="currentColor" stroke="none">C</text></svg>
+  <svg class="art" aria-hidden="true" viewBox="0 0 500 390" fill="none" stroke="currentColor" stroke-width="1.45"><g class="overlap"><circle cx="250" cy="138" r="112" fill="#df6136"/><circle cx="188" cy="238" r="112" fill="#d0e769"/><circle cx="312" cy="238" r="112" fill="#a1bdca"/></g><circle cx="250" cy="138" r="112"/><circle cx="188" cy="238" r="112"/><circle cx="312" cy="238" r="112"/><text class="arttext" x="250" y="118" text-anchor="middle" fill="currentColor" stroke="none">DRA</text><text class="arttext" x="150" y="262" text-anchor="middle" fill="currentColor" stroke="none">VisiLang</text><text class="arttext" x="352" y="262" text-anchor="middle" fill="currentColor" stroke="none">Relativity</text></svg>
  </div>
- <nav class="indexnav" aria-label="On this page"><a href="#experiment"><span>01</span>Experiment</a>
-<a href="#library"><span>02</span>Library</a>
-<a href="#results"><span>03</span>Results</a>
-<a href="#method"><span>04</span>Method</a>
-<a href="#evidence"><span>05</span>Evidence</a><a href="#algebra"><span>06</span>Algebra</a><a href="#laws"><span>07</span>Status</a><small>27 inputs · 5 measurements</small></nav>
- <section class="section" id="experiment" aria-labelledby="experiment-title">
-  <div class="lead"><div><span class="cd-eyebrow">01 &nbsp; Experiment</span><h2 id="experiment-title">Find the hidden shift.</h2></div><p>Start with the three values below. Shift all three up by one, then check whether the probe readings change. Try adding a total to the measurement.</p></div>
-  <div class="lab">
-<div class="labhead"><strong><span class="serial">DRA / 01</span> Three probes</strong><button id="reset">Reset</button></div>
-<div class="panelgrid">
-<div class="labbody stack"><span class="micro">Input triple</span><div id="lanes"></div>
-<div class="controls"><button class="primary" id="up">Shift all +1</button><button id="down">Shift all −1</button></div>
-<div class="stack"><label class="micro" for="mode">Measurement</label><select id="mode"></select></div></div>
-<div class="labbody stack"><span class="micro">Probe readings</span>
-<output id="observed" aria-live="polite"></output><div id="formula" class="mono small"></div>
-<div class="match"><h3 id="count"></h3><div class="controls" id="matches"></div></div>
-<p class="small">Each of these triples gives the same readings. Select one to make it the input.</p></div></div>
-<div class="labfoot"><span id="message" role="status"></span><span class="serial">a, b, c ∈ {−1, 0, 1}</span></div></div>
-<div class="mathbox" id="cycle"><h3>The cyclic difference operator</h3><div class="mathline"><span><span class="dra-matrix" style="--cols:3" role="img" aria-label="row 1, 0, 1, −1; row 2, −1, 0, 1; row 3, 1, −1, 0"><span>0</span><span>1</span><span>−1</span><span>−1</span><span>0</span><span>1</span><span>1</span><span>−1</span><span>0</span></span><span class="dra-matrix" style="--cols:1" data-values="input"><span>a</span><span>b</span><span>c</span></span></span><span>= <span class="dra-matrix" style="--cols:1" data-values="answer"><span>b − c</span><span>c − a</span><span>a − b</span></span></span></div><p class="small">Each row subtracts two inputs. These are the raw differences before taking signs, adding a reading or reducing modulo three. Try shifting all three inputs together.</p></div>
+
+ <section class="section" id="why" aria-labelledby="why-title">
+  <div class="lead"><div><span class="cd-eyebrow">01 &nbsp; Why</span><h2 id="why-title">Describe the work, not the machinery.</h2></div><p>The equation is the interesting part. Running it shouldn't mean losing sight of it.</p></div>
+  <div class="columns"><div class="prose"><p>Suppose you want thousands of particles to move under a force law. The equation is the part that matters. But to make it actually run, you also have to decide how to split the work across threads, where to keep each value, how to stop two threads changing the same data, and which device does the arithmetic.</p>
+<p>In most tools that machinery becomes tangled up with the idea — and the <em>meaning</em> of each value quietly leaks away. A number stops being "a velocity in this frame" and becomes just a float in an array.</p></div>
+<div class="prose"><p>Cross Dynamics keeps the idea and its meaning in front, and treats the machinery as something a typed system can carry and check for you. State what a value means once; have every step down to the hardware preserve or explicitly discard it.</p>
+<p>That single principle is what ties the three projects together.</p></div></div>
  </section>
- <section class="section" id="library" aria-labelledby="library-title">
-  <div class="lead"><div><span class="cd-eyebrow">02 &nbsp; Library / 11 experiments</span><h2 id="library-title">What can an observer know?</h2></div>
-  <p>Change what an instrument measures. Follow a hidden signal, line up two clocks or swap two observers. Each study explains what its example can establish.</p></div>
-  <div class="filter-row"><div id="topics" role="group" aria-label="Filter experiments"></div><output id="showing" class="small">11 of 11</output></div>
-  <div id="shelf"></div>
-  <p class="library-note">Adapted controls and examples from the Cross Dynamics ternary field and graph demos and Richard Cross’s DRA 0.1.0 reader. The observer experiments use synthetic data and recorded results. <a href="assets/dra-NOTICE.txt">Credits</a> · <a href="assets/dra-LICENSE-RESEARCH.txt">CC BY 4.0</a></p>
+
+ <section class="section" id="model" aria-labelledby="model-title">
+  <div class="lead"><div><span class="cd-eyebrow">02 &nbsp; The idea</span><h2 id="model-title">Keep the meaning all the way down.</h2></div><p>One mental model runs through everything here.</p></div>
+  <div class="ov-flow"><span class="step">Intent</span><span class="arr">→</span><span class="step">Typed meaning</span><span class="arr">→</span><span class="step">Hardware</span></div>
+  <div class="columns"><div class="prose"><p>A computation starts as <strong>intent</strong> — the idea you actually care about. It becomes a <strong>typed representation</strong> that declares what every value means and what must be preserved. Only then is it lowered to the <strong>hardware</strong> that runs it.</p></div>
+<div class="prose"><p>Nothing is "just an array of numbers." Each step has to say what it keeps and what it throws away — which is exactly the question the mathematics (DRA) exists to make precise.</p></div></div>
  </section>
- <dialog id="reader" aria-labelledby="readerTitle">
-  <div class="reader-bar"><button id="dismissStudy">← Library</button><strong id="readerTitle">Experiment</strong>
-   <div class="wrap"><button id="readerTheme">Dark</button><button id="prevStudy" aria-label="Previous experiment">←</button><button class="primary" id="nextStudy">Next →</button></div>
+
+ <section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="lead"><div><span class="cd-eyebrow">03 &nbsp; The work</span><h2 id="projects-title">Three projects, one spine.</h2></div><p>Each stands alone, but they share the principle above.</p></div>
+  <div class="ov-grid">
+   <div class="prose"><span class="cd-eyebrow">The mathematics</span><h3>DRA</h3><p>A small algebra, and reproducible experiments, for working out which facts survive a change of representation — and which quietly disappear.</p><p><a href="dra.html">Explore DRA →</a></p></div>
+   <div class="prose"><span class="cd-eyebrow">The language</span><h3>VisiLang</h3><p>A domain-typed compiler and runtime: describe a computation once and keep its meaning from source down to GPU shaders. Early, honest, runnable from source today.</p><p><a href="visilang/index.html">Explore VisiLang →</a></p></div>
+   <div class="prose"><span class="cd-eyebrow">The showcase</span><h3>Relativity</h3><p>A live Solar System gravity simulation driven by VisiLang's kernel DSL — the maths and the language, running on real hardware.</p><p><a href="relativity/index.html">Explore Relativity →</a></p></div>
   </div>
-  <iframe id="study" title="Experiment" sandbox="allow-scripts allow-downloads" allow="clipboard-write 'self'"></iframe>
- </dialog>
- <section class="section" id="results" aria-labelledby="results-title">
-  <div class="lead"><div><span class="cd-eyebrow">03 &nbsp; Results</span><h2 id="results-title">How much survives?</h2></div><p>Each bar counts the distinct readings produced by all 27 inputs. At 27, each reading identifies exactly one input. Choose a bar to test its measurement above.</p></div>
-  <div class="lab labbody stack"><div class="row"><span class="micro">Measurement</span><span class="micro">Distinct / 27</span></div><div id="bars"></div></div>
-<p class="cd-caption">The selected measurement is underlined. Each count comes from enumerating the inputs in this browser.</p>
+  <p class="small">DRA gives VisiLang its meaning; Relativity is VisiLang running.</p>
  </section>
- <section class="section" id="method" aria-labelledby="method-title">
-  <div class="lead"><div><span class="cd-eyebrow">04 &nbsp; Method</span><h2 id="method-title">Why does the total help?</h2></div><p>Adding a common shift cancels in every difference. The total changes by three times that shift, so the arithmetic you use matters.</p></div>
-  <div class="columns"><div class="prose"><h3>With ordinary integers</h3><p>Call the three readings d₁ = b − c, d₂ = c − a and d₃ = a − b. Adding the total s = a + b + c gives a way to recover the first input.</p><div class="equation">a = (s − d₂ + d₃) / 3</div><p>Now recover c from d₂ and b from d₁. With differences alone, a boundary can still pin down a unique triple. Try (−1, 0, 1).</p></div>
-<div class="prose"><h3>With residues modulo three</h3><p>A shift of one changes the total by three, which is zero modulo three. The total loses the clue. Keep the third input c instead and recover the other two directly.</p><div class="equation">a ≡ c − d₂ &nbsp; &nbsp; b ≡ c + d₁</div><p>Read each residue 0, 1 or 2 as the single allowed representative 0, 1 or −1. All 27 triples are distinguishable again.</p></div></div>
+
+ <section class="section" id="run" aria-labelledby="run-title">
+  <div class="lead"><div><span class="cd-eyebrow">04 &nbsp; See it run</span><h2 id="run-title">Rather look than read?</h2></div><p>Two things render in your browser right now.</p></div>
+  <div class="action"><a class="pill primary" href="relativity/index.html#simulator">Open the Relativity simulator &nbsp;↗</a><a href="dra.html#experiment">Try the DRA probes &nbsp;↗</a></div>
  </section>
- <section class="section" id="evidence" aria-labelledby="evidence-title">
-  <div class="lead"><div><span class="cd-eyebrow">05 &nbsp; Evidence</span><h2 id="evidence-title">What can we conclude?</h2></div><p>Domain Representation Algebra asks what survives when you change how a system is observed. Here the entire input space fits in a small table.</p></div>
-  <div class="evidence"><article><span class="cd-chip cd-chip--established">Exhaustive count</span><p>Across the 27 triples, differences give 19 distinct readings. Keeping only the signs gives 13. Adding the total gives 27 over integers and 9 modulo three. Keeping c with the modular differences gives 27.</p></article>
-<article><span class="cd-chip cd-chip--context">Scope</span><p>These counts depend on the input set and on the specific probes. A reading that identifies one input here can become ambiguous when the allowed range grows.</p></article></div>
-  <div class="study-links" id="readerStudies" hidden>
-   <span class="cd-eyebrow">DRA / Research edition 0.1.0</span>
-   <h3>What happens when two observers swap places?</h3>
-   <p>In the full reader, compare synthetic observations before and after a swap. Then try to identify a curved surface from the measurements alone.</p>
-   <div class="wrap" id="readerLinks"></div>
-  </div>
-  <details class="disclose"><summary>Sources &amp; reproducibility</summary><p>Adapted from Richard Cross / Cross Dynamics, Domain Representation Algebra, research edition 0.1.0, commit <code>7e6c0fdc4189</code>, the three-probe explorer and triples table. This page reuses the measurement functions with new controls. To repeat the count, group the 27 inputs by their ordered reading tuples for each measurement. Sign mode replaces each component by −1, 0 or 1.</p><p><a href="assets/dra-NOTICE.txt">Attribution</a> · <a href="assets/dra-LICENSE.txt">Software licence</a> · <a href="assets/dra-LICENSE-RESEARCH.txt">Research licence</a></p></details>
+
+ <section class="section" id="try" aria-labelledby="try-title">
+  <div class="lead"><div><span class="cd-eyebrow">05 &nbsp; Try it</span><h2 id="try-title">Run it yourself.</h2></div><p>Everything public runs from a source checkout today — no install step for the walkthroughs. Needs Python 3.10 or newer.</p></div>
+  <div class="columns"><div class="prose"><h3>Domain Representation Algebra</h3><pre class="ov-pre">git clone https://github.com/Trickaay/Domain-Representation-Algebra.git
+cd Domain-Representation-Algebra
+python -B tests/check.py</pre><p class="small">Or run <code>./quickstart.sh</code> (macOS/Linux) · <code>./quickstart.ps1</code> (Windows).</p></div>
+<div class="prose"><h3>VisiLang</h3><pre class="ov-pre">git clone https://github.com/Trickaay/Visilang.git
+cd Visilang
+python examples/run_walkthroughs.py</pre><p class="small">Or run <code>./quickstart.sh</code> · <code>./quickstart.ps1</code>. A packaged one-line install (<code>pipx</code>) arrives with the first tagged release.</p></div></div>
  </section>
- <section class="section" id="algebra" aria-labelledby="algebra-title">
-  <div class="lead"><div><span class="cd-eyebrow">06 &nbsp; The algebra</span><h2 id="algebra-title">What the operators actually are.</h2></div><p>A diagram, a formula and a program can describe related objects without carrying the same information. DRA asks every representation to state what it preserves, what it discards, and which checks support the connection.</p></div>
-  <div class="columns"><div class="prose"><h3>Objects &amp; maps</h3><p>Name the source object, its type and its assumptions — a modular orbit, a polynomial and a formal phase coordinate mean different things. A map then declares its target, the witness it needs, the information it loses, and the conditions under which it reverses. Equal projections need not identify equal source objects.</p></div>
-<div class="prose"><h3>Evidence</h3><p>Keep every claim checkable by separating proved identities, finite computational checks and conjectured extensions. A visual connection becomes a mathematical claim only once its conditions are stated.</p></div></div>
-  <div class="columns"><div class="prose"><span class="micro">Semantic contract · typed ternary fields</span><div class="equation">τ_f ∈ {−1, 0, +1}</div><p class="small mono">field_id · mapping_version · scope · meaning map · provenance</p><p>One shared carrier, many field meanings. The same value can live in several fields without making their meanings interchangeable — <em>temporal</em> (−1 past, 0 present, +1 future), <em>polarity</em> (−1 / 0 / +1), or a <em>curvature regime</em> (−1 hyperbolic, 0 flat, +1 spherical) are distinct fields on one carrier. Temporal state is just one field among many.</p></div>
-<div class="prose"><span class="micro">Numerical representation · TVT-Core</span><div class="equation">X ∈ 𝔽<sup>N×d</sup></div><div class="equation">Y<sub>jα</sub> = Σ<sub>i,β</sub> T<sub>jαiβ</sub> X<sub>iβ</sub></div><p>Tensor-valued state and declared operators carry the numerical calculation. Typed fields bind by reference, so the full payload need not have only three values. The field bindings constrain interpretation; the selected operator determines the calculation.</p></div></div>
+
+ <section class="section" id="status" aria-labelledby="status-title">
+  <div class="lead"><div><span class="cd-eyebrow">06 &nbsp; Status</span><h2 id="status-title">What's solid — and what's still being earned.</h2></div><p>Honest about scope. Each repository carries a full capability table.</p></div>
+  <div class="ov-chiprow"><span class="cd-chip cd-chip--established">Established</span><span class="cd-chip cd-chip--open">Open</span><span class="cd-chip cd-chip--context">Research edition</span></div>
+  <div class="columns"><div class="prose"><h3>Solid</h3><p>The sealed mathematical reference (seven bounded operations, standard-library only); the typed compiler and the standalone VisiLang language, running from source; and the GLSL → SPIR-V shader path.</p></div>
+<div class="prose"><h3>Still being earned</h3><p>The visual glyph surface is provisional; the general operator laws of the algebra are still open questions; and there are no trained model weights. Nothing here is presented as finished production software.</p></div></div>
  </section>
- <section class="section" id="laws" aria-labelledby="laws-title">
-  <div class="lead"><div><span class="cd-eyebrow">07 &nbsp; Status</span><h2 id="laws-title">An algebra needs stated laws.</h2></div><p>The work so far supplies a frozen semantic carrier contract, a corrected TVT-Core specification and particular checked examples. The general operator system still needs explicit domains, closure conditions and composition laws — so DRA is a <strong>proposed framing</strong>, not a claim that these laws are already established.</p></div>
-  <div class="columns"><div class="prose"><h3>A representation contract</h3><div class="equation">ρ : D → R</div><p>A starting specification for a map between declared objects and representations: its domain and codomain, the structure it must preserve, the witness and labels it retains, what it loses, when it can be reversed, and the exact check — a proof or a bounded numerical certificate — that supports the claim.</p></div>
-<div class="prose"><h3>The laws still open</h3><p>These obligations stay explicit; the worked examples do not settle them.</p><ul><li><strong>Closure</strong> — does an operator stay inside its declared domain?</li><li><strong>Composition</strong> — when do transformations compose, and with what retained information?</li><li><strong>Identity &amp; invertibility</strong> — what acts as the identity, and which maps truly invert?</li><li><strong>Equivalence</strong> — what counts as the same object, or the same representation?</li></ul></div></div>
-  <div class="evidence"><article><span class="cd-chip cd-chip--established">Reported</span><p>Finite computational results exist — eight certificate bounds across two auxiliary curves, and a numerical replay with step evidence — reported from the research record, not re-proved here.</p></article>
-<article><span class="cd-chip cd-chip--open">Open</span><p>Whether the proposed correspondence can be realised by explicit algebraic cycles, with the required rational descent, remains open. The finite bounds do not supply those steps; the Hodge conjecture remains open.</p></article></div>
+
+ <section class="section" id="about" aria-labelledby="about-title">
+  <div class="lead"><div><span class="cd-eyebrow">07 &nbsp; About</span><h2 id="about-title">Who, and where it's going.</h2></div><p>The work of one researcher, meant to stay open.</p></div>
+  <div class="columns"><div class="prose"><p>Cross Dynamics is the research work of <strong>Richard Cross</strong>. The long-term intention is to keep the core mathematics and the language specification free to use and vendor-neutral, with an independent non-profit foundation as its eventual home. Commercial use under the open licences stays free.</p></div>
+<div class="prose"><span class="micro">Follow · cite · contribute</span><p><a href="https://github.com/Trickaay" target="_blank" rel="noopener">GitHub (Trickaay) ↗</a><br><a href="dra.html">Cite the DRA research edition</a><br><a href="visilang/index.html">Read VisiLang's capability status</a></p></div></div>
  </section>
- <div class="action" id="releases" hidden><span class="micro">Explore DRA</span></div>
- <a class="next" href="visilang/index.html"><span class="micro">Next project &nbsp; / &nbsp; 02</span><span>VisiLang ↗</span></a>
+
+ <a class="next" href="dra.html"><span class="micro">Start here &nbsp; / &nbsp; 01</span><span>Domain Representation Algebra ↗</span></a>
 </main>
 <footer><div class="bound row"><strong>Cross Dynamics &nbsp; / &nbsp; Research</strong><a href="#top">Back to top ↑</a></div></footer>
 </body>
