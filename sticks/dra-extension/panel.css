@@ -1,0 +1,63 @@
+#linesBox.dr-slot{contain:size layout;overflow:hidden;padding:0;min-height:0;min-width:0}
+#sourceCard:has(.dr-slot){min-width:0;grid-template-columns:minmax(0,1fr)}
+.dr-slot .db-index{font-size:13px}
+.dr-slot .db-bar{grid-template-columns:auto minmax(0,1fr) auto auto auto}
+.dr-slot .db-bar a,.dr-slot .db-bar button,.dr-slot .db-bar select{color:#f5fbff}
+.dr-slot .db-page{cursor:crosshair}
+
+#insightCard.dr-guide{display:block;padding:14px 18px;color:#102a43}
+.dr-guide>*+*{margin-top:10px}
+.dr-guide .dr-toolbar,.dr-guide .dl-ops,.dr-progress,.dr-paperPills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dr-guide .dr-toolbar :is(select,button,a),.dr-guide .dl-ops button,.dr-progress button,.dr-paperPills button{background:#fffdf5;border-radius:7px;border:1px solid #9eafa9;font-size:13px;font-weight:600;padding:6px 9px;color:#142e48}
+.dr-guide .dr-toolbar select{margin-right:auto}
+.dr-guide :is(select,button,a):hover,.dr-guide button[aria-pressed=true]{background:#c3f1e2;color:#034d43;border-color:#2c8f7f}
+.dr-guide button:disabled{opacity:.45;cursor:default}
+
+.dr-kicker{font:700 11px Consolas,monospace;letter-spacing:.9px;text-transform:uppercase;color:#0c6d60}
+.dr-heading{font-size:20px;letter-spacing:-.02em;line-height:1.22;margin:0}
+.dr-copy{font-size:14.5px;line-height:1.44;margin:0}
+
+/* Landing Mode Choices ("Show me" vs "Read with STICKS") */
+.dr-modeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dr-modeBtn{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 13px;border-radius:10px;border:1.5px solid #9db8b0;background:#f2f6f2;color:#123047;transition:transform .12s,border-color .15s,background .15s}
+.dr-modeBtn strong{font-size:16px;font-weight:720;letter-spacing:-.01em}
+.dr-modeBtn span{font-size:12.5px;line-height:1.35;opacity:.88}
+.dr-modeBtn.dr-modePrimary{background:#127567;border-color:#0b574c;color:#fff;box-shadow:0 4px 12px #0f625740}
+.dr-modeBtn.dr-modePrimary:hover{background:#179180;color:#fff;border-color:#0c6558}
+.dr-modeBtn.dr-modeExplore{background:#fffdf6;border-color:#6ea39b;color:#113049}
+.dr-modeBtn.dr-modeExplore:hover{background:#d8f5ec;border-color:#158476;color:#063d36}
+.dr-guide button.dr-quizLaunch{background:#eaf5f1;border-color:#4aa597;color:#094b42}
+.dr-guide button.dr-quizLaunch:hover{background:#c3f1e2}
+.dr-paperPills button{font-size:12px;padding:5px 8px;background:#f4f0e4;border-color:#cfc8b5;color:#27425b}
+
+/* Guided "Show me" & "Your turn" Progress Bar */
+.dr-progress{padding:7px 9px;border-radius:8px;background:#e4efe9;border:1px solid #b5d2c6}
+.dr-stepBadge{font:700 11.5px Consolas,monospace;letter-spacing:.7px;color:#07584d;margin-right:auto}
+.dr-progress button.dr-nextPrimary,.dr-guide button.dr-modePrimarySmall{background:#127567;border-color:#0c584d;color:#fff}
+.dr-progress button.dr-nextPrimary:hover:not(:disabled),.dr-guide button.dr-modePrimarySmall:hover{background:#189280;color:#fff}
+
+/* Interactive Mini-Labs & In-UI "Your turn" Prediction Challenges */
+.dr-demo{padding:11px 12px;border-radius:9px;background:#e7eee7;display:grid;gap:8px}
+.dr-demo .dl-label{font:600 12px/1.36 Consolas,monospace;text-transform:uppercase;color:#00665e}
+.dr-demo .dl-cells{display:flex;gap:7px}
+.dr-demo .dl-cell{display:grid;align-content:center;text-align:center;gap:3px;flex:1;min-width:0;padding:7px 2px;background:#fffdf6;border-radius:6px}
+.dr-demo .dl-cell small{font-size:12px}
+.dr-demo .dl-cell strong{font:700 16px/1.3 Consolas,monospace}
+.dr-demo .dl-note{font-size:14px;line-height:1.4}
+.dr-demo input[type=range]{accent-color:#007668;width:100%}
+.dr-demo canvas{height:70px;width:100%}
+
+.dr-answers{gap:7px}
+.dr-choiceBtn{width:100%;text-align:left;padding:9px 12px;border-radius:8px;border:1.5px solid #aac1b9;background:#fffdf7;color:#122f47;font-size:14px;font-weight:620}
+.dr-choiceBtn:hover:not(:disabled){background:#d3f4ea;border-color:#1c8a7a;color:#073e36}
+.dr-choiceBtn.dr-correct{background:#cbf3e3;border-color:#0f846b;color:#054236;opacity:1}
+.dr-choiceBtn.dr-retry{background:#fae0d8;border-color:#cf6444;color:#7a240e;opacity:1}
+.dr-guide [hidden]{display:none!important}
+
+@media(max-width:800px){
+  #sourceCard:has(.dr-slot){min-height:370px;height:clamp(370px,54svh,500px)}
+  .dr-demo .dl-cell strong{font-size:13px}
+  #insightCard.dr-guide{height:auto;max-height:none}
+  .dr-slot .db-index{min-width:0}
+  .dr-modeGrid{grid-template-columns:1fr}
+}

@@ -1,0 +1,1169 @@
+{
+  "schema": "sticks-showcase-audio/1",
+  "sticksCount": 145,
+  "youCount": 0,
+  "totalBytes": 56498920,
+  "sticks": {
+    "welcome": {
+      "file": "audio/sticks/welcome.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.26,
+      "bytes": 364102,
+      "textHash": "647102c4375b2c1a"
+    },
+    "ov-what": {
+      "file": "audio/sticks/ov-what.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.9,
+      "bytes": 348468,
+      "textHash": "741c7d4dd4e92cfd"
+    },
+    "ov-why": {
+      "file": "audio/sticks/ov-why.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.82,
+      "bytes": 388796,
+      "textHash": "19c1c80aced0582d"
+    },
+    "ov-connect": {
+      "file": "audio/sticks/ov-connect.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 11.09,
+      "bytes": 489126,
+      "textHash": "e88691fc65fdfbca"
+    },
+    "ov-solid": {
+      "file": "audio/sticks/ov-solid.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 11.54,
+      "bytes": 509018,
+      "textHash": "3995104f21ee8322"
+    },
+    "ov-who": {
+      "file": "audio/sticks/ov-who.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.93,
+      "bytes": 437804,
+      "textHash": "597efef1a7c69cd3"
+    },
+    "dra-what": {
+      "file": "audio/sticks/dra-what.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.2,
+      "bytes": 405620,
+      "textHash": "63d648cdcaf3881a"
+    },
+    "dra-shift": {
+      "file": "audio/sticks/dra-shift.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.57,
+      "bytes": 377772,
+      "textHash": "0173f288e90fd4b5"
+    },
+    "dra-recover": {
+      "file": "audio/sticks/dra-recover.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.74,
+      "bytes": 341228,
+      "textHash": "2357a098bdf3efeb"
+    },
+    "dra-run": {
+      "file": "audio/sticks/dra-run.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.92,
+      "bytes": 481426,
+      "textHash": "846b9db400131c7e"
+    },
+    "vl-what": {
+      "file": "audio/sticks/vl-what.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.5,
+      "bytes": 418860,
+      "textHash": "009a212228d30201"
+    },
+    "vl-units": {
+      "file": "audio/sticks/vl-units.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.38,
+      "bytes": 413720,
+      "textHash": "5540942af1161787"
+    },
+    "vl-gpu": {
+      "file": "audio/sticks/vl-gpu.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.03,
+      "bytes": 442512,
+      "textHash": "c2288c086de4d27e"
+    },
+    "vl-run": {
+      "file": "audio/sticks/vl-run.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.29,
+      "bytes": 453676,
+      "textHash": "62b897c4f14249bc"
+    },
+    "rel-what": {
+      "file": "audio/sticks/rel-what.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.0,
+      "bytes": 441066,
+      "textHash": "a5a402385aa36209"
+    },
+    "rel-rings": {
+      "file": "audio/sticks/rel-rings.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.97,
+      "bytes": 395820,
+      "textHash": "0eed1c13b13bcf8c"
+    },
+    "rel-shadow": {
+      "file": "audio/sticks/rel-shadow.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.72,
+      "bytes": 340524,
+      "textHash": "6dcfaed41d858d12"
+    },
+    "rel-night": {
+      "file": "audio/sticks/rel-night.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.74,
+      "bytes": 341308,
+      "textHash": "159a05aae4f29f16"
+    },
+    "rel-live": {
+      "file": "audio/sticks/rel-live.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.58,
+      "bytes": 422472,
+      "textHash": "b2ec4e2fb9b902a1"
+    },
+    "asp-what": {
+      "file": "audio/sticks/asp-what.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.3,
+      "bytes": 454198,
+      "textHash": "f1594fd7f4d98e97"
+    },
+    "asp-state": {
+      "file": "audio/sticks/asp-state.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.08,
+      "bytes": 400660,
+      "textHash": "600f8cd0a8a779dd"
+    },
+    "asp-install": {
+      "file": "audio/sticks/asp-install.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.21,
+      "bytes": 406282,
+      "textHash": "45f84b9e78dcd2ae"
+    },
+    "asp-compare": {
+      "file": "audio/sticks/asp-compare.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.44,
+      "bytes": 460436,
+      "textHash": "9feceacd9520e933"
+    },
+    "dra-start": {
+      "file": "audio/sticks/dra-start.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 11.61,
+      "bytes": 512044,
+      "textHash": "f1169b3e07655d8a"
+    },
+    "dra-anchor": {
+      "file": "audio/sticks/dra-anchor.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.05,
+      "bytes": 399116,
+      "textHash": "ddfb930c7d12447c"
+    },
+    "dra-modular": {
+      "file": "audio/sticks/dra-modular.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.72,
+      "bytes": 428588,
+      "textHash": "e8a54d3c08c86d28"
+    },
+    "dra-zeros": {
+      "file": "audio/sticks/dra-zeros.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.58,
+      "bytes": 378316,
+      "textHash": "636f624dbbfe90ef"
+    },
+    "dra-matrix": {
+      "file": "audio/sticks/dra-matrix.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.72,
+      "bytes": 384556,
+      "textHash": "a621e5fc2ebf0306"
+    },
+    "dra-polynomial": {
+      "file": "audio/sticks/dra-polynomial.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.34,
+      "bytes": 367880,
+      "textHash": "0e4f1ec04c84b09c"
+    },
+    "dra-sigma": {
+      "file": "audio/sticks/dra-sigma.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 11.29,
+      "bytes": 497888,
+      "textHash": "bc3524763cb08db2"
+    },
+    "dra-sigmoid": {
+      "file": "audio/sticks/dra-sigmoid.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.12,
+      "bytes": 446400,
+      "textHash": "99bbad48334e726a"
+    },
+    "dra-size": {
+      "file": "audio/sticks/dra-size.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 11.71,
+      "bytes": 516460,
+      "textHash": "0cb370069f8be2c9"
+    },
+    "dra-tensor": {
+      "file": "audio/sticks/dra-tensor.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.83,
+      "bytes": 345132,
+      "textHash": "03f8fe5826f7b432"
+    },
+    "dra-word": {
+      "file": "audio/sticks/dra-word.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.33,
+      "bytes": 455586,
+      "textHash": "2ca28093c3d70631"
+    },
+    "dra-powers": {
+      "file": "audio/sticks/dra-powers.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.65,
+      "bytes": 425516,
+      "textHash": "149198c22a8256b2"
+    },
+    "dra-quarter": {
+      "file": "audio/sticks/dra-quarter.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.3,
+      "bytes": 410226,
+      "textHash": "dba09124966f1347"
+    },
+    "dra-path": {
+      "file": "audio/sticks/dra-path.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.81,
+      "bytes": 388516,
+      "textHash": "6b803c190d77c5fc"
+    },
+    "dra-nine": {
+      "file": "audio/sticks/dra-nine.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.4,
+      "bytes": 458824,
+      "textHash": "121bff533622c669"
+    },
+    "dra-winding": {
+      "file": "audio/sticks/dra-winding.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.1,
+      "bytes": 357366,
+      "textHash": "d0303b08e243b6a5"
+    },
+    "dra-hom": {
+      "file": "audio/sticks/dra-hom.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.4,
+      "bytes": 458796,
+      "textHash": "0d22b4f25f9e9b09"
+    },
+    "dra-rational": {
+      "file": "audio/sticks/dra-rational.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 11.27,
+      "bytes": 497196,
+      "textHash": "beb369ddf88f13ef"
+    },
+    "dra-hodge": {
+      "file": "audio/sticks/dra-hodge.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.18,
+      "bytes": 405036,
+      "textHash": "9fc909a307c7167c"
+    },
+    "dra-projection": {
+      "file": "audio/sticks/dra-projection.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.79,
+      "bytes": 343596,
+      "textHash": "46dbf2870bf5cdb6"
+    },
+    "dra-seven": {
+      "file": "audio/sticks/dra-seven.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.36,
+      "bytes": 457138,
+      "textHash": "fec1c73171c0cd68"
+    },
+    "dra-costs": {
+      "file": "audio/sticks/dra-costs.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 12.62,
+      "bytes": 556588,
+      "textHash": "d483db642e60634f"
+    },
+    "dra-calibration": {
+      "file": "audio/sticks/dra-calibration.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.32,
+      "bytes": 411100,
+      "textHash": "f75bd8b2d5b1eecc"
+    },
+    "dra-pair": {
+      "file": "audio/sticks/dra-pair.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 11.37,
+      "bytes": 501292,
+      "textHash": "ac625eeb19e80989"
+    },
+    "dra-media": {
+      "file": "audio/sticks/dra-media.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.28,
+      "bytes": 409132,
+      "textHash": "1cf9aebea08a661e"
+    },
+    "dra-mixers": {
+      "file": "audio/sticks/dra-mixers.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.03,
+      "bytes": 442536,
+      "textHash": "452cba8352302f1e"
+    },
+    "dra-axis": {
+      "file": "audio/sticks/dra-axis.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.0,
+      "bytes": 397024,
+      "textHash": "422e12e2005b3817"
+    },
+    "dra-residual": {
+      "file": "audio/sticks/dra-residual.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.4,
+      "bytes": 458804,
+      "textHash": "5046d6ecef81a0e7"
+    },
+    "dra-measured": {
+      "file": "audio/sticks/dra-measured.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.49,
+      "bytes": 418348,
+      "textHash": "97bca2bfe0178f1a"
+    },
+    "dra-lean": {
+      "file": "audio/sticks/dra-lean.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.16,
+      "bytes": 403890,
+      "textHash": "934399079801ed44"
+    },
+    "dra-limits": {
+      "file": "audio/sticks/dra-limits.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.15,
+      "bytes": 403440,
+      "textHash": "0cd49412e5cd77bf"
+    },
+    "dra-current": {
+      "file": "audio/sticks/dra-current.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.24,
+      "bytes": 407660,
+      "textHash": "35646de3d7c1c977"
+    },
+    "dra-lift": {
+      "file": "audio/sticks/dra-lift.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.27,
+      "bytes": 408970,
+      "textHash": "ba7329ed4bae5a8e"
+    },
+    "dra-timing": {
+      "file": "audio/sticks/dra-timing.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.94,
+      "bytes": 438232,
+      "textHash": "5524a53fab36eebf"
+    },
+    "dra-harmonics": {
+      "file": "audio/sticks/dra-harmonics.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.16,
+      "bytes": 403826,
+      "textHash": "318fe9c7989f3fa0"
+    },
+    "dra-resonance": {
+      "file": "audio/sticks/dra-resonance.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.73,
+      "bytes": 429100,
+      "textHash": "ff34a6c422ed678b"
+    },
+    "dra-cancellation": {
+      "file": "audio/sticks/dra-cancellation.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.86,
+      "bytes": 434930,
+      "textHash": "fefb43cae4d22224"
+    },
+    "dra-contract": {
+      "file": "audio/sticks/dra-contract.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.48,
+      "bytes": 373956,
+      "textHash": "ba005ebd15164c3a"
+    },
+    "dra-kinds": {
+      "file": "audio/sticks/dra-kinds.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.42,
+      "bytes": 371244,
+      "textHash": "ab24ad06bfab4852"
+    },
+    "dra-parity": {
+      "file": "audio/sticks/dra-parity.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.5,
+      "bytes": 463218,
+      "textHash": "3c2403e41aaba399"
+    },
+    "dra-layers": {
+      "file": "audio/sticks/dra-layers.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.86,
+      "bytes": 478764,
+      "textHash": "004612ba48ec375e"
+    },
+    "dra-page-wave-1": {
+      "file": "audio/sticks/dra-page-wave-1.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.2,
+      "bytes": 449714,
+      "textHash": "fdd14eea9df844ae"
+    },
+    "dra-page-wave-2": {
+      "file": "audio/sticks/dra-page-wave-2.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.9,
+      "bytes": 392382,
+      "textHash": "4f2be388e31116d9"
+    },
+    "dra-page-wave-3": {
+      "file": "audio/sticks/dra-page-wave-3.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.69,
+      "bytes": 339064,
+      "textHash": "afe76dd2a212c36a"
+    },
+    "dra-page-wave-4": {
+      "file": "audio/sticks/dra-page-wave-4.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 11.45,
+      "bytes": 505000,
+      "textHash": "9c9b890e873104c4"
+    },
+    "dra-page-wave-5": {
+      "file": "audio/sticks/dra-page-wave-5.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.62,
+      "bytes": 335916,
+      "textHash": "6e7bf745d5024a40"
+    },
+    "dra-page-wave-6": {
+      "file": "audio/sticks/dra-page-wave-6.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.43,
+      "bytes": 416026,
+      "textHash": "d3697c9f6fc26f26"
+    },
+    "dra-page-wave-7": {
+      "file": "audio/sticks/dra-page-wave-7.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.41,
+      "bytes": 415220,
+      "textHash": "16130e81aff6a949"
+    },
+    "dra-page-wave-8": {
+      "file": "audio/sticks/dra-page-wave-8.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.53,
+      "bytes": 420424,
+      "textHash": "713116890e88ffaa"
+    },
+    "dra-page-wave-9": {
+      "file": "audio/sticks/dra-page-wave-9.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.31,
+      "bytes": 322318,
+      "textHash": "0d6b8c4752d6adc4"
+    },
+    "dra-page-wave-10": {
+      "file": "audio/sticks/dra-page-wave-10.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.22,
+      "bytes": 362584,
+      "textHash": "1c34b3cf249c9a17"
+    },
+    "dra-page-wave-11": {
+      "file": "audio/sticks/dra-page-wave-11.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.48,
+      "bytes": 418058,
+      "textHash": "9bb8e9cc7763fbbf"
+    },
+    "dra-page-wave-12": {
+      "file": "audio/sticks/dra-page-wave-12.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.84,
+      "bytes": 478252,
+      "textHash": "812b312f81a964e9"
+    },
+    "dra-page-wave-13": {
+      "file": "audio/sticks/dra-page-wave-13.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.51,
+      "bytes": 463652,
+      "textHash": "816394fbe180416f"
+    },
+    "dra-page-wave-14": {
+      "file": "audio/sticks/dra-page-wave-14.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.12,
+      "bytes": 358260,
+      "textHash": "ae9568a803bed544"
+    },
+    "dra-page-wave-15": {
+      "file": "audio/sticks/dra-page-wave-15.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.3,
+      "bytes": 322040,
+      "textHash": "946395126b71cae5"
+    },
+    "dra-page-wave-16": {
+      "file": "audio/sticks/dra-page-wave-16.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.76,
+      "bytes": 386202,
+      "textHash": "f73b5615b31daa7c"
+    },
+    "dra-page-wave-17": {
+      "file": "audio/sticks/dra-page-wave-17.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.08,
+      "bytes": 356396,
+      "textHash": "191c1c063f87d1e3"
+    },
+    "dra-page-wave-18": {
+      "file": "audio/sticks/dra-page-wave-18.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 6.44,
+      "bytes": 284204,
+      "textHash": "7b6501f078a5e15c"
+    },
+    "dra-page-wave-19": {
+      "file": "audio/sticks/dra-page-wave-19.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.91,
+      "bytes": 348716,
+      "textHash": "9daf457bcb6d5ee9"
+    },
+    "dra-page-wave-20": {
+      "file": "audio/sticks/dra-page-wave-20.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.17,
+      "bytes": 360436,
+      "textHash": "d24ca01c34fbb8e5"
+    },
+    "dra-page-wave-21": {
+      "file": "audio/sticks/dra-page-wave-21.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 10.48,
+      "bytes": 462380,
+      "textHash": "27a274ba94f2dcb9"
+    },
+    "dra-page-wave-22": {
+      "file": "audio/sticks/dra-page-wave-22.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 6.93,
+      "bytes": 305708,
+      "textHash": "dd1274c9b64ce44c"
+    },
+    "dra-page-wave-23": {
+      "file": "audio/sticks/dra-page-wave-23.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.73,
+      "bytes": 385112,
+      "textHash": "af007018d446e360"
+    },
+    "dra-page-wave-24": {
+      "file": "audio/sticks/dra-page-wave-24.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.07,
+      "bytes": 355884,
+      "textHash": "9e9196223bcc81b3"
+    },
+    "dra-page-wave-25": {
+      "file": "audio/sticks/dra-page-wave-25.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.77,
+      "bytes": 342572,
+      "textHash": "a258675cd38e1d8c"
+    },
+    "dra-page-wave-26": {
+      "file": "audio/sticks/dra-page-wave-26.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.74,
+      "bytes": 385580,
+      "textHash": "417ace12ebd2d5b2"
+    },
+    "dra-page-wave-27": {
+      "file": "audio/sticks/dra-page-wave-27.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 5.91,
+      "bytes": 260756,
+      "textHash": "a90031cd19e0c32c"
+    },
+    "dra-page-wave-28": {
+      "file": "audio/sticks/dra-page-wave-28.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 5.9,
+      "bytes": 260266,
+      "textHash": "7737fbdef56fcfef"
+    },
+    "dra-page-wave-29": {
+      "file": "audio/sticks/dra-page-wave-29.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.85,
+      "bytes": 346156,
+      "textHash": "62865bddbbb13977"
+    },
+    "dra-page-wave-30": {
+      "file": "audio/sticks/dra-page-wave-30.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.06,
+      "bytes": 311442,
+      "textHash": "f7c8dbacf163be6b"
+    },
+    "dra-page-wave-31": {
+      "file": "audio/sticks/dra-page-wave-31.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.43,
+      "bytes": 327724,
+      "textHash": "02d0880f58339fbd"
+    },
+    "dra-page-wave-32": {
+      "file": "audio/sticks/dra-page-wave-32.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.32,
+      "bytes": 323022,
+      "textHash": "b7a7a5b7097a6164"
+    },
+    "dra-page-wave-33": {
+      "file": "audio/sticks/dra-page-wave-33.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.52,
+      "bytes": 419696,
+      "textHash": "3cdbfaf0cf54fd32"
+    },
+    "dra-page-ring-1": {
+      "file": "audio/sticks/dra-page-ring-1.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.55,
+      "bytes": 332844,
+      "textHash": "d5bb225d583f2b07"
+    },
+    "dra-page-ring-2": {
+      "file": "audio/sticks/dra-page-ring-2.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.04,
+      "bytes": 398918,
+      "textHash": "7c59cc65eebd72d6"
+    },
+    "dra-page-ring-3": {
+      "file": "audio/sticks/dra-page-ring-3.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.82,
+      "bytes": 389094,
+      "textHash": "c528c104a569a79c"
+    },
+    "dra-page-ring-4": {
+      "file": "audio/sticks/dra-page-ring-4.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.55,
+      "bytes": 377202,
+      "textHash": "c4eac76b95bf94db"
+    },
+    "dra-page-ring-5": {
+      "file": "audio/sticks/dra-page-ring-5.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.81,
+      "bytes": 432684,
+      "textHash": "82fe33382ec0a7e0"
+    },
+    "dra-page-ring-6": {
+      "file": "audio/sticks/dra-page-ring-6.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.85,
+      "bytes": 346352,
+      "textHash": "d20219f8e55b0814"
+    },
+    "dra-page-ring-7": {
+      "file": "audio/sticks/dra-page-ring-7.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.08,
+      "bytes": 356396,
+      "textHash": "7074d932f431a9b4"
+    },
+    "dra-page-ring-8": {
+      "file": "audio/sticks/dra-page-ring-8.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 6.55,
+      "bytes": 288812,
+      "textHash": "d48e97344e968ed8"
+    },
+    "dra-page-ring-9": {
+      "file": "audio/sticks/dra-page-ring-9.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.21,
+      "bytes": 406260,
+      "textHash": "bcaba96317f78ec8"
+    },
+    "dra-page-ring-10": {
+      "file": "audio/sticks/dra-page-ring-10.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.19,
+      "bytes": 317130,
+      "textHash": "3e78088c1ee51871"
+    },
+    "dra-page-ring-11": {
+      "file": "audio/sticks/dra-page-ring-11.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.05,
+      "bytes": 354860,
+      "textHash": "430ccf2b391d7de9"
+    },
+    "dra-page-ring-12": {
+      "file": "audio/sticks/dra-page-ring-12.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.23,
+      "bytes": 363042,
+      "textHash": "a3fe607d4409846e"
+    },
+    "dra-page-ring-13": {
+      "file": "audio/sticks/dra-page-ring-13.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.73,
+      "bytes": 384916,
+      "textHash": "4e74e09605dafd5b"
+    },
+    "dra-page-ring-14": {
+      "file": "audio/sticks/dra-page-ring-14.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.6,
+      "bytes": 335404,
+      "textHash": "0fa1ce770b503e3b"
+    },
+    "dra-page-ring-15": {
+      "file": "audio/sticks/dra-page-ring-15.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.1,
+      "bytes": 357150,
+      "textHash": "68dc9249a880878b"
+    },
+    "dra-page-fibre-1": {
+      "file": "audio/sticks/dra-page-fibre-1.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.19,
+      "bytes": 317322,
+      "textHash": "4107a6ae800bf6b3"
+    },
+    "dra-page-fibre-2": {
+      "file": "audio/sticks/dra-page-fibre-2.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.95,
+      "bytes": 394558,
+      "textHash": "5511a659d7c882c0"
+    },
+    "dra-page-fibre-3": {
+      "file": "audio/sticks/dra-page-fibre-3.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.33,
+      "bytes": 323466,
+      "textHash": "9041d1f19d1d5b0c"
+    },
+    "dra-page-fibre-4": {
+      "file": "audio/sticks/dra-page-fibre-4.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.7,
+      "bytes": 427850,
+      "textHash": "3296d413946fedb6"
+    },
+    "dra-page-fibre-5": {
+      "file": "audio/sticks/dra-page-fibre-5.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.11,
+      "bytes": 313408,
+      "textHash": "ccd12ac1dd08843d"
+    },
+    "dra-page-fibre-6": {
+      "file": "audio/sticks/dra-page-fibre-6.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 6.52,
+      "bytes": 287788,
+      "textHash": "b5857f9dce27989e"
+    },
+    "dra-page-fibre-7": {
+      "file": "audio/sticks/dra-page-fibre-7.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.85,
+      "bytes": 346050,
+      "textHash": "fd1f1ce22a379063"
+    },
+    "dra-page-fibre-8": {
+      "file": "audio/sticks/dra-page-fibre-8.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.5,
+      "bytes": 419170,
+      "textHash": "e0f0e7d0c1edcccb"
+    },
+    "dra-page-fibre-9": {
+      "file": "audio/sticks/dra-page-fibre-9.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 6.52,
+      "bytes": 287574,
+      "textHash": "276b62c0fb329cc8"
+    },
+    "dra-page-fibre-10": {
+      "file": "audio/sticks/dra-page-fibre-10.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.12,
+      "bytes": 402340,
+      "textHash": "7348ed04897f7063"
+    },
+    "dra-page-fibre-11": {
+      "file": "audio/sticks/dra-page-fibre-11.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.33,
+      "bytes": 367248,
+      "textHash": "a2e044c865d8b5f6"
+    },
+    "dra-page-fibre-12": {
+      "file": "audio/sticks/dra-page-fibre-12.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.51,
+      "bytes": 375340,
+      "textHash": "b8b1401a1249a035"
+    },
+    "dra-page-fibre-13": {
+      "file": "audio/sticks/dra-page-fibre-13.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.75,
+      "bytes": 386078,
+      "textHash": "25c96b8045ad79c8"
+    },
+    "dra-page-fibre-14": {
+      "file": "audio/sticks/dra-page-fibre-14.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.12,
+      "bytes": 357932,
+      "textHash": "57da943960e4c5fc"
+    },
+    "dra-page-fibre-15": {
+      "file": "audio/sticks/dra-page-fibre-15.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.15,
+      "bytes": 315436,
+      "textHash": "8c517a9e25bc965a"
+    },
+    "dra-page-fibre-16": {
+      "file": "audio/sticks/dra-page-fibre-16.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.21,
+      "bytes": 362270,
+      "textHash": "d89ee0c71c716155"
+    },
+    "dra-page-fibre-17": {
+      "file": "audio/sticks/dra-page-fibre-17.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.31,
+      "bytes": 366636,
+      "textHash": "26872e9c2fcfa81d"
+    },
+    "dra-page-fibre-18": {
+      "file": "audio/sticks/dra-page-fibre-18.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.22,
+      "bytes": 362386,
+      "textHash": "406740968f2520b5"
+    },
+    "dra-page-fibre-19": {
+      "file": "audio/sticks/dra-page-fibre-19.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.19,
+      "bytes": 361004,
+      "textHash": "406d0302aac31e33"
+    },
+    "dra-page-fibre-20": {
+      "file": "audio/sticks/dra-page-fibre-20.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 6.88,
+      "bytes": 303660,
+      "textHash": "9046c130bc46c1b1"
+    },
+    "dra-page-fibre-21": {
+      "file": "audio/sticks/dra-page-fibre-21.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.1,
+      "bytes": 357240,
+      "textHash": "db58618da0492c9a"
+    },
+    "dra-page-fibre-22": {
+      "file": "audio/sticks/dra-page-fibre-22.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.38,
+      "bytes": 369708,
+      "textHash": "5ac328122716bccf"
+    },
+    "dra-page-fibre-23": {
+      "file": "audio/sticks/dra-page-fibre-23.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.78,
+      "bytes": 387116,
+      "textHash": "9b427e8d012a8adb"
+    },
+    "dra-page-fibre-24": {
+      "file": "audio/sticks/dra-page-fibre-24.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.34,
+      "bytes": 323712,
+      "textHash": "4f0282d03bab2338"
+    },
+    "dra-page-fibre-25": {
+      "file": "audio/sticks/dra-page-fibre-25.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.74,
+      "bytes": 385296,
+      "textHash": "0ea6d22e467639d0"
+    },
+    "dra-page-fibre-26": {
+      "file": "audio/sticks/dra-page-fibre-26.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.92,
+      "bytes": 349228,
+      "textHash": "3f869478fed027c4"
+    },
+    "dra-page-fibre-27": {
+      "file": "audio/sticks/dra-page-fibre-27.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 9.54,
+      "bytes": 420770,
+      "textHash": "4375d11cc097220c"
+    },
+    "dra-page-fibre-28": {
+      "file": "audio/sticks/dra-page-fibre-28.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.79,
+      "bytes": 387628,
+      "textHash": "833903d076b835f7"
+    },
+    "dra-page-fibre-29": {
+      "file": "audio/sticks/dra-page-fibre-29.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.28,
+      "bytes": 365020,
+      "textHash": "41cd344c51d8cfb6"
+    },
+    "dra-page-fibre-30": {
+      "file": "audio/sticks/dra-page-fibre-30.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.25,
+      "bytes": 319558,
+      "textHash": "7bf96eb642f5abd3"
+    },
+    "dra-page-fibre-31": {
+      "file": "audio/sticks/dra-page-fibre-31.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.77,
+      "bytes": 342482,
+      "textHash": "2bb35fa54b0fa32a"
+    },
+    "dra-page-fibre-32": {
+      "file": "audio/sticks/dra-page-fibre-32.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 8.13,
+      "bytes": 358444,
+      "textHash": "dc2e402cbb751ddc"
+    },
+    "dra-page-fibre-33": {
+      "file": "audio/sticks/dra-page-fibre-33.wav",
+      "engine": "Piper \u00b7 Jarvis",
+      "hz": 22050,
+      "sec": 7.07,
+      "bytes": 311852,
+      "textHash": "680af5beb1c956f4"
+    }
+  },
+  "you": {}
+}

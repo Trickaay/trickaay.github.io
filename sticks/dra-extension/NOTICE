@@ -1,0 +1,20 @@
+Domain Representation Algebra
+Copyright 2026 Richard Cross / Cross Dynamics
+
+Original software, including Python, JavaScript, stylesheets and executable examples,
+is offered under the Apache License, Version 2.0. See LICENSE.
+
+Original specification and RFC text, research prose, figures and accompanying research
+tables and records, to the extent copyright applies, are offered under Creative
+Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+For a mixed page, the software grant covers its implementation and the research
+grant covers its prose and figures. These grants cover the authors' original
+contributions. Cited third-party materials retain their own terms.
+
+Suggested attribution
+Richard Cross, Domain Representation Algebra, Cross Dynamics, research edition 0.1.
+https://github.com/Trickaay/Domain-Representation-Algebra
+Include the commit, the applicable licence and a description of changes.

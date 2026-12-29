@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Cross Dynamics · Guided Studio Showcase with Sticks</title>
+<meta name="description" content="An interactive visual and narrated walkthrough of Cross Dynamics: DRA, VisiLang, Relativity, and Agent State Protocol.">
+<link rel="icon" href="cross.svg">
+<link rel="stylesheet" href="showcase.css?v=20261229c">
+<link rel="stylesheet" href="dra-extension/reader/book.css?v=20261229c">
+<link rel="stylesheet" href="dra-extension/panel.css?v=20261229d">
+<script src="dra-extension/reader/content.js?v=20261229c"></script>
+<script src="dra-extension/reader/book.js?v=20261229c"></script>
+<script src="dra-extension/reader/demo.js?v=20261229c"></script>
+<script src="dra-extension/panel.js?v=20261229c"></script>
+<script type="module" src="showcase.js?v=20261229c"></script>
+</head>
+<body>
+<div id="studio">
+ <header class="pbar">
+  <a class="brand" href="#overview"><img src="cross.svg" alt="">Cross Dynamics <span>Showcase</span></a>
+  <span class="statusDot" id="navMeta">22 curated Q&amp;A · Narrated</span>
+  <div class="tools">
+   <button id="tour" type="button" aria-label="Guided tour" aria-expanded="false" aria-controls="guide">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8l-3 5-5 3 3-5z"/></svg>
+    <span>Guided tour</span>
+   </button>
+   <button id="wallToggle" type="button" aria-pressed="false" title="Switch between Studio Spread and Walking Sticks Stage Wall">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M9 4v14M15 4v14"/></svg>
+    <span>Stage wall</span>
+   </button>
+   <button id="formToggle" type="button" aria-pressed="false" title="Transform Sticks between Hologram and Glyph Orb">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 100-20M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>
+    <span>Orb</span>
+   </button>
+   <button id="voiceToggle" type="button" aria-pressed="true" title="Toggle pre-recorded narration">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14"/></svg>
+    <span>Voice on</span>
+   </button>
+   <button id="motion" type="button" aria-pressed="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12m6-12v12"/></svg>
+    <span>Animated</span>
+   </button>
+   <a href="https://trickaay.github.io/index.html" target="_blank" rel="noopener noreferrer">Main site ↗</a>
+  </div>
+ </header>
+
+ <section id="guide" hidden aria-label="Guided walkthrough">
+  <b id="step"></b>
+  <span id="aim" role="status"></span>
+  <a id="tourRepo" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+  <button id="back" type="button">Back</button>
+  <button id="next" type="button">Next</button>
+  <button id="leave" type="button" aria-label="Close guided tour">×</button>
+ </section>
+
+ <div class="pstage" id="pstage">
+  <canvas id="scenery" aria-hidden="true"></canvas>
+
+  <!-- View A: Studio Presentation Spread (Screenshot 2 style) -->
+  <div class="spread" id="spreadView">
+   <section id="sourceCard" class="code" aria-labelledby="sheetTitle">
+    <div class="sheetbar">
+     <strong id="sheetTitle"></strong>
+     <div class="sheetLinks">
+      <a id="read" target="_blank" rel="noopener noreferrer"></a>
+      <a id="repoLink" target="_blank" rel="noopener noreferrer"></a>
+     </div>
+    </div>
+    <div id="linesBox" role="list" aria-label="Interactive walkthrough lines"></div>
+    <div class="footBar">
+     <span id="footMeta"></span>
+     <button id="nextLineBtn" type="button">Next highlight ›</button>
+    </div>
+   </section>
+
+   <section id="insightCard" aria-label="Interactive exhibit"></section>
+
+   <div class="readerFloor" id="readerFloor" hidden>
+    <div class="wallRug"></div>
+   </div>
+   <canvas id="readerWalkerCanvas" aria-hidden="true" hidden></canvas>
+   <svg id="readerBeam" aria-hidden="true">
+    <line id="readerBeamShadow" x1="0" y1="0" x2="0" y2="0"/>
+    <line id="readerBeamLine" x1="0" y1="0" x2="0" y2="0"/>
+    <circle id="readerBeamDot" cx="0" cy="0" r="7"/>
+    <circle id="readerBeamCore" cx="0" cy="0" r="2.5"/>
+   </svg>
+  </div>
+
+  <!-- View B: Interactive Stage Wall with Walking Sticks & Floor Rug (Screenshot 3 style) -->
+  <div class="stageWall" id="wallView" hidden aria-label="Interactive studio wall">
+   <div class="wallCards" id="wallCards"></div>
+   <div class="wallFloor" id="wallFloor">
+    <div class="wallRug"></div>
+   </div>
+   <canvas id="walkerCanvas" aria-hidden="true"></canvas>
+   <svg id="wallBeam" aria-hidden="true">
+    <line id="wallBeamLine" x1="0" y1="0" x2="0" y2="0"/>
+    <circle id="wallBeamDot" cx="0" cy="0" r="6"/>
+   </svg>
+  </div>
+ </div>
+
+ <!-- Horizontal Studio Tab Rail (Screenshots 2 & 3 style) -->
+ <nav class="rail" aria-label="Walkthrough sections">
+  <button id="railLeft" type="button" aria-label="Scroll sections left">‹</button>
+  <div id="tabs" role="tablist" aria-label="Cross Dynamics sections"></div>
+  <button id="railRight" type="button" aria-label="Scroll sections right">›</button>
+ </nav>
+
+ <!-- Bottom Talking Portraits + Autocomplete Dock -->
+ <section class="talk" aria-label="Guided conversation with Sticks">
+  <button class="speaker" id="me" type="button" aria-label="Minimise my portrait" aria-pressed="false">
+   <canvas id="pilot" width="240" height="240"></canvas>
+   <b>You</b>
+  </button>
+
+  <div class="thread">
+   <div class="exchange">
+    <p id="said" hidden></p>
+    <div class="exchangeTools">
+     <button id="walkBtn" type="button" title="Step Sticks through the highlights of this board">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <span>Walk me through it</span>
+     </button>
+     <button id="replayVoice" type="button" title="Replay narrated answer" aria-label="Replay narration">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8"/></svg>
+      <span>Replay</span>
+     </button>
+     <span id="audioBadge" class="badge">Sticks voice · Piper</span>
+    </div>
+   </div>
+
+   <p id="reply" role="status"></p>
+   <div id="suggest" aria-label="Follow-up questions"></div>
+
+   <form id="chat" autocomplete="off" role="search">
+    <ul id="acList" class="acList" role="listbox" aria-label="Matching preset questions" hidden></ul>
+    <div class="comboWrap">
+     <input id="question"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="acList"
+            aria-label="Ask or search preset questions"
+            maxlength="140"
+            placeholder="Type to search questions (e.g. DRA, GPU, Saturn, ASP, install)…"
+            spellcheck="false">
+    </div>
+    <button id="browseAll" type="button" title="Show all preset questions" aria-label="Browse all questions">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <button id="askBtn" aria-label="Ask selected question" type="submit">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </button>
+   </form>
+  </div>
+
+  <button class="speaker" id="guideFace" type="button" aria-pressed="false" title="Click to transform Sticks into Glyph Orb">
+   <canvas id="avatar" width="240" height="240" aria-label="Sticks, your narrated guide"></canvas>
+   <b><span id="guideName">Sticks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 100-20M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg></b>
+  </button>
+ </section>
+
+ <!-- Glowing aqua pointing laser routed from Sticks' hand to the highlighted line (Screenshot 2) -->
+ <svg id="beam17" aria-hidden="true">
+  <path id="beamPath" d=""/>
+  <circle id="beamDot" cx="0" cy="0" r="6"/>
+ </svg>
+</div>
+
+<noscript>This interactive showcase requires JavaScript. Visit <a href="https://trickaay.github.io/index.html">Cross Dynamics</a> directly for the static research pages.</noscript>
+</body>
+</html>

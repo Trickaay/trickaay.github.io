@@ -1,0 +1,276 @@
+{
+  "schema": "sticks-showcase/1",
+  "siteRoot": "https://trickaay.github.io/",
+  "githubProfile": "https://github.com/Trickaay",
+  "welcome": {
+    "id": "welcome",
+    "reply": "Welcome to Cross Dynamics. Pick a section on the left, start the guided tour, or type any question below to browse preset topics with narrated answers."
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "name": "Overview",
+      "category": "Cross Dynamics",
+      "title": "Maths to machine",
+      "linkLabel": "Read full overview",
+      "linkUrl": "https://trickaay.github.io/index.html",
+      "repoUrl": "https://github.com/Trickaay",
+      "repoLabel": "GitHub · Trickaay",
+      "iconPath": "M4 12h16M12 4l8 8-8 8",
+      "defaultQuestion": "ov-what",
+      "tourAim": "See how one idea connects the whole Cross Dynamics stack."
+    },
+    {
+      "id": "dra",
+      "name": "DRA",
+      "category": "The mathematics",
+      "title": "Hidden shifts",
+      "linkLabel": "Explore DRA",
+      "linkUrl": "https://trickaay.github.io/dra.html",
+      "repoUrl": "https://github.com/Trickaay/Domain-Representation-Algebra",
+      "repoLabel": "DRA Repo",
+      "iconPath": "M4 18h16M5 15l6-11 8 11M4 10h16",
+      "defaultQuestion": "dra-what",
+      "tourAim": "Test which facts survive a change of representation."
+    },
+    {
+      "id": "visilang",
+      "name": "VisiLang",
+      "category": "The language",
+      "title": "Typed signals",
+      "linkLabel": "Explore VisiLang",
+      "linkUrl": "https://trickaay.github.io/visilang/index.html",
+      "repoUrl": "https://github.com/Trickaay/Visilang",
+      "repoLabel": "VisiLang Repo",
+      "iconPath": "M3 4h6v6H3zM15 14h6v6h-6zM6 10v7h9M12 5h8m-4-3 4 3-4 3",
+      "defaultQuestion": "vl-what",
+      "tourAim": "See why domain types keep meaning intact down to GPU shaders."
+    },
+    {
+      "id": "relativity",
+      "name": "Relativity",
+      "category": "The showcase",
+      "title": "Saturn",
+      "linkLabel": "Open Relativity simulator",
+      "linkUrl": "https://trickaay.github.io/relativity/index.html#simulator",
+      "repoUrl": "https://trickaay.github.io/relativity/index.html",
+      "repoLabel": "Relativity Page",
+      "iconPath": "M5 15a7 7 0 1 1 4 4M4 15C-2 23 23 11 23 6q0-2-5 0",
+      "defaultQuestion": "rel-what",
+      "tourAim": "Inspect a captured frame from the VisiLang-driven gravity simulator."
+    },
+    {
+      "id": "asp",
+      "name": "ASP",
+      "category": "Agent tooling",
+      "title": "Allowed moves",
+      "linkLabel": "Explore ASP",
+      "linkUrl": "https://trickaay.github.io/asp.html",
+      "repoUrl": "https://trickaay.github.io/asp.html#loop",
+      "repoLabel": "ASP Protocol",
+      "iconPath": "M3 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0m12 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0M9 7h5q4 0 4 4v3M6 11v5h6",
+      "defaultQuestion": "asp-what",
+      "tourAim": "Step a state machine that controls which tools an agent may call."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ov-what",
+      "section": "overview",
+      "question": "What is Cross Dynamics in simple terms?",
+      "reply": "Cross Dynamics asks one question: when you turn an equation into code and run it on hardware, how do you stop its meaning from getting lost along the way?",
+      "keywords": ["overview", "intro", "simple", "plain", "meaning", "spine", "start", "home", "cross dynamics"],
+      "demoAction": "spine",
+      "followUps": ["ov-why", "ov-connect", "ov-solid"]
+    },
+    {
+      "id": "ov-why",
+      "section": "overview",
+      "question": "Why does keeping meaning intact matter?",
+      "reply": "In most tools, threading and memory layout tangle with the equation. A number stops being a velocity in a known frame and quietly becomes just a raw float in an array.",
+      "keywords": ["why", "particles", "threads", "float", "array", "machinery", "equation", "leak"],
+      "demoAction": "why",
+      "followUps": ["ov-connect", "dra-what", "vl-units"]
+    },
+    {
+      "id": "ov-connect",
+      "section": "overview",
+      "question": "How do DRA, VisiLang, and Relativity fit together?",
+      "reply": "They form one pipeline. DRA is the maths that defines what must be preserved, VisiLang is the typed language that carries those rules, and Relativity is VisiLang running live on GPU hardware.",
+      "keywords": ["connect", "together", "pipeline", "three", "projects", "intent", "hardware", "how"],
+      "demoAction": "spine",
+      "followUps": ["dra-what", "vl-what", "rel-what"]
+    },
+    {
+      "id": "ov-solid",
+      "section": "overview",
+      "question": "What actually works today, and what is still open?",
+      "reply": "Today you can run the seven-operation DRA reference, the VisiLang compiler, and the GLSL to SPIR-V shader path. Visual glyphs and general algebra laws are still open research, with no trained weights.",
+      "keywords": ["status", "works", "solid", "open", "honest", "limits", "capability", "production", "weights"],
+      "demoAction": "status",
+      "followUps": ["dra-run", "vl-run", "ov-who"]
+    },
+    {
+      "id": "ov-who",
+      "section": "overview",
+      "question": "Who built Cross Dynamics and is it open source?",
+      "reply": "Cross Dynamics is independent research by Richard Cross. The core maths and language specification are built to stay open, vendor-neutral, and free to use under open licences.",
+      "keywords": ["who", "richard", "author", "about", "open source", "licence", "license", "foundation", "github"],
+      "demoAction": "about",
+      "followUps": ["ov-solid", "dra-run", "asp-what"]
+    },
+    {
+      "id": "dra-what",
+      "section": "dra",
+      "question": "What is DRA in plain English?",
+      "reply": "Domain Representation Algebra is a small mathematical toolkit for testing which facts survive when you change how data is represented, and spotting which facts vanish silently.",
+      "keywords": ["dra", "algebra", "math", "maths", "representation", "simple", "explain", "domain"],
+      "demoAction": "reset",
+      "followUps": ["dra-shift", "dra-recover", "dra-run"]
+    },
+    {
+      "id": "dra-shift",
+      "section": "dra",
+      "question": "What happens when every number shifts together?",
+      "reply": "Add one to every input and watch the three differences. None of them move. Pairwise differences keep relative spacing, but they completely hide a shared shift.",
+      "keywords": ["shift", "probe", "differences", "change", "hidden", "plus", "numbers", "invariant"],
+      "demoAction": "shift",
+      "followUps": ["dra-recover", "dra-what", "vl-what"]
+    },
+    {
+      "id": "dra-recover",
+      "section": "dra",
+      "question": "How do you recover the hidden shift in DRA?",
+      "reply": "Keep one anchor—the average of the inputs. Combine that average with the pairwise differences and every original value comes back cleanly with nothing lost.",
+      "keywords": ["recover", "average", "mean", "restore", "original", "anchor", "why"],
+      "demoAction": "recover",
+      "followUps": ["dra-run", "vl-what", "ov-connect"]
+    },
+    {
+      "id": "dra-run",
+      "section": "dra",
+      "question": "How can I run the DRA experiments myself?",
+      "reply": "Clone the Domain-Representation-Algebra repo on GitHub and run python -B tests/check.py with Python 3.10 or newer. It uses the standard library only, with no install step.",
+      "keywords": ["run", "install", "clone", "repo", "github", "python", "check", "try", "quickstart"],
+      "demoAction": "code",
+      "followUps": ["vl-run", "ov-solid", "dra-shift"]
+    },
+    {
+      "id": "vl-what",
+      "section": "visilang",
+      "question": "What is VisiLang in simple terms?",
+      "reply": "VisiLang is a domain-typed language and compiler. You state what each value means once, and the compiler keeps those rules checked from source code all the way down to GPU shaders.",
+      "keywords": ["visilang", "language", "compiler", "runtime", "simple", "explain", "typed"],
+      "demoAction": "metres",
+      "followUps": ["vl-units", "vl-gpu", "vl-run"]
+    },
+    {
+      "id": "vl-units",
+      "section": "visilang",
+      "question": "Can VisiLang stop me adding metres and seconds?",
+      "reply": "Yes. Change four metres to four seconds and the check stops immediately. Even though both look like plain numbers, a length plus a duration has no valid length result.",
+      "keywords": ["units", "metres", "meters", "seconds", "type", "mismatch", "error", "add", "length"],
+      "demoAction": "seconds",
+      "followUps": ["vl-gpu", "vl-run", "rel-what"]
+    },
+    {
+      "id": "vl-gpu",
+      "section": "visilang",
+      "question": "How does VisiLang reach GPU shaders?",
+      "reply": "VisiLang lowers a typed description through GLSL to SPIR-V shaders. Instead of hand-writing untyped float buffers, the same checked meaning drives the kernel that runs on the GPU.",
+      "keywords": ["gpu", "shader", "shaders", "glsl", "spir-v", "spirv", "kernel", "hardware", "compile"],
+      "demoAction": "gpu",
+      "followUps": ["rel-what", "vl-run", "ov-solid"]
+    },
+    {
+      "id": "vl-run",
+      "section": "visilang",
+      "question": "How do I try VisiLang from source?",
+      "reply": "Clone the Visilang repository on GitHub and run python examples/run_walkthroughs.py, or use the bundled quickstart script. Everything runs directly from a source checkout.",
+      "keywords": ["run", "try", "clone", "repo", "github", "walkthroughs", "quickstart", "install", "python"],
+      "demoAction": "code",
+      "followUps": ["dra-run", "rel-what", "vl-units"]
+    },
+    {
+      "id": "rel-what",
+      "section": "relativity",
+      "question": "What is the Relativity simulator?",
+      "reply": "Relativity is a live Solar System gravity simulation driven by VisiLang's kernel DSL. It proves the mathematics and the typed language running together on real graphics hardware.",
+      "keywords": ["relativity", "simulator", "solar system", "gravity", "saturn", "showcase", "hardware"],
+      "demoAction": "rings",
+      "followUps": ["rel-rings", "rel-shadow", "rel-live"]
+    },
+    {
+      "id": "rel-rings",
+      "section": "relativity",
+      "question": "How do Saturn's rings show depth in this view?",
+      "reply": "Watch where the near arc crosses in front of Saturn's bright face while the planet hides the far arc behind it. That overlap tells us which surface sits closer along each line of sight.",
+      "keywords": ["rings", "saturn", "depth", "front", "behind", "overlap", "arc"],
+      "demoAction": "rings",
+      "followUps": ["rel-shadow", "rel-night", "rel-live"]
+    },
+    {
+      "id": "rel-shadow",
+      "section": "relativity",
+      "question": "Why is there a dark bite on Saturn's rings?",
+      "reply": "That dark cut in the lower-left arc is Saturn blocking sunlight from reaching its own rings. The rings are still there—they are simply receiving less direct light.",
+      "keywords": ["shadow", "dark", "bite", "sunlight", "eclipse", "rings", "lower-left"],
+      "demoAction": "shadow",
+      "followUps": ["rel-night", "rel-rings", "rel-live"]
+    },
+    {
+      "id": "rel-night",
+      "section": "relativity",
+      "question": "What is the boundary between day and night on Saturn?",
+      "reply": "Follow the light fading gently across Saturn's globe into darkness. That soft boundary separating sunlit day from the night side is called the terminator.",
+      "keywords": ["night", "day", "terminator", "light", "boundary", "globe", "fade"],
+      "demoAction": "night",
+      "followUps": ["rel-shadow", "rel-live", "asp-what"]
+    },
+    {
+      "id": "rel-live",
+      "section": "relativity",
+      "question": "Is this Saturn image live or a captured frame?",
+      "reply": "Here on the showcase it is a captured frame from Relativity with interactive pins. Click Open Relativity simulator above to fly the live WebGL camera and run gravity experiments.",
+      "keywords": ["live", "captured", "frame", "real", "webgl", "camera", "open", "interactive"],
+      "demoAction": "rings",
+      "followUps": ["vl-gpu", "asp-what", "ov-connect"]
+    },
+    {
+      "id": "asp-what",
+      "section": "asp",
+      "question": "What is Agent State Protocol in plain English?",
+      "reply": "ASP is a small, provider-neutral control layer for AI agents. Instead of handing an agent every tool at once, a host state machine decides exactly which moves are allowed right now.",
+      "keywords": ["asp", "agent", "state", "protocol", "control", "tools", "safety", "plain", "mcp"],
+      "demoAction": "start",
+      "followUps": ["asp-state", "asp-install", "asp-compare"]
+    },
+    {
+      "id": "asp-state",
+      "section": "asp",
+      "question": "How does the ASP state machine restrict an agent?",
+      "reply": "Watch the buttons change as we move from Start to Working to Done. In the real protocol, the host owns the state and rejects any tool call that is not permitted in the current frame.",
+      "keywords": ["state machine", "restrict", "allowed", "moves", "working", "finish", "host", "guard"],
+      "demoAction": "working",
+      "followUps": ["asp-install", "asp-compare", "ov-what"]
+    },
+    {
+      "id": "asp-install",
+      "section": "asp",
+      "question": "How does ASP connect to an existing AI agent?",
+      "reply": "ASP rides over standard MCP—the Model Context Protocol—and drops into any MCP-speaking agent with a single configuration block, without locking you into one model vendor.",
+      "keywords": ["mcp", "install", "config", "connect", "provider", "neutral", "claude", "codex", "gemini"],
+      "demoAction": "done",
+      "followUps": ["asp-compare", "asp-state", "ov-who"]
+    },
+    {
+      "id": "asp-compare",
+      "section": "asp",
+      "question": "How does ASP relate to DRA and VisiLang?",
+      "reply": "ASP is a separate engineering strand driven by the exact same Cross Dynamics instinct: keep meaning and boundaries explicit in the host instead of hoping raw text or raw arrays behave safely.",
+      "keywords": ["compare", "relate", "connection", "dra", "visilang", "principle", "why"],
+      "demoAction": "start",
+      "followUps": ["ov-what", "dra-what", "vl-what"]
+    }
+  ]
+}
